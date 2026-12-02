@@ -16,7 +16,7 @@ Capture multiple regions in one pass, annotate them, and export a numbered Markd
   <img src="/assets/ms-store-badge-en.png" alt="Get CaptureOCR from Microsoft Store" width="200" style="height:auto; border:0;">
 </a>
 
-[Website](https://captureocr.pages.dev/) · [Microsoft Store](https://apps.microsoft.com/store/detail/9PBP8VBG4RJ1?cid=DevShareMCLPCS) · [FAQ](https://captureocr.pages.dev/#frequently-asked-questions) · [Issues](https://github.com/lijiannan1241/issues)
+[Website](https://captureocr.pages.dev/) · [Microsoft Store](https://apps.microsoft.com/store/detail/9PBP8VBG4RJ1?cid=DevShareMCLPCS) · [FAQ](https://captureocr.pages.dev/#frequently-asked-questions) · [Issues](https://github.com/lijiannan1241/CaptureOCR/issues)
 
 <a href="https://apps.microsoft.com/store/detail/9PBP8VBG4RJ1?cid=DevShareMCLPCS">
   <img src="assets/shots/01-hero.png" alt="CaptureOCR window with five numbered regions on a vendor invoice next to an exported Markdown table with coordinates and confidence." width="820">
