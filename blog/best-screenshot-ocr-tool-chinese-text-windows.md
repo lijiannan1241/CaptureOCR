@@ -130,9 +130,9 @@ To be fair: Windows Snipping Tool / PowerToys Text Extractor are **free and buil
 
 For Chinese text on Windows in 2026: **CaptureOCR with PP-OCRv6 is the most capable offline option.** Windows built-in is a decent backup for simple cases.
 
-$2.99 one-time. [Try it from Microsoft Store](https://apps.microsoft.com/store/detail/9PBP8VBG4RJ1?cid=DevShareMCLPCS).
+$11.99 one-time. [Try it from Microsoft Store](https://apps.microsoft.com/detail/9pbp8vbg4rj1?hl=zh-CN&gl=CN).
 
-<a href="https://apps.microsoft.com/store/detail/9PBP8VBG4RJ1?cid=DevShareMCLPCS" target="_blank" rel="noopener" aria-label="Get CaptureOCR from the Microsoft Store">
+<a href="https://apps.microsoft.com/detail/9pbp8vbg4rj1?hl=zh-CN&gl=CN" target="_blank" rel="noopener" aria-label="Get CaptureOCR from the Microsoft Store">
   <img src="/assets/ms-store-badge-en.png" alt="Get CaptureOCR from Microsoft Store" width="200" style="height:auto; border:0;">
 </a>
 

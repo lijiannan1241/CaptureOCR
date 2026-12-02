@@ -17,7 +17,7 @@ Practical guides, comparisons, and workflows for getting the most out of screens
 Stop taking one screenshot at a time. Capture 10+ regions in a single session, auto-numbered, batch OCR, export structured Markdown/CSV with coordinates and confidence.
 
 ### [Offline OCR Software for Invoices on Windows 11: No Cloud, No Subscription](/blog/offline-ocr-software-invoices-windows-11)
-Process invoices locally with PP-OCRv6. Extract vendor, date, line items, totals to CSV. $2.99 one-time. Works fully offline.
+Process invoices locally with PP-OCRv6. Extract vendor, date, line items, totals to CSV. $11.99 one-time. Works fully offline.
 
 ### [How to Convert Screenshot to Markdown Table on Windows](/blog/convert-screenshot-to-markdown-table-windows)
 Turn screenshot regions into clean Markdown tables with coordinates and confidence. No manual formatting. Paste into GitHub, Notion, Obsidian.
@@ -105,7 +105,7 @@ Compare ShareX + CaptureOCR vs built-in scrolling. Row-signature stitching (32 b
 
 ## Product Links
 
-- **Download**: [CaptureOCR on Microsoft Store](https://apps.microsoft.com/store/detail/9PBP8VBG4RJ1?cid=DevShareMCLPCS) — $2.99 one-time
+- **Download**: [CaptureOCR on Microsoft Store](https://apps.microsoft.com/detail/9pbp8vbg4rj1?hl=zh-CN&gl=CN) — $11.99 one-time
 - **GitHub**: [github.com/lijiannan1241/CaptureOCR](https://github.com/lijiannan1241/CaptureOCR)
 - **Issues/Support**: [GitHub Issues](https://github.com/lijiannan1241/CaptureOCR/issues)
 - **Full FAQ**: [/#frequently-asked-questions](/#frequently-asked-questions)

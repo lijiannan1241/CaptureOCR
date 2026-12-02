@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "CaptureOCR — Offline OCR & Batch Export for Windows"
-description: "Offline CJK OCR for Windows. Batch 10+ regions per session, export Markdown/CSV with coordinates and confidence. $2.99 one-time on Microsoft Store."
+description: "Offline CJK OCR for Windows. Batch 10+ regions per session, export Markdown/CSV with coordinates and confidence. $11.99 one-time on Microsoft Store."
 image: "/assets/og-cover.png"
 last_modified_at: 2026-10-27
 ---
@@ -10,15 +10,15 @@ last_modified_at: 2026-10-27
 
 **Screenshot OCR for Windows that ends in a table, not a folder of PNGs.**
 
-Capture multiple regions in one pass, annotate them, and export a numbered Markdown table or CSV. PP-OCRv6 runs locally — Chinese, English, and mixed layouts. No account. No upload. $2.99 once.
+Capture multiple regions in one pass, annotate them, and export a numbered Markdown table or CSV. PP-OCRv6 runs locally — Chinese, English, and mixed layouts. No account. No upload. $11.99 once.
 
-<a href="https://apps.microsoft.com/store/detail/9PBP8VBG4RJ1?cid=DevShareMCLPCS">
+<a href="https://apps.microsoft.com/detail/9pbp8vbg4rj1?hl=zh-CN&gl=CN">
   <img src="/assets/ms-store-badge-en.png" alt="Get CaptureOCR from Microsoft Store" width="200" style="height:auto; border:0;">
 </a>
 
-[Website](https://captureocr.pages.dev/) · [Microsoft Store](https://apps.microsoft.com/store/detail/9PBP8VBG4RJ1?cid=DevShareMCLPCS) · [FAQ](https://captureocr.pages.dev/#frequently-asked-questions) · [Issues](https://github.com/lijiannan1241/CaptureOCR/issues)
+[Website](https://captureocr.pages.dev/) · [Microsoft Store](https://apps.microsoft.com/detail/9pbp8vbg4rj1?hl=zh-CN&gl=CN) · [FAQ](https://captureocr.pages.dev/#frequently-asked-questions) · [Issues](https://github.com/lijiannan1241/CaptureOCR/issues)
 
-<a href="https://apps.microsoft.com/store/detail/9PBP8VBG4RJ1?cid=DevShareMCLPCS">
+<a href="https://apps.microsoft.com/detail/9pbp8vbg4rj1?hl=zh-CN&gl=CN">
   <img src="assets/shots/01-hero.png" alt="CaptureOCR window with five numbered regions on a vendor invoice next to an exported Markdown table with coordinates and confidence." width="820">
 </a>
 
@@ -29,7 +29,7 @@ Capture multiple regions in one pass, annotate them, and export a numbered Markd
 - **Annotate → beautify → OCR.** Arrows, boxes, highlights, mosaic, gradient backgrounds, shadows, and rounded corners in one window. The beautified image still yields extractable text.
 - **Offline by default.** The tiny PP-OCRv6 model is bundled (~6.6 MB). The accurate model (~30 MB) downloads once and then runs offline.
 - **Chinese, English, and mixed CJK.** PP-OCRv6 handles layouts where the built-in Windows OCR struggles, including vertical text and small print.
-- **One-time purchase.** $2.99 on the Microsoft Store. No subscription, no account, no per-page OCR fee.
+- **One-time purchase.** $11.99 on the Microsoft Store. No subscription, no account, no per-page OCR fee.
 
 ## Demo Video
 
@@ -42,7 +42,7 @@ Capture multiple regions in one pass, annotate them, and export a numbered Markd
 
 ## Install
 
-1. Open the [Microsoft Store listing](https://apps.microsoft.com/store/detail/9PBP8VBG4RJ1?cid=DevShareMCLPCS).
+1. Open the [Microsoft Store listing](https://apps.microsoft.com/detail/9pbp8vbg4rj1?hl=zh-CN&gl=CN).
 2. Install on Windows 10/11 x64 (126 MB).
 3. Launch CaptureOCR and press `Ctrl+Shift+X` (default capture hotkey), or use the tray menu.
 

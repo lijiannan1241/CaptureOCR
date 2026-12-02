@@ -277,3 +277,13 @@ kbd { font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font
   .features, .cards { grid-template-columns:1fr; }
   .footer-grid { grid-template-columns:1fr; }
 }
+/* ---------- pricing page ---------- */
+.price-hero{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center}
+.price-tag{display:inline-flex;align-items:baseline;gap:8px;font-size:42px;font-weight:800;letter-spacing:-1.2px;color:var(--ink,#0f172a);line-height:1.1}
+.price-tag small{font-size:14px;font-weight:600;color:#64748b;letter-spacing:0}
+.price-buy{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.price-foot{font-size:13px;color:#64748b;margin-top:14px}
+.price-includes{list-style:none;padding:0;margin:0}
+.price-includes li{position:relative;padding-left:24px;margin:8px 0;font-size:14.5px}
+.price-includes li::before{content:"✓";position:absolute;left:0;color:#2563eb;font-weight:700}
+@media (max-width:860px){.price-hero{grid-template-columns:1fr}.price-tag{font-size:34px}}

@@ -126,7 +126,7 @@ PP-OCRv6 vocabulary: 7,000+ characters including domain-specific rare chars.
 | **Rare characters** | ✅ (7K+ vocab) | ❌ | ❌ |
 | **Japanese** | Accurate mode only | ✅ | ✅ |
 | **Annotation + OCR** | ✅ Same window | Basic annotation | ❌ |
-| **Price** | $2.99 once | Free | Free |
+| **Price** | $11.99 once | Free | Free |
 
 ## When Windows OCR Is Enough
 
@@ -148,11 +148,11 @@ PP-OCRv6 vocabulary: 7,000+ characters including domain-specific rare chars.
 | Annotation + OCR | Same window, text survives beautify |
 | Compliance | Fully offline, no telemetry |
 
-## The $2.99 Question
+## The $11.99 Question
 
-Windows OCR is free. CaptureOCR is $2.99 once.
+Windows OCR is free. CaptureOCR is $11.99 once.
 
-**Is 5% better CAR worth $2.99?**
+**Is 5% better CAR worth $11.99?**
 
 For occasional English use: **No**. Use Windows.
 
@@ -170,9 +170,9 @@ For compliance/offline requirements: **Yes**. Only option with full local proces
 
 ## Get the Better Engine
 
-[CaptureOCR on Microsoft Store](https://apps.microsoft.com/store/detail/9PBP8VBG4RJ1?cid=DevShareMCLPCS) — $2.99 one-time. Try Fast mode free (bundled), upgrade to Accurate if needed.
+[CaptureOCR on Microsoft Store](https://apps.microsoft.com/detail/9pbp8vbg4rj1?hl=zh-CN&gl=CN) — $11.99 one-time. Try Fast mode free (bundled), upgrade to Accurate if needed.
 
-<a href="https://apps.microsoft.com/store/detail/9PBP8VBG4RJ1?cid=DevShareMCLPCS" target="_blank" rel="noopener" aria-label="Get CaptureOCR from the Microsoft Store">
+<a href="https://apps.microsoft.com/detail/9pbp8vbg4rj1?hl=zh-CN&gl=CN" target="_blank" rel="noopener" aria-label="Get CaptureOCR from the Microsoft Store">
   <img src="/assets/ms-store-badge-en.png" alt="Get CaptureOCR from Microsoft Store" width="200" style="height:auto; border:0;">
 </a>
 

@@ -23,7 +23,7 @@ Here's how the options stack up.
 | **Snagit** | ✅ Excellent | ✅ Built-in | Text/Image | $62+ |
 | **Windows Snipping Tool** | ❌ No scrolling | ✅ Text Actions | Text only | Free |
 | **PowerToys Text Extractor** | ❌ No scrolling | ✅ | Text only | Free |
-| **CaptureOCR** | ✅ Best-effort v1.0 | ✅ PP-OCRv6 | Markdown/CSV/JSON | $2.99 once |
+| **CaptureOCR** | ✅ Best-effort v1.0 | ✅ PP-OCRv6 | Markdown/CSV/JSON | $11.99 once |
 
 ## CaptureOCR's Scrolling Approach (Technical Details)
 
@@ -65,7 +65,7 @@ If you want free scrolling capture + OCR:
 1. **ShareX** (free, open source) for scrolling capture
    - Configure: Capture → Scrolling capture → Vertical
    - Output: PNG (high quality)
-2. **CaptureOCR** (paid, $2.99) for OCR
+2. **CaptureOCR** (paid, $11.99) for OCR
    - Drag the long PNG into CaptureOCR (or capture from screen)
    - Runs tiling OCR: 1600px tiles with 64px overlap
    - Export Markdown/CSV
@@ -73,7 +73,7 @@ If you want free scrolling capture + OCR:
 **Why this combo?**
 - ShareX has the most robust scrolling capture engine (years of development)
 - CaptureOCR has the best offline OCR for structured export
-- Total cost: $2.99 vs Snagit's $62+
+- Total cost: $11.99 vs Snagit's $62+
 
 ## CaptureOCR's Built-in Scrolling (When It Works)
 
@@ -100,7 +100,7 @@ For stable scrollers (terminal, simple web pages, Notepad++), CaptureOCR's built
 | Convenience | One app | Two apps |
 | Scrolling robustness | Best-effort v1.0 | Battle-tested |
 | OCR integration | Seamless | Manual drag |
-| Cost | $2.99 (included) | $2.99 + free |
+| Cost | $11.99 (included) | $11.99 + free |
 | Virtualized lists | ❌ | ❌ (same limitation) |
 
 ## Recommendation
@@ -122,9 +122,9 @@ If scrolling fails: capture regions manually. It's slower but 100% reliable.
 
 ## Get the Tool
 
-[CaptureOCR on Microsoft Store](https://apps.microsoft.com/store/detail/9PBP8VBG4RJ1?cid=DevShareMCLPCS) — $2.99 one-time. Includes both region and scrolling capture.
+[CaptureOCR on Microsoft Store](https://apps.microsoft.com/detail/9pbp8vbg4rj1?hl=zh-CN&gl=CN) — $11.99 one-time. Includes both region and scrolling capture.
 
-<a href="https://apps.microsoft.com/store/detail/9PBP8VBG4RJ1?cid=DevShareMCLPCS" target="_blank" rel="noopener" aria-label="Get CaptureOCR from the Microsoft Store">
+<a href="https://apps.microsoft.com/detail/9pbp8vbg4rj1?hl=zh-CN&gl=CN" target="_blank" rel="noopener" aria-label="Get CaptureOCR from the Microsoft Store">
   <img src="/assets/ms-store-badge-en.png" alt="Get CaptureOCR from Microsoft Store" width="200" style="height:auto; border:0;">
 </a>
 

@@ -163,7 +163,7 @@ Share `.snipx` with colleague → they open in CaptureOCR → full session resto
 
 | Tool | Batch Capture | Batch OCR | Structured Export | Price |
 |------|---------------|-----------|-------------------|-------|
-| CaptureOCR | ✅ 10+ regions | ✅ Sequential | Markdown/CSV/JSON | $2.99 once |
+| CaptureOCR | ✅ 10+ regions | ✅ Sequential | Markdown/CSV/JSON | $11.99 once |
 | Snagit | ❌ Single only | ✅ | Text only | $62+ |
 | ShareX | ✅ Multiple | ❌ | Image only | Free |
 | PowerToys | ❌ | ❌ | Text only | Free |
@@ -179,9 +179,9 @@ Share `.snipx` with colleague → they open in CaptureOCR → full session resto
 
 ## Get Batch OCR Working
 
-1. [Install CaptureOCR](https://apps.microsoft.com/store/detail/9PBP8VBG4RJ1?cid=DevShareMCLPCS) ($2.99 one-time)
+1. [Install CaptureOCR](https://apps.microsoft.com/detail/9pbp8vbg4rj1?hl=zh-CN&gl=CN) ($11.99 one-time)
 
-<a href="https://apps.microsoft.com/store/detail/9PBP8VBG4RJ1?cid=DevShareMCLPCS" target="_blank" rel="noopener" aria-label="Get CaptureOCR from the Microsoft Store">
+<a href="https://apps.microsoft.com/detail/9pbp8vbg4rj1?hl=zh-CN&gl=CN" target="_blank" rel="noopener" aria-label="Get CaptureOCR from the Microsoft Store">
   <img src="/assets/ms-store-badge-en.png" alt="Get CaptureOCR from Microsoft Store" width="200" style="height:auto; border:0;">
 </a>
 2. `Ctrl+Shift+X` → capture 5+ regions
