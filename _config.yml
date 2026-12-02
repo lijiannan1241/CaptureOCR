@@ -40,6 +40,13 @@ defaults:
     values:
       layout: "default"
       author: "nannan2008"
+  # The Search Console HTML verification file is a token, not a page.
+  # Keep it reachable but out of sitemap.xml so Search Console never gets
+  # a contentless URL submitted as if it were an article.
+  - scope:
+      path: "google62978c85f5e67e5d.html"
+    values:
+      sitemap: false
 
 # Twitter/X card
 twitter:
