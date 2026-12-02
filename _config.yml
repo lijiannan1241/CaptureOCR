@@ -19,6 +19,13 @@ plugins:
   - jekyll-sitemap
   - jekyll-feed
 
+# Google Search Console verification.
+# jekyll-seo-tag writes this into <head> on every rendered page, which keeps
+# verification alive even though Cloudflare Pages 308-redirects the
+# google*.html file to an extensionless URL.
+webmaster_verifications:
+  google: "google62978c85f5e67e5d"
+
 # Collections (disabled - using regular pages in blog/ directory instead)
 # collections:
 #   blog:
