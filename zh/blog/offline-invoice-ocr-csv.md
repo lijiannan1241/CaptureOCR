@@ -41,13 +41,12 @@ canonical_url: https://captureocr.pages.dev/zh/blog/offline-invoice-ocr-csv/
 
 导出的每一行对应一个识别结果，列大致是：
 
-```csv
-region,x,y,w,h,line,confidence,text
-1,120,45,380,80,1,0.998,"Invoice #INV-2024-001"
-2,120,140,380,60,1,0.992,"Date: 2024-01-15"
-3,120,210,380,60,1,0.995,"Vendor: Acme Corp"
-4,120,280,450,200,1,0.987,"Item: Widget A x 100"
-```
+| region | x | y | w | h | line | confidence | text |
+|---|---|---|---|---|---|---|---|
+| 1 | 120 | 45 | 380 | 80 | 1 | 0.998 | Invoice #INV-2024-001 |
+| 2 | 120 | 140 | 380 | 60 | 1 | 0.992 | Date: 2024-01-15 |
+| 3 | 120 | 210 | 380 | 60 | 1 | 0.995 | Vendor: Acme Corp |
+| 4 | 120 | 280 | 450 | 200 | 1 | 0.987 | Item: Widget A x 100 |
 
 坐标为后续核对提供了锚点：哪一行对不上，回到原截图按坐标看一眼就知道是识别错了，还是源图本来就模糊。
 

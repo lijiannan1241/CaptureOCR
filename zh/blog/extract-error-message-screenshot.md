@@ -31,14 +31,12 @@ canonical_url: https://captureocr.pages.dev/zh/blog/extract-error-message-screen
 
 做法很直接：一次拖四个区域，分别对应四类信息，识别后按区域号导出。得到的 Markdown 可以直接贴进 Jira、GitHub Issue 或工单系统：
 
-```markdown
 | # | Text |
 |---|---|
 | 1 | 0x80070005 |
 | 2 | Access is denied. |
-| 3 | C:\Users\app\config.json |
+| 3 | C://Users//app//config.json |
 | 4 | at Config.Load() line 42 |
-```
 
 比一大段纯文本好在两点：字段边界清楚，机器和人都不用猜；坐标保留下来，需要时可以回到原截图确认。
 
