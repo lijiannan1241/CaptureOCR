@@ -108,6 +108,7 @@ Compare ShareX + CaptureOCR vs built-in scrolling. Row-signature stitching (32 b
 - **Download**: [CaptureOCR on Microsoft Store](https://apps.microsoft.com/detail/9pbp8vbg4rj1?hl=zh-CN&gl=CN) — $11.99 one-time
 - **GitHub**: [github.com/lijiannan1241/CaptureOCR](https://github.com/lijiannan1241/CaptureOCR)
 - **Issues/Support**: [GitHub Issues](https://github.com/lijiannan1241/CaptureOCR/issues)
+- **中文博客**: [/zh/blog/](/zh/blog/) — five Chinese guides on multi-region capture, invoices, error logs and tool comparison
 - **Full FAQ**: [/#frequently-asked-questions](/#frequently-asked-questions)
 
 ---

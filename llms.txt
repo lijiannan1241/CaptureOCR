@@ -42,3 +42,11 @@ CaptureOCR is a desktop application, not a web service: no account, no upload, n
 
 - Issues and support: https://github.com/lijiannan1241/CaptureOCR/issues
 - Canonical site: https://captureocr.pages.dev/
+
+## Chinese guides (/zh/blog/)
+
+- 截图转 Markdown 表格 — https://captureocr.pages.dev/zh/blog/screenshot-to-markdown-table/
+- 一次框选多个区域批量 OCR — https://captureocr.pages.dev/zh/blog/capture-multiple-regions-one-pass/
+- 发票和报表的离线 OCR — https://captureocr.pages.dev/zh/blog/offline-invoice-ocr-csv/
+- 从报错截图里提取信息 — https://captureocr.pages.dev/zh/blog/extract-error-message-screenshot/
+- Windows 自带截图工具的 OCR 够用吗 — https://captureocr.pages.dev/zh/blog/windows-snipping-tool-ocr-limits/
