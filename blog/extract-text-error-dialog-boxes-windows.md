@@ -5,7 +5,7 @@ description: "Turn error dialogs, stack traces, and log lines into structured ti
 date: 2026-11-22
 author: nannan2008
 tags: [error-dialog-ocr, support-workflow, stack-trace, windows, debugging]
-canonical_url: https://lijiannan1241.github.io/CaptureOCR/blog/posts/extract-text-error-dialog-boxes-windows/
+canonical_url: https://captureocr.pages.dev/blog/posts/extract-text-error-dialog-boxes-windows/
 ---
 
 # How to Extract Text from Error Dialog Boxes on Windows
@@ -166,6 +166,6 @@ Flag low-confidence rows for clarification before debugging.
 ---
 
 **Related reads:**
-- [How to Extract Text from Multiple Screenshots at Once](/CaptureOCR/blog/extract-text-multiple-screenshots-windows)
-- [Batch OCR Multiple Regions Single Session Windows](/CaptureOCR/blog/batch-ocr-multiple-regions-single-session-windows)
-- [Export Screenshot OCR to CSV with Coordinates](/CaptureOCR/blog/export-screenshot-ocr-to-csv-coordinates)
+- [How to Extract Text from Multiple Screenshots at Once](/blog/extract-text-multiple-screenshots-windows)
+- [Batch OCR Multiple Regions Single Session Windows](/blog/batch-ocr-multiple-regions-single-session-windows)
+- [Export Screenshot OCR to CSV with Coordinates](/blog/export-screenshot-ocr-to-csv-coordinates)

@@ -1,12 +1,28 @@
-# Robots.txt for CaptureOCR
+# robots.txt for CaptureOCR (https://captureocr.pages.dev)
+# AI search crawlers are explicitly welcome; see /llms.txt for a machine-readable summary.
+
 User-agent: *
 Allow: /
 
-# Sitemap
-Sitemap: https://lijiannan1241.github.io/CaptureOCR/sitemap.xml
+User-agent: Googlebot
+Allow: /
 
-# Host
-Host: https://lijiannan1241.github.io
+User-agent: Bingbot
+Allow: /
 
-# Crawl-delay (optional, polite)
-Crawl-delay: 10
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+Sitemap: https://captureocr.pages.dev/sitemap.xml

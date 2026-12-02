@@ -5,7 +5,7 @@ description: "Learn how to capture full-page scrolling screenshots locally on Wi
 date: 2026-11-15
 author: nannan2008
 tags: [scrolling-screenshot, offline-ocr, windows, privacy]
-canonical_url: https://lijiannan1241.github.io/CaptureOCR/blog/posts/scrolling-screenshot-windows-no-cloud-ocr/
+canonical_url: https://captureocr.pages.dev/blog/posts/scrolling-screenshot-windows-no-cloud-ocr/
 ---
 
 # How to Capture Scrolling Screenshots on Windows Without Cloud OCR
@@ -118,6 +118,6 @@ If you need full-page OCR without sending data out, CaptureOCR is one of the few
 ---
 
 **Related reads:**
-- [How to Extract Text from Multiple Screenshots at Once](/CaptureOCR/blog/extract-text-multiple-screenshots-windows)
-- [Batch OCR Multiple Regions Single Session Windows](/CaptureOCR/blog/batch-ocr-multiple-regions-single-session-windows)
-- [PP-OCRv6 vs Windows Snipping Tool OCR Comparison](/CaptureOCR/blog/pp-ocrv6-vs-windows-snipping-tool-ocr-comparison)
+- [How to Extract Text from Multiple Screenshots at Once](/blog/extract-text-multiple-screenshots-windows)
+- [Batch OCR Multiple Regions Single Session Windows](/blog/batch-ocr-multiple-regions-single-session-windows)
+- [PP-OCRv6 vs Windows Snipping Tool OCR Comparison](/blog/pp-ocrv6-vs-windows-snipping-tool-ocr-comparison)

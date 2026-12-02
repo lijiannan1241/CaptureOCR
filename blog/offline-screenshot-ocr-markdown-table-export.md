@@ -5,7 +5,7 @@ description: "Turn screenshot regions into clean Markdown tables with coordinate
 date: 2026-11-19
 author: nannan2008
 tags: [markdown-export, ocr, offline, documentation, windows]
-canonical_url: https://lijiannan1241.github.io/CaptureOCR/blog/posts/offline-screenshot-ocr-markdown-table-export/
+canonical_url: https://captureocr.pages.dev/blog/posts/offline-screenshot-ocr-markdown-table-export/
 ---
 
 # Offline Screenshot OCR Tool That Exports Markdown Tables
@@ -151,6 +151,6 @@ Low-confidence rows (under 0.90) often need review. In your editor, search for `
 ---
 
 **Related reads:**
-- [How to Extract Text from Multiple Screenshots at Once](/CaptureOCR/blog/extract-text-multiple-screenshots-windows)
-- [Export Screenshot OCR to CSV with Coordinates](/CaptureOCR/blog/export-screenshot-ocr-to-csv-coordinates)
-- [Batch OCR Multiple Regions Single Session Windows](/CaptureOCR/blog/batch-ocr-multiple-regions-single-session-windows)
+- [How to Extract Text from Multiple Screenshots at Once](/blog/extract-text-multiple-screenshots-windows)
+- [Export Screenshot OCR to CSV with Coordinates](/blog/export-screenshot-ocr-to-csv-coordinates)
+- [Batch OCR Multiple Regions Single Session Windows](/blog/batch-ocr-multiple-regions-single-session-windows)

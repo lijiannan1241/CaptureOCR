@@ -5,7 +5,7 @@ description: "CaptureOCR runs PP-OCRv6 locally via ONNX Runtime. Tiny model (6.6
 date: 2026-11-21
 author: nannan2008
 tags: [offline-ocr, windows, privacy, onnx-runtime, no-internet]
-canonical_url: https://lijiannan1241.github.io/CaptureOCR/blog/posts/offline-ocr-tool-windows-no-internet/
+canonical_url: https://captureocr.pages.dev/blog/posts/offline-ocr-tool-windows-no-internet/
 ---
 
 # OCR Tool That Works Offline on Windows Without Internet
@@ -144,6 +144,6 @@ After that: fully offline. Air-gapped machine? Install Store version on connecte
 ---
 
 **Related reads:**
-- [Best Offline OCR for Chinese Invoices on Windows 11](/CaptureOCR/blog/offline-ocr-chinese-invoices-windows-11)
-- [PP-OCRv6 vs Windows Snipping Tool OCR Comparison](/CaptureOCR/blog/pp-ocrv6-vs-windows-snipping-tool-ocr-comparison)
-- [How to Extract Text from Multiple Screenshots at Once](/CaptureOCR/blog/extract-text-multiple-screenshots-windows)
+- [Best Offline OCR for Chinese Invoices on Windows 11](/blog/offline-ocr-chinese-invoices-windows-11)
+- [PP-OCRv6 vs Windows Snipping Tool OCR Comparison](/blog/pp-ocrv6-vs-windows-snipping-tool-ocr-comparison)
+- [How to Extract Text from Multiple Screenshots at Once](/blog/extract-text-multiple-screenshots-windows)

@@ -5,7 +5,7 @@ description: "Turn error dialogs, stack traces, and log lines into structured ti
 date: 2026-10-28
 author: nannan2008
 tags: [support, error-handling, workflow, windows]
-canonical_url: https://lijiannan1241.github.io/CaptureOCR/blog/posts/extract-error-messages-from-screenshot-windows/
+canonical_url: https://captureocr.pages.dev/blog/posts/extract-error-messages-from-screenshot-windows/
 ---
 
 # Extract Error Messages from Screenshots on Windows: Support Workflow
@@ -164,6 +164,6 @@ Flag low-confidence rows for clarification before debugging.
 ---
 
 **Related reads:**
-- [How to Extract Text from Multiple Screenshots at Once](/CaptureOCR/blog/posts/extract-text-multiple-screenshots-windows/)
-- [Batch OCR Multiple Regions Single Session Windows](/CaptureOCR/blog/posts/batch-ocr-multiple-regions-single-session-windows/)
-- [Export Screenshot to CSV with Coordinates and Confidence](/CaptureOCR/blog/posts/export-screenshot-to-csv-coordinates-confidence/)
+- [How to Extract Text from Multiple Screenshots at Once](/blog/posts/extract-text-multiple-screenshots-windows/)
+- [Batch OCR Multiple Regions Single Session Windows](/blog/posts/batch-ocr-multiple-regions-single-session-windows/)
+- [Export Screenshot to CSV with Coordinates and Confidence](/blog/posts/export-screenshot-to-csv-coordinates-confidence/)

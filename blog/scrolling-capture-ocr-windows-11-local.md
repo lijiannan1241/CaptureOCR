@@ -5,7 +5,7 @@ description: "Capture full-page scrolling screenshots and run OCR locally on Win
 date: 2026-11-25
 author: nannan2008
 tags: [scrolling-capture, windows-11, local-ocr, offline, onnx-runtime]
-canonical_url: https://lijiannan1241.github.io/CaptureOCR/blog/posts/scrolling-capture-ocr-windows-11-local/
+canonical_url: https://captureocr.pages.dev/blog/posts/scrolling-capture-ocr-windows-11-local/
 ---
 
 # Scrolling Capture OCR on Windows 11: Local Processing, No Cloud
@@ -183,6 +183,6 @@ No cloud, no subscription, works offline.
 ---
 
 **Related reads:**
-- [How to Extract Text from Multiple Screenshots at Once](/CaptureOCR/blog/extract-text-multiple-screenshots-windows)
-- [Batch OCR Multiple Regions Single Session Windows](/CaptureOCR/blog/batch-ocr-multiple-regions-single-session-windows)
-- [PP-OCRv6 vs Windows Snipping Tool OCR Comparison](/CaptureOCR/blog/pp-ocrv6-vs-windows-snipping-tool-ocr-comparison)
+- [How to Extract Text from Multiple Screenshots at Once](/blog/extract-text-multiple-screenshots-windows)
+- [Batch OCR Multiple Regions Single Session Windows](/blog/batch-ocr-multiple-regions-single-session-windows)
+- [PP-OCRv6 vs Windows Snipping Tool OCR Comparison](/blog/pp-ocrv6-vs-windows-snipping-tool-ocr-comparison)

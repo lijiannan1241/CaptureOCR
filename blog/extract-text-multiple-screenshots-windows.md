@@ -5,7 +5,7 @@ description: "Stop taking one screenshot at a time. Learn how to capture 10+ reg
 date: 2026-10-28
 author: nannan2008
 tags: [tutorial, windows, ocr, productivity]
-canonical_url: https://lijiannan1241.github.io/CaptureOCR/blog/posts/extract-text-multiple-screenshots-windows/
+canonical_url: https://captureocr.pages.dev/blog/posts/extract-text-multiple-screenshots-windows/
 ---
 
 # How to Extract Text from Multiple Screenshots at Once on Windows
@@ -36,7 +36,7 @@ Press `Ctrl+Shift+X` (default hotkey) or click the tray icon. The screen dims an
 Click and drag around the first field. A numbered badge appears: **①**. Drag the second field: **②**. Third: **③**. Up to 10+ regions in one session.
 
 <figure>
-  <img src="/CaptureOCR/assets/shots/02-regions.png" alt="CaptureOCR region drawer showing five numbered regions on an invoice" width="800">
+  <img src="/assets/shots/02-regions.png" alt="CaptureOCR region drawer showing five numbered regions on an invoice" width="800">
   <figcaption>Regions are numbered automatically. Reorder or delete before recognition.</figcaption>
 </figure>
 
@@ -61,7 +61,7 @@ This is where it pays off. Export options:
 | **.snipx session package** | ZIP with original images, Markdown, CSV, and full JSON with normalized boxes |
 
 <figure>
-  <img src="/CaptureOCR/assets/shots/03-export.png" alt="Exported Markdown table showing region index, coordinates, confidence, and recognized text" width="800">
+  <img src="/assets/shots/03-export.png" alt="Exported Markdown table showing region index, coordinates, confidence, and recognized text" width="800">
   <figcaption>Every row carries its region index, coordinates, confidence, and text.</figcaption>
 </figure>
 
@@ -121,6 +121,6 @@ No retyping. No "wait, which cell was this?" The coordinates tell you exactly wh
 ---
 
 **Related reads:**
-- [How to Convert Screenshot to Markdown Table on Windows](/CaptureOCR/blog/posts/convert-screenshot-to-markdown-table-windows/)
-- [Offline OCR Software for Invoices on Windows 11](/CaptureOCR/blog/posts/offline-ocr-software-invoices-windows-11/)
-- [Batch OCR Multiple Regions Single Session Windows](/CaptureOCR/blog/posts/batch-ocr-multiple-regions-single-session-windows/)
+- [How to Convert Screenshot to Markdown Table on Windows](/blog/posts/convert-screenshot-to-markdown-table-windows/)
+- [Offline OCR Software for Invoices on Windows 11](/blog/posts/offline-ocr-software-invoices-windows-11/)
+- [Batch OCR Multiple Regions Single Session Windows](/blog/posts/batch-ocr-multiple-regions-single-session-windows/)

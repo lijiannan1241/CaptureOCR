@@ -1,14 +1,14 @@
 # Site
 title: "CaptureOCR"
 description: "CaptureOCR turns Windows screenshots into structured text: capture multiple regions, annotate them, and export Markdown or CSV with offline PP-OCRv6 OCR for Chinese, English, and mixed layouts."
-url: "https://lijiannan1241.github.io"
-baseurl: "/CaptureOCR"
+url: "https://captureocr.pages.dev/"
+baseurl: ""
 
 # Language & author
 lang: en
 author:
   name: "CaptureOCR"
-  url: "https://lijiannan1241.github.io/CaptureOCR/"
+  url: "https://captureocr.pages.dev/"
 
 # Theme
 theme: minima
@@ -61,5 +61,5 @@ exclude:
 
 # Header pages
 header_pages:
-  - index.md
+  - index.html
   - blog/index.md

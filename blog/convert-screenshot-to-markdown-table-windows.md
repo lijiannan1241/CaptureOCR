@@ -5,7 +5,7 @@ description: "Turn screenshot regions into a clean Markdown table with coordinat
 date: 2026-10-28
 author: nannan2008
 tags: [markdown, tutorial, windows, documentation]
-canonical_url: https://lijiannan1241.github.io/CaptureOCR/blog/posts/convert-screenshot-to-markdown-table-windows/
+canonical_url: https://captureocr.pages.dev/blog/posts/convert-screenshot-to-markdown-table-windows/
 ---
 
 # How to Convert Screenshot to Markdown Table on Windows
@@ -142,6 +142,6 @@ Low-confidence rows (under 0.90) often need review. In your editor, search for `
 ---
 
 **Related reads:**
-- [How to Extract Text from Multiple Screenshots at Once](/CaptureOCR/blog/posts/extract-text-multiple-screenshots-windows/)
-- [Export Screenshot to CSV with Coordinates and Confidence](/CaptureOCR/blog/posts/export-screenshot-to-csv-coordinates-confidence/)
-- [Batch OCR Multiple Regions Single Session Windows](/CaptureOCR/blog/posts/batch-ocr-multiple-regions-single-session-windows/)
+- [How to Extract Text from Multiple Screenshots at Once](/blog/posts/extract-text-multiple-screenshots-windows/)
+- [Export Screenshot to CSV with Coordinates and Confidence](/blog/posts/export-screenshot-to-csv-coordinates-confidence/)
+- [Batch OCR Multiple Regions Single Session Windows](/blog/posts/batch-ocr-multiple-regions-single-session-windows/)
