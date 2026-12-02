@@ -53,6 +53,7 @@ a:hover { color:var(--color-primary-hover); }
 .brand { display:flex; align-items:center; gap:0.5rem; font-weight:700; font-size:1.05rem; color:var(--color-text); text-decoration:none; }
 .brand-mark { display:flex; width:26px; height:26px; flex-shrink:0; }
 .nav-toggle { display:none; background:none; border:none; padding:0.4rem; cursor:pointer; color:var(--color-text); }
+.nav-toggle svg { width:22px; height:22px; display:block; }
 .site-nav { display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap; }
 .site-nav a { font-size:0.85rem; font-weight:500; color:var(--color-text-muted); padding:0.3rem 0.5rem; border-radius:var(--radius-sm); transition:color var(--transition), background var(--transition); }
 .site-nav a:hover { color:var(--color-primary); background:rgba(37,99,235,0.08); }
