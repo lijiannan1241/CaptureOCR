@@ -1,6 +1,6 @@
 # CaptureOCR
 
-> CaptureOCR is an offline screenshot OCR tool for Windows 10/11 that turns screen regions into structured Markdown tables or CSV rows with coordinates and confidence scores. It runs PP-OCRv6 locally on the device, handles Chinese, English and mixed CJK/Latin layouts, and is sold as a one-time $11.99 purchase on the Microsoft Store.
+> CaptureOCR is an offline screenshot OCR tool for Windows 10/11 that turns screen regions into structured Markdown tables or CSV rows with coordinates and confidence scores. It runs PP-OCRv6 locally on the device, handles Chinese, English and mixed CJK/Latin layouts, and is sold as a one-time $11.99 (Store prices are regional and may change) purchase on the Microsoft Store.
 
 CaptureOCR is a desktop application, not a web service: no account, no upload, no subscription. One capture session can grab 10 or more regions and OCR them in a single batch, then export a numbered table — the difference from tools that only save a folder of PNG files.
 
