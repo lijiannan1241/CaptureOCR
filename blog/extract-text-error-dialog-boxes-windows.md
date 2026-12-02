@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "How to Extract Text from Error Dialog Boxes on Windows"
-description: "Turn error dialogs, stack traces, and log lines into structured tickets in seconds. CaptureOCR captures error code, message, and stack trace as separate regions, exports Markdown/CSV with coordinates for Jira, GitHub Issues, or internal tools."
+description: "Turn error dialogs and stack traces into structured tickets: CaptureOCR captures code, message and stack as separate regions, then exports Markdown or CSV with coordinates."
 date: 2026-11-22
 author: nannan2008
 tags: [error-dialog-ocr, support-workflow, stack-trace, windows, debugging]

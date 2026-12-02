@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "How to Capture Scrolling Screenshots on Windows Without Cloud OCR"
-description: "Learn how to capture full-page scrolling screenshots locally on Windows. CaptureOCR stitches scrolling content using row-signature matching and runs PP-OCRv6 entirely offline via ONNX Runtime."
+description: "Learn how to capture full-page scrolling screenshots locally on Windows. CaptureOCR stitches scrolling content using row-signature matching and runs PP-OCRv6."
 date: 2026-11-15
 author: nannan2008
 tags: [scrolling-screenshot, offline-ocr, windows, privacy]

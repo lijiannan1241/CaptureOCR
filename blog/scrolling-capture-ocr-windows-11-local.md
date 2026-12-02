@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Scrolling Capture OCR on Windows 11: Local Processing, No Cloud"
-description: "Capture full-page scrolling screenshots and run OCR locally on Windows 11. CaptureOCR uses row-signature stitching (32 buckets) and tiled PP-OCRv6 via ONNX Runtime. No cloud upload, works offline."
+description: "Capture full-page scrolling screenshots and run OCR locally on Windows 11. CaptureOCR uses row-signature stitching (32 buckets) and tiled PP-OCRv6 via ONNX."
 date: 2026-11-25
 author: nannan2008
 tags: [scrolling-capture, windows-11, local-ocr, offline, onnx-runtime]

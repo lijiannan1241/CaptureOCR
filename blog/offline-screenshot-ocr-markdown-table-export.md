@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Offline Screenshot OCR Tool That Exports Markdown Tables"
-description: "Turn screenshot regions into clean Markdown tables with coordinates and confidence. No manual formatting. Paste into GitHub, Notion, Obsidian, or documentation. Works fully offline."
+description: "Turn screenshot regions into clean Markdown tables with coordinates and confidence. Paste straight into GitHub, Notion or Obsidian — fully offline."
 date: 2026-11-19
 author: nannan2008
 tags: [markdown-export, ocr, offline, documentation, windows]

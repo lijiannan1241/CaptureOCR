@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Best Offline OCR for Chinese Invoices on Windows 11"
-description: "Process Chinese invoices locally with PP-OCRv6. Extract vendor, date, line items, and totals to CSV. No cloud upload, no subscription. $2.99 one-time on Microsoft Store."
+description: "Process Chinese invoices locally with PP-OCRv6. Extract vendor, date, line items, and totals to CSV. No cloud upload, no subscription."
 date: 2026-11-16
 author: nannan2008
 tags: [invoice-ocr, chinese-ocr, offline-ocr, windows-11, finance]

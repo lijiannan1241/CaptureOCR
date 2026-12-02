@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "How to Extract Text from Multiple Screenshots at Once on Windows"
-description: "Stop taking one screenshot at a time. Learn how to capture 10+ regions in a single session and export structured Markdown or CSV with coordinates and confidence scores."
+description: "Stop taking one screenshot at a time. Learn how to capture 10+ regions in a single session and export structured Markdown or CSV with coordinates and."
 date: 2026-10-28
 author: nannan2008
 tags: [tutorial, windows, ocr, productivity]

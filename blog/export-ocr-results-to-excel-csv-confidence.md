@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Export OCR Results to Excel CSV with Confidence Scores"
-description: "CaptureOCR exports CSV with region coordinates, line numbers, confidence scores, OCR mode, and model hash. UTF-8 BOM for Excel. Ready for Python, data pipelines, or audit trails."
+description: "CaptureOCR exports CSV with region coordinates, line numbers, confidence scores, OCR mode, and model hash. UTF-8 BOM for Excel."
 date: 2026-11-24
 author: nannan2008
 tags: [excel-csv, ocr-confidence, data-export, windows, automation]

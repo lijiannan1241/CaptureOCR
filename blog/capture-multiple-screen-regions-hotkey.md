@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Capture Multiple Screen Regions at Once with Windows Hotkey"
-description: "Stop the capture-OCR-copy loop. Press Ctrl+Shift+X, drag 10+ regions, auto-numbered ①②③. Batch OCR and export structured data in one session. No more context switching."
+description: "Stop the capture-OCR-copy loop. Press Ctrl+Shift+X, drag 10+ regions, auto-numbered ①②③. Batch OCR and export structured data in one session."
 date: 2026-11-20
 author: nannan2008
 tags: [hotkey, multi-region-capture, windows-shortcuts, ocr, productivity]

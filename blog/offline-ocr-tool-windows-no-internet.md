@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "OCR Tool That Works Offline on Windows Without Internet"
-description: "CaptureOCR runs PP-OCRv6 locally via ONNX Runtime. Tiny model (6.6 MB) bundled in installer — works immediately after install. No cloud API, no telemetry, no account required."
+description: "CaptureOCR runs PP-OCRv6 locally via ONNX Runtime. Tiny model (6.6 MB) bundled in installer — works immediately after install."
 date: 2026-11-21
 author: nannan2008
 tags: [offline-ocr, windows, privacy, onnx-runtime, no-internet]

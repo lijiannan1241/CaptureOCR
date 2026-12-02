@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "How to Export Screenshot OCR to CSV with Coordinates and Confidence"
-description: "CaptureOCR exports CSV with region coordinates (x,y,w,h), line numbers, confidence scores, OCR mode, and model hash. UTF-8 BOM for Excel. Ready for Python, data pipelines, or audit trails."
+description: "CaptureOCR exports CSV with region coordinates (x,y,w,h), line numbers, confidence scores, OCR mode, and model hash. UTF-8 BOM for Excel."
 date: 2026-11-17
 author: nannan2008
 tags: [csv-export, ocr-data, coordinates, confidence-scores, windows]
