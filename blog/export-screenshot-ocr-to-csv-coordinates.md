@@ -5,7 +5,7 @@ description: "CaptureOCR exports CSV with region coordinates (x,y,w,h), line num
 date: 2026-11-17
 author: nannan2008
 tags: [csv-export, ocr-data, coordinates, confidence-scores, windows]
-canonical_url: https://lijiannan1241.github.io/CaptureOCR/blog/posts/export-screenshot-ocr-to-csv-coordinates/
+canonical_url: https://captureocr.pages.dev/blog/posts/export-screenshot-ocr-to-csv-coordinates/
 ---
 
 # How to Export Screenshot OCR to CSV with Coordinates and Confidence
@@ -213,6 +213,6 @@ Export `.snipx` → unzip → `session.json` contains normalized boxes (0–1 re
 ---
 
 **Related reads:**
-- [How to Convert Screenshot to Markdown Table on Windows](/CaptureOCR/blog/convert-screenshot-to-markdown-table-windows)
-- [Batch OCR Multiple Regions Single Session Windows](/CaptureOCR/blog/batch-ocr-multiple-regions-single-session-windows)
-- [PP-OCRv6 vs Windows Snipping Tool OCR Comparison](/CaptureOCR/blog/pp-ocrv6-vs-windows-snipping-tool-ocr-comparison)
+- [How to Convert Screenshot to Markdown Table on Windows](/blog/convert-screenshot-to-markdown-table-windows)
+- [Batch OCR Multiple Regions Single Session Windows](/blog/batch-ocr-multiple-regions-single-session-windows)
+- [PP-OCRv6 vs Windows Snipping Tool OCR Comparison](/blog/pp-ocrv6-vs-windows-snipping-tool-ocr-comparison)

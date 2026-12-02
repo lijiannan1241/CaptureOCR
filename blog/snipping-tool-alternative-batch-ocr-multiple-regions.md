@@ -5,7 +5,7 @@ description: "Tired of single-region OCR? CaptureOCR captures 10+ regions in one
 date: 2026-11-18
 author: nannan2008
 tags: [snipping-tool-alternative, batch-ocr, multi-region, windows, productivity]
-canonical_url: https://lijiannan1241.github.io/CaptureOCR/blog/posts/snipping-tool-alternative-batch-ocr-multiple-regions.md
+canonical_url: https://captureocr.pages.dev/blog/posts/snipping-tool-alternative-batch-ocr-multiple-regions.md
 ---
 
 # Windows Snipping Tool Alternative for Batch OCR Multiple Regions
@@ -194,6 +194,6 @@ Share `.snipx` with colleague → they open in CaptureOCR → full session resto
 ---
 
 **Related reads:**
-- [How to Extract Text from Multiple Screenshots at Once](/CaptureOCR/blog/extract-text-multiple-screenshots-windows)
-- [Extract Error Messages from Screenshots: Support Workflow](/CaptureOCR/blog/extract-error-messages-from-screenshot-windows)
-- [Export Screenshot OCR to CSV with Coordinates](/CaptureOCR/blog/export-screenshot-ocr-to-csv-coordinates)
+- [How to Extract Text from Multiple Screenshots at Once](/blog/extract-text-multiple-screenshots-windows)
+- [Extract Error Messages from Screenshots: Support Workflow](/blog/extract-error-messages-from-screenshot-windows)
+- [Export Screenshot OCR to CSV with Coordinates](/blog/export-screenshot-ocr-to-csv-coordinates)

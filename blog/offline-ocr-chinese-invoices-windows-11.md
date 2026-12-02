@@ -5,7 +5,7 @@ description: "Process Chinese invoices locally with PP-OCRv6. Extract vendor, da
 date: 2026-11-16
 author: nannan2008
 tags: [invoice-ocr, chinese-ocr, offline-ocr, windows-11, finance]
-canonical_url: https://lijiannan1241.github.io/CaptureOCR/blog/posts/offline-ocr-chinese-invoices-windows-11/
+canonical_url: https://captureocr.pages.dev/blog/posts/offline-ocr-chinese-invoices-windows-11/
 ---
 
 # Best Offline OCR for Chinese Invoices on Windows 11
@@ -132,6 +132,6 @@ The 30 MB download happens once. After that, it's just as offline as Fast mode.
 ---
 
 **Related reads:**
-- [How to Extract Text from Multiple Screenshots at Once](/CaptureOCR/blog/extract-text-multiple-screenshots-windows)
-- [How to Export Screenshot OCR to CSV with Coordinates](/CaptureOCR/blog/export-screenshot-ocr-to-csv-coordinates)
-- [PP-OCRv6 vs Windows Snipping Tool OCR Comparison](/CaptureOCR/blog/pp-ocrv6-vs-windows-snipping-tool-ocr-comparison)
+- [How to Extract Text from Multiple Screenshots at Once](/blog/extract-text-multiple-screenshots-windows)
+- [How to Export Screenshot OCR to CSV with Coordinates](/blog/export-screenshot-ocr-to-csv-coordinates)
+- [PP-OCRv6 vs Windows Snipping Tool OCR Comparison](/blog/pp-ocrv6-vs-windows-snipping-tool-ocr-comparison)

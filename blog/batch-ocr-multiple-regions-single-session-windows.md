@@ -5,7 +5,7 @@ description: "Capture 10+ regions once, recognize all at once, export structured
 date: 2026-10-28
 author: nannan2008
 tags: [batch-ocr, workflow, windows, productivity]
-canonical_url: https://lijiannan1241.github.io/CaptureOCR/blog/posts/batch-ocr-multiple-regions-single-session-windows/
+canonical_url: https://captureocr.pages.dev/blog/posts/batch-ocr-multiple-regions-single-session-windows/
 ---
 
 # Batch OCR Multiple Regions in a Single Session on Windows
@@ -191,6 +191,6 @@ Share `.snipx` with colleague → they open in CaptureOCR → full session resto
 ---
 
 **Related reads:**
-- [How to Extract Text from Multiple Screenshots at Once](/CaptureOCR/blog/posts/extract-text-multiple-screenshots-windows/)
-- [Extract Error Messages from Screenshots: Support Workflow](/CaptureOCR/blog/posts/extract-error-messages-from-screenshot-windows/)
-- [Export Screenshot to CSV with Coordinates and Confidence](/CaptureOCR/blog/posts/export-screenshot-to-csv-coordinates-confidence/)
+- [How to Extract Text from Multiple Screenshots at Once](/blog/posts/extract-text-multiple-screenshots-windows/)
+- [Extract Error Messages from Screenshots: Support Workflow](/blog/posts/extract-error-messages-from-screenshot-windows/)
+- [Export Screenshot to CSV with Coordinates and Confidence](/blog/posts/export-screenshot-to-csv-coordinates-confidence/)

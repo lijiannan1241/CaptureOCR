@@ -5,7 +5,7 @@ description: "Stop the capture-OCR-copy loop. Press Ctrl+Shift+X, drag 10+ regio
 date: 2026-11-20
 author: nannan2008
 tags: [hotkey, multi-region-capture, windows-shortcuts, ocr, productivity]
-canonical_url: https://lijiannan1241.github.io/CaptureOCR/blog/posts/capture-multiple-screen-regions-hotkey/
+canonical_url: https://captureocr.pages.dev/blog/posts/capture-multiple-screen-regions-hotkey/
 ---
 
 # Capture Multiple Screen Regions at Once with Windows Hotkey
@@ -128,6 +128,6 @@ No more `Win+Shift+S` → copy → paste → repeat loops. One session, structur
 ---
 
 **Related reads:**
-- [How to Extract Text from Multiple Screenshots at Once](/CaptureOCR/blog/extract-text-multiple-screenshots-windows)
-- [Batch OCR Multiple Regions Single Session Windows](/CaptureOCR/blog/batch-ocr-multiple-regions-single-session-windows)
-- [Export Screenshot OCR to CSV with Coordinates](/CaptureOCR/blog/export-screenshot-ocr-to-csv-coordinates)
+- [How to Extract Text from Multiple Screenshots at Once](/blog/extract-text-multiple-screenshots-windows)
+- [Batch OCR Multiple Regions Single Session Windows](/blog/batch-ocr-multiple-regions-single-session-windows)
+- [Export Screenshot OCR to CSV with Coordinates](/blog/export-screenshot-ocr-to-csv-coordinates)

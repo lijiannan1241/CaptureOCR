@@ -5,7 +5,7 @@ description: "How CaptureOCR bundles PP-OCRv6 with ONNX Runtime for zero-depende
 date: 2026-11-23
 author: nannan2008
 tags: [pp-ocrv6, onnx-runtime, windows, local-ocr, model-management]
-canonical_url: https://lijiannan1241.github.io/CaptureOCR/blog/posts/pp-ocrv6-windows-onnx-runtime-setup/
+canonical_url: https://captureocr.pages.dev/blog/posts/pp-ocrv6-windows-onnx-runtime-setup/
 ---
 
 # PP-OCRv6 Windows ONNX Runtime Setup: Local OCR Without Python Dependencies
@@ -212,6 +212,6 @@ pip install --no-deps rapidocr
 ---
 
 **Related reads:**
-- [PP-OCRv6 vs Windows Snipping Tool OCR Comparison](/CaptureOCR/blog/pp-ocrv6-vs-windows-snipping-tool-ocr-comparison)
-- [Offline OCR Tool That Works on Windows Without Internet](/CaptureOCR/blog/offline-ocr-tool-windows-no-internet)
-- [Best Offline OCR for Chinese Invoices on Windows 11](/CaptureOCR/blog/offline-ocr-chinese-invoices-windows-11)
+- [PP-OCRv6 vs Windows Snipping Tool OCR Comparison](/blog/pp-ocrv6-vs-windows-snipping-tool-ocr-comparison)
+- [Offline OCR Tool That Works on Windows Without Internet](/blog/offline-ocr-tool-windows-no-internet)
+- [Best Offline OCR for Chinese Invoices on Windows 11](/blog/offline-ocr-chinese-invoices-windows-11)

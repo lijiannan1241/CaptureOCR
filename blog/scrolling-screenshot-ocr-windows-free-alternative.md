@@ -5,7 +5,7 @@ description: "Compare scrolling capture tools. CaptureOCR uses row-signature sti
 date: 2026-10-28
 author: nannan2008
 tags: [scrolling-screenshot, ocr, windows, comparison]
-canonical_url: https://lijiannan1241.github.io/CaptureOCR/blog/posts/scrolling-screenshot-ocr-windows-free-alternative/
+canonical_url: https://captureocr.pages.dev/blog/posts/scrolling-screenshot-ocr-windows-free-alternative/
 ---
 
 # Scrolling Screenshot OCR on Windows: Free Alternative vs CaptureOCR
@@ -133,6 +133,6 @@ If scrolling fails: capture regions manually. It's slower but 100% reliable.
 ---
 
 **Related reads:**
-- [How to Extract Text from Multiple Screenshots at Once](/CaptureOCR/blog/posts/extract-text-multiple-screenshots-windows/)
-- [Batch OCR Multiple Regions Single Session Windows](/CaptureOCR/blog/posts/batch-ocr-multiple-regions-single-session-windows/)
-- [PP-OCRv6 vs Windows Snipping Tool OCR Comparison](/CaptureOCR/blog/posts/pp-ocrv6-vs-windows-snipping-tool-ocr-comparison/)
+- [How to Extract Text from Multiple Screenshots at Once](/blog/posts/extract-text-multiple-screenshots-windows/)
+- [Batch OCR Multiple Regions Single Session Windows](/blog/posts/batch-ocr-multiple-regions-single-session-windows/)
+- [PP-OCRv6 vs Windows Snipping Tool OCR Comparison](/blog/posts/pp-ocrv6-vs-windows-snipping-tool-ocr-comparison/)

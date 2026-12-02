@@ -5,7 +5,7 @@ description: "Head-to-head test: PP-OCRv6 (CaptureOCR) vs Windows built-in OCR o
 date: 2026-10-28
 author: nannan2008
 tags: [pp-ocrv6, comparison, windows-ocr, benchmark]
-canonical_url: https://lijiannan1241.github.io/CaptureOCR/blog/posts/pp-ocrv6-vs-windows-snipping-tool-ocr-comparison/
+canonical_url: https://captureocr.pages.dev/blog/posts/pp-ocrv6-vs-windows-snipping-tool-ocr-comparison/
 ---
 
 # PP-OCRv6 vs Windows Snipping Tool OCR: Detailed Comparison (2026)
@@ -179,6 +179,6 @@ For compliance/offline requirements: **Yes**. Only option with full local proces
 ---
 
 **Related reads:**
-- [Best Screenshot OCR Tool for Chinese Text on Windows](/CaptureOCR/blog/posts/best-screenshot-ocr-tool-chinese-text-windows/)
-- [Offline OCR Software for Invoices on Windows 11](/CaptureOCR/blog/posts/offline-ocr-software-invoices-windows-11/)
-- [How to Extract Text from Multiple Screenshots at Once](/CaptureOCR/blog/posts/extract-text-multiple-screenshots-windows/)
+- [Best Screenshot OCR Tool for Chinese Text on Windows](/blog/posts/best-screenshot-ocr-tool-chinese-text-windows/)
+- [Offline OCR Software for Invoices on Windows 11](/blog/posts/offline-ocr-software-invoices-windows-11/)
+- [How to Extract Text from Multiple Screenshots at Once](/blog/posts/extract-text-multiple-screenshots-windows/)
