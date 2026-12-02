@@ -259,6 +259,9 @@ kbd { font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font
   .site-nav a { padding:0.65rem 1rem; font-size:0.95rem; }
   .lang-switch { border-left:none; border-top:1px solid var(--color-border); padding:0.4rem 1rem 0; margin:0.4rem 0 0; width:100%; justify-content:flex-start; }
   .site-nav .btn { width:100%; justify-content:center; margin-top:0.4rem; }
+  /* 隐藏的移动端菜单不再参与布局，避免撑出横向滚动 */
+  .site-nav:not(.open) { display:none; }
+  .site-nav.open { display:flex; }
   .nav-toggle { display:flex; }
   .stats-grid { grid-template-columns:repeat(2,1fr); }
 }
