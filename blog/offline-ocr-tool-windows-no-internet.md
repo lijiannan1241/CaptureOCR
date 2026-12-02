@@ -5,7 +5,7 @@ description: "CaptureOCR runs PP-OCRv6 locally via ONNX Runtime. Tiny model (6.6
 date: 2026-11-21
 author: nannan2008
 tags: [offline-ocr, windows, privacy, onnx-runtime, no-internet]
-canonical_url: https://captureocr.pages.dev/blog/posts/offline-ocr-tool-windows-no-internet/
+canonical_url: https://captureocr.pages.dev/blog/offline-ocr-tool-windows-no-internet
 ---
 
 # OCR Tool That Works Offline on Windows Without Internet

@@ -5,7 +5,7 @@ description: "Stop taking one screenshot at a time. Learn how to capture 10+ reg
 date: 2026-10-28
 author: nannan2008
 tags: [tutorial, windows, ocr, productivity]
-canonical_url: https://captureocr.pages.dev/blog/posts/extract-text-multiple-screenshots-windows/
+canonical_url: https://captureocr.pages.dev/blog/extract-text-multiple-screenshots-windows
 ---
 
 # How to Extract Text from Multiple Screenshots at Once on Windows
@@ -121,6 +121,6 @@ No retyping. No "wait, which cell was this?" The coordinates tell you exactly wh
 ---
 
 **Related reads:**
-- [How to Convert Screenshot to Markdown Table on Windows](/blog/posts/convert-screenshot-to-markdown-table-windows/)
-- [Offline OCR Software for Invoices on Windows 11](/blog/posts/offline-ocr-software-invoices-windows-11/)
-- [Batch OCR Multiple Regions Single Session Windows](/blog/posts/batch-ocr-multiple-regions-single-session-windows/)
+- [How to Convert Screenshot to Markdown Table on Windows](/blog/convert-screenshot-to-markdown-table-windows)
+- [Offline OCR Software for Invoices on Windows 11](/blog/offline-ocr-software-invoices-windows-11)
+- [Batch OCR Multiple Regions Single Session Windows](/blog/batch-ocr-multiple-regions-single-session-windows)

@@ -5,7 +5,7 @@ description: "Turn screenshot regions into clean Markdown tables with coordinate
 date: 2026-11-19
 author: nannan2008
 tags: [markdown-export, ocr, offline, documentation, windows]
-canonical_url: https://captureocr.pages.dev/blog/posts/offline-screenshot-ocr-markdown-table-export/
+canonical_url: https://captureocr.pages.dev/blog/offline-screenshot-ocr-markdown-table-export
 ---
 
 # Offline Screenshot OCR Tool That Exports Markdown Tables

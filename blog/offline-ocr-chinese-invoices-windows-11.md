@@ -5,7 +5,7 @@ description: "Process Chinese invoices locally with PP-OCRv6. Extract vendor, da
 date: 2026-11-16
 author: nannan2008
 tags: [invoice-ocr, chinese-ocr, offline-ocr, windows-11, finance]
-canonical_url: https://captureocr.pages.dev/blog/posts/offline-ocr-chinese-invoices-windows-11/
+canonical_url: https://captureocr.pages.dev/blog/offline-ocr-chinese-invoices-windows-11
 ---
 
 # Best Offline OCR for Chinese Invoices on Windows 11

@@ -5,7 +5,7 @@ description: "Compare PP-OCRv6 vs Windows built-in OCR for mixed Chinese/English
 date: 2026-10-28
 author: nannan2008
 tags: [chinese-ocr, windows, pp-ocrv6, comparison]
-canonical_url: https://captureocr.pages.dev/blog/posts/best-screenshot-ocr-tool-chinese-text-windows/
+canonical_url: https://captureocr.pages.dev/blog/best-screenshot-ocr-tool-chinese-text-windows
 ---
 
 # Best Screenshot OCR Tool for Chinese Text on Windows (2026)
@@ -139,8 +139,6 @@ $2.99 one-time. [Try it from Microsoft Store](https://apps.microsoft.com/store/d
 ---
 
 **Related reads:**
-
-**Related reads:**
-- [Offline OCR Software for Invoices on Windows 11](/blog/posts/offline-ocr-software-invoices-windows-11/)
-- [How to Extract Text from Multiple Screenshots at Once](/blog/posts/extract-text-multiple-screenshots-windows/)
-- [PP-OCRv6 vs Windows Snipping Tool OCR Comparison](/blog/posts/pp-ocrv6-vs-windows-snipping-tool-ocr-comparison/)
+- [Offline OCR Software for Invoices on Windows 11](/blog/offline-ocr-software-invoices-windows-11)
+- [How to Extract Text from Multiple Screenshots at Once](/blog/extract-text-multiple-screenshots-windows)
+- [PP-OCRv6 vs Windows Snipping Tool OCR Comparison](/blog/pp-ocrv6-vs-windows-snipping-tool-ocr-comparison)

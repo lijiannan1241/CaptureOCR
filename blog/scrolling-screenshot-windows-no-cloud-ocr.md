@@ -5,7 +5,7 @@ description: "Learn how to capture full-page scrolling screenshots locally on Wi
 date: 2026-11-15
 author: nannan2008
 tags: [scrolling-screenshot, offline-ocr, windows, privacy]
-canonical_url: https://captureocr.pages.dev/blog/posts/scrolling-screenshot-windows-no-cloud-ocr/
+canonical_url: https://captureocr.pages.dev/blog/scrolling-screenshot-windows-no-cloud-ocr
 ---
 
 # How to Capture Scrolling Screenshots on Windows Without Cloud OCR

@@ -5,7 +5,7 @@ description: "Capture full-page scrolling screenshots and run OCR locally on Win
 date: 2026-11-25
 author: nannan2008
 tags: [scrolling-capture, windows-11, local-ocr, offline, onnx-runtime]
-canonical_url: https://captureocr.pages.dev/blog/posts/scrolling-capture-ocr-windows-11-local/
+canonical_url: https://captureocr.pages.dev/blog/scrolling-capture-ocr-windows-11-local
 ---
 
 # Scrolling Capture OCR on Windows 11: Local Processing, No Cloud

@@ -5,7 +5,7 @@ description: "How CaptureOCR bundles PP-OCRv6 with ONNX Runtime for zero-depende
 date: 2026-11-23
 author: nannan2008
 tags: [pp-ocrv6, onnx-runtime, windows, local-ocr, model-management]
-canonical_url: https://captureocr.pages.dev/blog/posts/pp-ocrv6-windows-onnx-runtime-setup/
+canonical_url: https://captureocr.pages.dev/blog/pp-ocrv6-windows-onnx-runtime-setup
 ---
 
 # PP-OCRv6 Windows ONNX Runtime Setup: Local OCR Without Python Dependencies

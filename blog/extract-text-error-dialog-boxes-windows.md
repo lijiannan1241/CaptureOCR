@@ -5,7 +5,7 @@ description: "Turn error dialogs, stack traces, and log lines into structured ti
 date: 2026-11-22
 author: nannan2008
 tags: [error-dialog-ocr, support-workflow, stack-trace, windows, debugging]
-canonical_url: https://captureocr.pages.dev/blog/posts/extract-text-error-dialog-boxes-windows/
+canonical_url: https://captureocr.pages.dev/blog/extract-text-error-dialog-boxes-windows
 ---
 
 # How to Extract Text from Error Dialog Boxes on Windows

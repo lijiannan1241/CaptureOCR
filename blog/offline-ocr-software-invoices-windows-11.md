@@ -5,7 +5,7 @@ description: "Process invoices locally with PP-OCRv6. Extract vendor, date, line
 date: 2026-10-28
 author: nannan2008
 tags: [invoice, ocr, offline, windows-11, finance]
-canonical_url: https://captureocr.pages.dev/blog/posts/offline-ocr-software-invoices-windows-11/
+canonical_url: https://captureocr.pages.dev/blog/offline-ocr-software-invoices-windows-11
 ---
 
 # Offline OCR Software for Invoices on Windows 11: No Cloud, No Subscription
@@ -124,6 +124,6 @@ The 30 MB download happens once. After that, it's just as offline as Fast mode.
 ---
 
 **Related reads:**
-- [How to Extract Text from Multiple Screenshots at Once](/blog/posts/extract-text-multiple-screenshots-windows/)
-- [Convert Screenshot to Markdown Table on Windows](/blog/posts/convert-screenshot-to-markdown-table-windows/)
-- [Best Screenshot OCR Tool for Chinese Text Windows](/blog/posts/best-screenshot-ocr-tool-chinese-text-windows/)
+- [How to Extract Text from Multiple Screenshots at Once](/blog/extract-text-multiple-screenshots-windows)
+- [Convert Screenshot to Markdown Table on Windows](/blog/convert-screenshot-to-markdown-table-windows)
+- [Best Screenshot OCR Tool for Chinese Text Windows](/blog/best-screenshot-ocr-tool-chinese-text-windows)

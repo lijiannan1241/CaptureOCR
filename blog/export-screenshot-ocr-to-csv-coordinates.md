@@ -5,7 +5,7 @@ description: "CaptureOCR exports CSV with region coordinates (x,y,w,h), line num
 date: 2026-11-17
 author: nannan2008
 tags: [csv-export, ocr-data, coordinates, confidence-scores, windows]
-canonical_url: https://captureocr.pages.dev/blog/posts/export-screenshot-ocr-to-csv-coordinates/
+canonical_url: https://captureocr.pages.dev/blog/export-screenshot-ocr-to-csv-coordinates
 ---
 
 # How to Export Screenshot OCR to CSV with Coordinates and Confidence
