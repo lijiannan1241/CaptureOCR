@@ -14,6 +14,28 @@ CaptureOCR runs entirely on your device. This page collects the fastest answers 
 
 **Store purchases and refunds** are handled by Microsoft. For an order, payment or refund question, use the [Microsoft Store support page](https://support.microsoft.com/) rather than GitHub.
 
+## FAQ quick links
+
+New here? Jump straight to the answer:
+
+| Question | Jump to |
+| --- | --- |
+| Does it work offline? | [Internet connection](#does-captureocr-need-an-internet-connection) |
+| Which languages are supported? | [Languages](#which-languages-does-it-recognise) |
+| What can I export? | [Export formats](#what-does-it-export) |
+| Long pages or many regions? | [Long capture and batch](#can-i-capture-a-long-page-or-several-regions-at-once) |
+| Windows version and price? | [Requirements and licence](#which-windows-versions-are-supported) |
+| Where are my captures stored? | [Data storage](#where-are-my-captures-stored) |
+
+**Fixing a problem?**
+
+- [OCR reads the wrong characters](#ocr-reads-the-wrong-characters)
+- [Hotkey does not fire](#the-hotkey-does-not-fire)
+- [Excel opens the CSV with broken text](#excel-opens-the-csv-with-broken-text-or-lost-zeros)
+- [Poor recognition on high-DPI displays](#recognition-is-poor-on-a-high-dpi-or-multi-monitor-setup)
+- [A long screenshot stops partway](#a-long-screenshot-stops-partway)
+- [Hand a capture to a colleague](#i-need-to-hand-a-capture-to-a-colleague)
+
 ## Start here
 
 | I want to… | Go to |
@@ -26,25 +48,25 @@ CaptureOCR runs entirely on your device. This page collects the fastest answers 
 
 ## Frequently asked questions
 
-**Does CaptureOCR need an internet connection?**
+### Does CaptureOCR need an internet connection?
 No. Recognition uses a bundled PP-OCRv6 model and runs locally. The app works with the network disabled. Only the optional large-model download needs a connection, and no image data is sent with that request.
 
-**Which languages does it recognise?**
+### Which languages does it recognise?
 Chinese (Simplified and Traditional), English and mixed Chinese–English text in the same capture. For mixed text, use accurate mode.
 
-**What does it export?**
+### What does it export?
 Markdown tables, CSV and plain text. The CSV has twelve columns including region coordinates, line index, confidence score, OCR mode and a model hash — see [Every CSV column explained](/blog/export-screenshot-ocr-to-csv-coordinates).
 
-**Can I capture a long page or several regions at once?**
+### Can I capture a long page or several regions at once?
 Yes. Scrolling capture stitches long content locally; multi-region capture lets you select many boxes in one pass and recognise them together. See [Scrolling capture, no cloud](/blog/scrolling-screenshot-windows-no-cloud-ocr) and [Batch OCR in one session](/blog/batch-ocr-multiple-regions-single-session-windows).
 
-**Which Windows versions are supported?**
+### Which Windows versions are supported?
 Windows 10 and 11, x64.
 
-**Is it a subscription?**
+### Is it a subscription?
 No. CaptureOCR is a one-time purchase through the Microsoft Store — $11.99 once, no subscription.
 
-**Where are my captures stored?**
+### Where are my captures stored?
 Only where you save them. The app does not upload or retain your images or recognised text. See the [privacy policy](/privacy/) for the full statement.
 
 ## Troubleshooting by symptom

@@ -85,3 +85,4 @@ header_pages:
   - index.html
   - blog/index.md
   - tech/index.md
+  - support.md

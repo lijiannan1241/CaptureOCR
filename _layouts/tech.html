@@ -159,7 +159,7 @@
           <h3>{% if is_zh %}资源{% else %}Resources{% endif %}</h3>
           <ul>
             <li><a href="https://github.com/lijiannan1241/CaptureOCR">GitHub</a></li>
-            <li><a href="https://github.com/lijiannan1241/CaptureOCR/issues">{% if is_zh %}支持{% else %}Support{% endif %}</a></li>
+            <li><a href="{% if is_zh %}/zh/support/{% else %}/support/{% endif %}">{% if is_zh %}支持{% else %}Support{% endif %}</a></li>
             <li><a href="/privacy/">{% if is_zh %}隐私{% else %}Privacy{% endif %}</a></li>
             <li><a href="{% if is_zh %}/zh/feed.xml{% else %}/feed.xml{% endif %}">RSS / Atom</a></li>
             <li><a href="/sitemap.xml">Sitemap</a></li>
