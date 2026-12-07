@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+{% assign is_zh = false %}{% if page.lang == "zh-Hans" %}{% assign is_zh = true %}{% endif %}
+<html lang="{% if is_zh %}zh-Hans{% else %}en{% endif %}">
+<head>
+  <meta charset="utf-8">
+  <meta name="google-site-verification" content="google62978c85f5e67e5d">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | escape }} | CaptureOCR</title>
+  <meta name="description" content="{{ page.description | escape }}">
+  <link rel="canonical" href="{% if page.canonical_url %}{{ page.canonical_url }}{% else %}https://captureocr.pages.dev{{ page.url }}{% endif %}">
+  {% if is_zh %}
+  <link rel="alternate" hreflang="en" href="https://captureocr.pages.dev{{ page.alt_url }}">
+  <link rel="alternate" hreflang="zh-Hans" href="https://captureocr.pages.dev{{ page.url }}">
+  <link rel="alternate" hreflang="x-default" href="https://captureocr.pages.dev{{ page.alt_url }}">
+  {% else %}
+  <link rel="alternate" hreflang="en" href="https://captureocr.pages.dev{{ page.url }}">
+  <link rel="alternate" hreflang="zh-Hans" href="https://captureocr.pages.dev{{ page.alt_url }}">
+  <link rel="alternate" hreflang="x-default" href="https://captureocr.pages.dev{{ page.url }}">
+  {% endif %}
+  <meta property="og:type" content="{% if page.date %}article{% else %}website{% endif %}">
+  <meta property="og:site_name" content="CaptureOCR">
+  <meta property="og:title" content="{{ page.title | escape }}">
+  <meta property="og:description" content="{{ page.description | escape }}">
+  <meta property="og:url" content="{% if page.canonical_url %}{{ page.canonical_url }}{% else %}https://captureocr.pages.dev{{ page.url }}{% endif %}">
+  <meta property="og:image" content="https://captureocr.pages.dev{{ page.image | default: '/assets/og-cover.png' }}">
+  <meta property="og:locale" content="{% if is_zh %}zh_CN{% else %}en_US{% endif %}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ page.title | escape }}">
+  <meta name="twitter:description" content="{{ page.description | escape }}">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#2563eb">
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/og-cover.png">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <link rel="alternate" type="application/atom+xml" href="https://captureocr.pages.dev/feed.xml" title="CaptureOCR">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"{% if page.date %}BlogPosting{% else %}CollectionPage{% endif %}","headline":{{ page.title | jsonify }},"description":{{ page.description | jsonify }},"inLanguage":"{% if is_zh %}zh-Hans{% else %}en{% endif %}","url":"https://captureocr.pages.dev{{ page.url }}","mainEntityOfPage":"https://captureocr.pages.dev{{ page.url }}"{% if page.date %},"datePublished":"{{ page.date | date: '%Y-%m-%d' }}","dateModified":"{{ page.date | date: '%Y-%m-%d' }}","author":{"@type":"Person","name":"nannan2008","url":"https://captureocr.pages.dev/{% if is_zh %}zh/{% endif %}"},"publisher":{"@type":"Organization","name":"CaptureOCR","logo":{"@type":"ImageObject","url":"https://captureocr.pages.dev/assets/og-cover.png"}},"isPartOf":{"@type":"CreativeWorkSeries","name":"{% if is_zh %}CaptureOCR 技术深度{% else %}CaptureOCR Engineering Deep Dives{% endif %}","url":"https://captureocr.pages.dev{% if is_zh %}/zh/tech/{% else %}/tech/{% endif %}"},"about":{"@type":"SoftwareApplication","name":"CaptureOCR","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11","offers":{"@type":"Offer","price":"{% if is_zh %}85{% else %}11.99{% endif %}","priceCurrency":"{% if is_zh %}CNY{% else %}USD{% endif %}"}}}{% endif %}</script>
+  <style>
+    .zh-article{max-width:820px;margin:0 auto;padding:44px 20px 56px}
+    .zh-article .crumbs{font-size:13px;color:var(--color-text-muted);margin-bottom:14px}
+    .zh-article .crumbs a{color:var(--color-text-muted)}
+    .zh-article h1{font-size:30px;line-height:1.35;margin:0 0 18px;letter-spacing:-.2px}
+    .zh-article h2{font-size:21px;line-height:1.45;margin:36px 0 12px;padding-top:6px}
+    .zh-article h3{font-size:17px;margin:24px 0 8px}
+    .zh-article p,.zh-article li{font-size:16px;line-height:1.85}
+    .zh-article p{margin:0 0 16px}
+    .zh-article ul,.zh-article ol{margin:0 0 18px;padding-left:22px}
+    .zh-article li{margin:6px 0}
+    .zh-article a{text-decoration:underline;text-underline-offset:2px}
+    .zh-article table{width:100%;border-collapse:collapse;margin:0 0 22px;font-size:14.5px;display:block;overflow-x:auto}
+    .zh-article th,.zh-article td{border:1px solid var(--color-border);padding:10px 12px;text-align:left;vertical-align:top}
+    .zh-article th{background:var(--color-bg-alt);font-weight:600;white-space:nowrap}
+    .zh-article pre{background:#0f172a;color:#e8eefc;padding:16px;border-radius:10px;overflow:auto;font-size:13.5px;line-height:1.65;margin:0 0 20px}
+    .zh-article code{background:rgba(37,99,235,.08);padding:2px 6px;border-radius:4px;font-size:13.5px}
+    .zh-article pre code{background:none;padding:0;color:inherit}
+    .zh-article blockquote{margin:0 0 20px;padding:4px 0 4px 14px;border-left:3px solid var(--color-primary);color:var(--color-text-muted)}
+    .zh-article hr{margin:34px 0;border:0;border-top:1px solid var(--color-border)}
+    .zh-article .post-cta{margin:36px 0 0;padding:20px;border:1px solid var(--color-border);border-radius:14px;background:var(--color-surface)}
+    .zh-article .post-cta p{margin:0 0 10px;font-size:14.5px;color:var(--color-text-muted)}
+    .zh-article .series-nav{margin:40px 0 0;padding:18px 20px;border:1px solid var(--color-border);border-radius:14px;background:var(--color-bg-alt)}
+    .zh-article .series-nav p{margin:0 0 10px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--color-text-muted)}
+    .zh-article .series-nav ol{margin:0;padding-left:20px}
+    .zh-article .series-nav li{font-size:14.5px;margin:6px 0}
+    @media (max-width:640px){.zh-article h1{font-size:25px}.zh-article h2{font-size:19px}.zh-article p,.zh-article li{font-size:15.5px}}
+  </style>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{% raw %}{"token": "af67430422fd46f696313cf220e055ac"}{% endraw %}'></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">{% if is_zh %}跳到主要内容{% else %}Skip to content{% endif %}</a>
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="{% if is_zh %}/zh/{% else %}/{% endif %}" aria-label="CaptureOCR">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" role="presentation">
+            <rect x="2" y="4" width="10" height="10" rx="2" fill="#2563eb"/>
+            <rect x="14" y="4" width="8" height="10" rx="2" fill="#2563eb"/>
+            <rect x="2" y="16" width="10" height="6" rx="2" fill="#2563eb"/>
+            <rect x="14" y="16" width="8" height="6" rx="2" fill="#2563eb"/>
+            <path d="M4 6h6M4 9h4M15 5h5M15 8h3M15 17h5M15 20h3" stroke="#fff" stroke-width="1.5" stroke-linecap="round" opacity="0.9"/>
+          </svg>
+        </span>
+        CaptureOCR
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="{% if is_zh %}打开菜单{% else %}Open menu{% endif %}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="{% if is_zh %}主导航{% else %}Main{% endif %}">
+        {% if is_zh %}
+        <a href="/zh/#problem">问题</a>
+        <a href="/zh/#features">功能</a>
+        <a href="/zh/#how-it-works">如何使用</a>
+        <a href="/zh/#faq">常见问题</a>
+        <a href="/zh/pricing/">定价</a>
+        <a href="/zh/blog/">博客</a>
+        <a href="/zh/tech/"{% if page.nav_section == "tech" %} aria-current="page"{% endif %}>技术深度</a>
+        {% else %}
+        <a href="/#problem">Problem</a>
+        <a href="/#features">Features</a>
+        <a href="/#how-it-works">How it works</a>
+        <a href="/#faq">FAQ</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/blog/">Blog</a>
+        <a href="/tech/"{% if page.nav_section == "tech" %} aria-current="page"{% endif %}>Engineering</a>
+        {% endif %}
+        <span class="lang-switch" aria-label="{% if is_zh %}语言{% else %}Language{% endif %}">
+          <a href="{{ page.alt_url }}" hreflang="{% if is_zh %}en{% else %}zh-Hans{% endif %}" lang="{% if is_zh %}en{% else %}zh-Hans{% endif %}"{% if is_zh %}{% else %} aria-current="page"{% endif %}>{% if is_zh %}EN{% else %}中文{% endif %}</a>
+          <a href="{{ page.url }}" hreflang="{% if is_zh %}zh-Hans{% else %}en{% endif %}" lang="{% if is_zh %}zh-Hans{% else %}en{% endif %}" aria-current="page">{% if is_zh %}中文{% else %}EN{% endif %}</a>
+        </span>
+        <a class="btn btn-primary" href="https://apps.microsoft.com/detail/9pbp8vbg4rj1?hl=zh-CN&gl=CN" rel="noopener" target="_blank">{% if is_zh %}获取应用{% else %}Get the app{% endif %}</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="zh-article">
+      <div class="crumbs"><a href="{% if is_zh %}/zh/{% else %}/{% endif %}">{% if is_zh %}首页{% else %}Home{% endif %}</a>{% if page.crumb_parent %} / <a href="{{ page.crumb_parent_url }}">{{ page.crumb_parent }}</a>{% endif %}</div>
+      {{ content }}
+      <div class="post-cta">
+        {% if is_zh %}
+        <p>CaptureOCR：Windows 10/11 多区域截图 OCR，离线 PP-OCRv6，导出带坐标与置信度的 Markdown / CSV。¥85 一次性买断，无账号、无订阅；价格由 Microsoft Store 按地区、税费与汇率设定，可能随市场调整，下单时以商店页面为准。</p>
+        <a class="btn btn-primary" href="https://apps.microsoft.com/detail/9pbp8vbg4rj1?hl=zh-CN&gl=CN" rel="noopener" target="_blank">在 Microsoft Store 获取</a>
+        {% else %}
+        <p>CaptureOCR turns Windows screenshots into structured text: multi-region capture, annotation, and Markdown / CSV export with coordinates and confidence, all from offline PP-OCRv6. $11.99 one-time, no account, no subscription. Microsoft sets regional prices and may revise them, so check the Store page before buying.</p>
+        <a class="btn btn-primary" href="https://apps.microsoft.com/detail/9pbp8vbg4rj1?hl=en-US&gl=US" rel="noopener" target="_blank">Get it on Microsoft Store</a>
+        {% endif %}
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="{% if is_zh %}/zh/{% else %}/{% endif %}">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" role="presentation">
+                <rect x="2" y="4" width="10" height="10" rx="2" fill="#2563eb"/>
+                <rect x="14" y="4" width="8" height="10" rx="2" fill="#2563eb"/>
+                <rect x="2" y="16" width="10" height="6" rx="2" fill="#2563eb"/>
+                <rect x="14" y="16" width="8" height="6" rx="2" fill="#2563eb"/>
+                <path d="M4 6h6M4 9h4M15 5h5M15 8h3M15 17h5M15 20h3" stroke="#fff" stroke-width="1.5" stroke-linecap="round" opacity="0.9"/>
+              </svg>
+            </span>
+            CaptureOCR
+          </a>
+          <p>{% if is_zh %}Windows 截图 OCR 工作流：多区域捕获、标注、导出结构化 Markdown/CSV，离线 PP-OCRv6。{% else %}Windows screenshot OCR workflow: capture multiple regions, annotate, and export structured Markdown/CSV with offline PP-OCRv6.{% endif %}</p>
+        </div>
+        <div class="footer-col">
+          <h3>{% if is_zh %}产品{% else %}Product{% endif %}</h3>
+          <ul>
+            <li><a href="{% if is_zh %}/zh/#features{% else %}/#features{% endif %}">{% if is_zh %}功能{% else %}Features{% endif %}</a></li>
+            <li><a href="{% if is_zh %}/zh/pricing/{% else %}/pricing/{% endif %}">{% if is_zh %}定价{% else %}Pricing{% endif %}</a></li>
+            <li><a href="{% if is_zh %}/zh/blog/{% else %}/blog/{% endif %}">{% if is_zh %}博客{% else %}Blog{% endif %}</a></li>
+            <li><a href="{% if is_zh %}/zh/tech/{% else %}/tech/{% endif %}">{% if is_zh %}技术深度{% else %}Engineering{% endif %}</a></li>
+            <li><a href="https://apps.microsoft.com/detail/9pbp8vbg4rj1?hl=zh-CN&gl=CN" rel="noopener" target="_blank">{% if is_zh %}微软商店{% else %}Microsoft Store{% endif %}</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>{% if is_zh %}资源{% else %}Resources{% endif %}</h3>
+          <ul>
+            <li><a href="https://github.com/lijiannan1241/CaptureOCR">GitHub</a></li>
+            <li><a href="https://github.com/lijiannan1241/CaptureOCR/issues">{% if is_zh %}支持{% else %}Support{% endif %}</a></li>
+            <li><a href="/privacy/">{% if is_zh %}隐私{% else %}Privacy{% endif %}</a></li>
+            <li><a href="/feed.xml">RSS / Atom</a></li>
+            <li><a href="/sitemap.xml">Sitemap</a></li>
+            <li><a href="{% if is_zh %}/{% else %}/zh/{% endif %}" hreflang="{% if is_zh %}en{% else %}zh-Hans{% endif %}" lang="{% if is_zh %}en{% else %}zh-Hans{% endif %}">{% if is_zh %}English{% else %}中文页面{% endif %}</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 nannan2008. CaptureOCR {% if is_zh %}版本{% else %}version{% endif %} 1.0.0.0.</p>
+        <p>{% if is_zh %}独立应用。Microsoft、Windows 和 Microsoft Store 为 Microsoft Corporation 商标。PP-OCRv6 模型采用 Apache-2.0 许可。{% else %}Independent app. Microsoft, Windows and Microsoft Store are trademarks of Microsoft Corporation. PP-OCRv6 models are Apache-2.0 licensed.{% endif %}</p>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function(){
+      var btn=document.querySelector('.nav-toggle'),nav=document.getElementById('site-nav');
+      if(btn&&nav){btn.addEventListener('click',function(){var o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o?'true':'false');});}
+    })();
+  </script>
+</body>
+</html>

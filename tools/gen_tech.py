@@ -1,0 +1,252 @@
+#!/usr/bin/env python3
+"""把 tech-articles/ 下的五组技术深度文渲染成站点页面（/tech/ 与 /zh/tech/）。
+
+源文件是投稿底稿（Nov 2026），直接搬到站上会带三处与产品现状不符的内容：
+价格（$2.99 / ¥21 → $11.99 / ¥85）、导出格式（JSON 只在 .snipx 内部，不是独立
+导出格式）、滚动截图的硬上限表（20,000 px 是下限不是上限，重试是 3 次不是 4 次）。
+这里统一修正后再加 front matter 与系列内链，输出幂等。
+
+用法：python tools/gen_tech.py
+"""
+
+from __future__ import annotations
+
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SRC = ROOT / "tech-articles"
+SITE = "https://captureocr.pages.dev"
+DATE = "2026-12-07"
+
+# (源文件序号, slug, 英文标题, 中文标题, 英文描述, 中文描述, 英文标签, 中文标签)
+ARTICLES = [
+    (
+        1,
+        "architecture-local-first-ocr-app",
+        "CaptureOCR Architecture: Building a Local-First Windows OCR Application",
+        "CaptureOCR 架构设计：构建本地优先的 Windows OCR 应用",
+        "How a PySide6 + ONNX Runtime desktop OCR app is actually put together: process boundaries, "
+        "the two-tier model strategy, DPI-aware multi-monitor capture, tiled OCR for tall images, "
+        "and the measured numbers behind each decision.",
+        "PySide6 + ONNX Runtime 的桌面 OCR 应用怎么搭：进程边界、两档模型策略、"
+        "DPI 感知的多显示器捕获、长图切片识别，以及每个决定背后的实测数字。",
+        ["engineering", "architecture", "pyside6", "onnx"],
+        ["技术深度", "架构", "PySide6", "ONNX"],
+    ),
+    (
+        2,
+        "pp-ocrv6-onnx-runtime-integration",
+        "Integrating PP-OCRv6 with ONNX Runtime: A Practical Guide",
+        "PP-OCRv6 与 ONNX Runtime 集成实战",
+        "Wiring PP-OCRv6 into ONNX Runtime on Windows: session options, the detection setting that "
+        "actually moves latency (`limit_type=max`), model loading and eviction, and the pitfalls "
+        "that cost the most hours.",
+        "在 Windows 上把 PP-OCRv6 接进 ONNX Runtime：会话配置、真正影响延迟的检测参数"
+        "（`limit_type=max`）、模型加载与卸载，以及最费时间的几个坑。",
+        ["engineering", "onnx", "pp-ocrv6", "performance"],
+        ["技术深度", "ONNX", "PP-OCRv6", "性能"],
+    ),
+    (
+        3,
+        "multi-region-capture-dpi-windows",
+        "Multi-Region Capture & DPI Handling on Windows",
+        "Windows 上的多区域捕获与 DPI 处理",
+        "Why screenshot coordinates drift on a 125% display: logical versus physical pixels, the "
+        "selection-to-capture pipeline, cross-monitor selections, stable region identity, and a "
+        "window-frame offset bug worth knowing about.",
+        "125% 缩放下截图坐标为什么会错位：逻辑像素与物理像素的分界、从选择到捕获的流水线、"
+        "跨显示器选区、稳定区域身份，以及一个值得知道的窗口边框偏移 bug。",
+        ["engineering", "dpi", "multi-monitor", "windows"],
+        ["技术深度", "DPI", "多显示器", "Windows"],
+    ),
+    (
+        4,
+        "scrolling-capture-row-signature-stitching",
+        "Scrolling Capture Implementation: Row-Signature Stitching",
+        "滚动捕获实现：行签名拼接",
+        "Stitching a scrolling screenshot without template matching: 1D row signatures, MAE shift "
+        "search, why 32 buckets is the number, sticky-header tolerance, adaptive wheel steps and "
+        "the hard caps that keep it from eating memory.",
+        "不用模板匹配怎么拼滚动截图：一维行签名、MAE 位移搜索、为什么是 32 个列桶、"
+        "吸顶元素容错、自适应滚轮步长，以及防止吃满内存的硬上限。",
+        ["engineering", "scrolling-capture", "stitching", "opencv"],
+        ["技术深度", "滚动截图", "图像拼接", "OpenCV"],
+    ),
+    (
+        5,
+        "export-system-markdown-csv-session-package",
+        "Export System Design: Structured Output for OCR Results",
+        "导出系统设计：OCR 结果的结构化输出",
+        "Designing OCR output that survives the next tool: the session data model, Markdown / CSV / "
+        "TXT exports, the `.snipx` round-trip package, and why tables come back as lines instead "
+        "of a reconstructed grid.",
+        "让 OCR 结果能直接进入下一个工具：会话数据模型、Markdown / CSV / TXT 导出、"
+        "`.snipx` 往返包，以及为什么表格回来的是行而不是重建的网格。",
+        ["engineering", "export", "csv", "markdown"],
+        ["技术深度", "导出", "CSV", "Markdown"],
+    ),
+]
+
+# ---------------------------------------------------------------- 内容修正 -- #
+
+#: 源稿写的是 11 月 7 日的旧价（还混着一个 $6.99），站上一律 $11.99 / 大陆 ¥85。
+PRICE_FIXES = [
+    ("$2.99", "$11.99"),
+    ("$6.99", "$11.99"),
+    ("¥21", "¥85"),
+]
+
+#: 应用没有独立 JSON 导出（JSON 只存在于 .snipx 内部），源稿这句会误导。
+FORMAT_FIX_EN = (
+    "— $11.99 one-time, exports Markdown/CSV/JSON/Session.",
+    "— $11.99 one-time, exports Markdown, CSV and TXT, plus a `.snipx` session package.",
+)
+FORMAT_FIX_ZH = (
+    "— ¥85 一次性购买，导出 Markdown/CSV/JSON/会话包。",
+    "— ¥85 一次性购买，导出 Markdown / CSV / TXT，另可打包成 `.snipx` 会话包。",
+)
+
+#: 源稿的硬上限表把 20,000 px 当成了上限，实际它是 height_cap_for() 的下限；
+#: 单帧重试是 3 次（infra/scroll_capture.py:705 `for attempt in range(3)`）。
+CAPS_OLD_EN = """| Max frames | 999 | Prevent infinite loops |
+| Max canvas height | 20,000 px | 999 frames × 4K would OOM |
+| Min canvas height | 20,000 px | Actually a minimum for "long enough" detection |
+| Retry limit | 4 per frame | After 4 failures, give up with reason |"""
+
+CAPS_NEW_EN = """| Max frames | 999 | Product cap on how many frames one capture may take |
+| Canvas height cap | `max(20,000 px, 512 MB ÷ (width × channels))` | 999 frames at 4K width would need a three-million-pixel-tall canvas, so the cap is derived from a 512 MB memory budget; 20,000 px is only the floor |
+| Retry per frame | 3 attempts | After three failed shift searches on a frame, stop and report the reason code |"""
+
+CAPS_OLD_ZH = """| 最大帧数 | 999 | 防无限循环 |
+| 最大画布高度 | 20,000 px | 999帧×4K 会 OOM |
+| 最小画布高度 | 20,000 px | 其实是 "足够长" 的判定门槛 |
+| 单帧重试 | 4 次 | 4 次失败后给出原因并放弃 |"""
+
+CAPS_NEW_ZH = """| 最大帧数 | 999 | 产品约定的单次捕获帧数上限 |
+| 画布高度上限 | `max(20,000 px, 512 MB ÷ (宽 × 通道))` | 999 帧 × 4K 宽能拼出三百万像素高的画布，所以上限按 512 MB 内存预算反算，20,000 px 只是下限 |
+| 单帧重试 | 3 次 | 三次位移搜索都失败就停下，给出原因码 |"""
+
+
+def fix_body(text: str, lang: str, slug: str) -> str:
+    for old, new in PRICE_FIXES:
+        text = text.replace(old, new)
+
+    if slug == "export-system-markdown-csv-session-package":
+        pair = FORMAT_FIX_EN if lang == "en" else FORMAT_FIX_ZH
+        if pair[0] not in text:
+            raise SystemExit(f"导出格式那行没找到：{lang} {slug}")
+        text = text.replace(pair[0], pair[1])
+
+    if slug == "scrolling-capture-row-signature-stitching":
+        old, new = (CAPS_OLD_EN, CAPS_NEW_EN) if lang == "en" else (CAPS_OLD_ZH, CAPS_NEW_ZH)
+        if old not in text:
+            raise SystemExit(f"硬上限表没找到：{lang} {slug}")
+        text = text.replace(old, new)
+
+    return text
+
+
+def series_nav(current: str, lang: str) -> str:
+    """系列内链：放在 Resources 之前，让五篇互相串起来。"""
+    head = (
+        '<div class="series-nav">\n'
+        f'<p>CaptureOCR Engineering Deep Dives · {len(ARTICLES)} parts</p>\n'
+        "<ol>\n"
+    ) if lang == "en" else (
+        '<div class="series-nav">\n'
+        f'<p>CaptureOCR 技术深度 · 共 {len(ARTICLES)} 篇</p>\n'
+        "<ol>\n"
+    )
+    rows = []
+    for num, slug, title_en, title_zh, *_ in ARTICLES:
+        title = title_en if lang == "en" else title_zh
+        # HTML 块里的 & 必须转义，否则 kramdown 不会替我们处理
+        title = title.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+        prefix = "" if lang == "en" else "/zh"
+        mark = " ←" if slug == current else ""
+        rows.append(f'<li><a href="{prefix}/tech/{slug}/">{title}</a>{mark}</li>\n')
+    return head + "".join(rows) + "</ol>\n</div>\n"
+
+
+def insert_series(text: str, current: str, lang: str) -> str:
+    marker = "## Resources" if lang == "en" else "## 资源链接"
+    idx = text.find(marker)
+    if idx == -1:
+        raise SystemExit(f"找不到 {marker}，无法插入系列导航：{current}")
+    return text[:idx] + series_nav(current, lang) + "\n---\n\n" + text[idx:]
+
+
+def yaml_str(value: str) -> str:
+    """front matter 里只出现普通文案，用双引号并转义即可。"""
+    return '"' + value.replace("\\", "\\\\").replace('"', '\\"') + '"'
+
+
+def front_matter(entry: tuple, lang: str) -> str:
+    num, slug, title_en, title_zh, desc_en, desc_zh, tags_en, tags_zh = entry
+    if lang == "en":
+        title, desc, tags = title_en, desc_en, tags_en
+        permalink = f"/tech/{slug}/"
+        alt = f"/zh/tech/{slug}/"
+    else:
+        title, desc, tags = title_zh, desc_zh, tags_zh
+        permalink = f"/zh/tech/{slug}/"
+        alt = f"/tech/{slug}/"
+
+    lines = [
+        "---",
+        "layout: tech",
+        f"lang: {'en' if lang == 'en' else 'zh-Hans'}",
+        f"title: {yaml_str(title)}",
+        f"description: {yaml_str(desc)}",
+        f"date: {DATE}",
+        "author: nannan2008",
+        "tags: [" + ", ".join(yaml_str(t) for t in tags) + "]",
+        f"permalink: {permalink}",
+        f"canonical_url: {SITE}{permalink}",
+        f"alt_url: {alt}",
+        "image: /assets/og-cover.png",
+        "nav_section: tech",
+        f"crumb_parent: {'Engineering' if lang == 'en' else '技术深度'}",
+        f"crumb_parent_url: {'/tech/' if lang == 'en' else '/zh/tech/'}",
+        "---",
+    ]
+    return "\n".join(lines)
+
+
+def build() -> int:
+    written = 0
+    for entry in ARTICLES:
+        num, slug = entry[0], entry[1]
+        for lang, folder in (("en", SRC / "en"), ("zh", SRC / "zh")):
+            matches = sorted(folder.glob(f"0{num}-*.md"))
+            if not matches:
+                raise SystemExit(f"缺源文件：{folder}/0{num}-*.md")
+            src = matches[0]
+
+            body = src.read_text(encoding="utf-8").strip()
+            if body.startswith("---"):
+                raise SystemExit(f"源文件已有 front matter，先确认：{src}")
+            body = fix_body(body, lang, slug)
+            body = insert_series(body, slug, lang)
+
+            out_dir = ROOT / ("tech" if lang == "en" else "zh/tech")
+            out_dir.mkdir(parents=True, exist_ok=True)
+            out = out_dir / f"{slug}.md"
+            out.write_text(front_matter(entry, lang) + "\n\n" + body + "\n", encoding="utf-8")
+            written += 1
+            print(f"  {out.relative_to(ROOT)}")
+
+    # 源稿里那个重复的备份文件没有存在价值
+    for bak in SRC.rglob("*.bak"):
+        bak.unlink()
+        print(f"  删除 {bak.relative_to(ROOT)}")
+
+    return written
+
+
+if __name__ == "__main__":
+    total = build()
+    print(f"done: {total} pages")
+    sys.exit(0)

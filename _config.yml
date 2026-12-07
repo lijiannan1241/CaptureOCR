@@ -72,8 +72,12 @@ exclude:
   - node_modules
   - "*.gemspec"
   - llms.txt
+  # 源稿与生成脚本不是页面：不让 Jekyll 把 .md 原样拷进站点
+  - tech-articles
+  - tools
 
 # Header pages
 header_pages:
   - index.html
   - blog/index.md
+  - tech/index.md

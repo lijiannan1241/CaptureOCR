@@ -9,6 +9,8 @@ image: "/assets/og-cover.png"
 
 Practical guides, comparisons, and workflows for getting the most out of screenshot OCR on Windows.
 
+Want to know how it is built rather than how to use it? The [engineering deep dives](/tech/) cover the architecture, the OCR pipeline, DPI handling, scroll stitching and the export format.
+
 ---
 
 <!-- new-guides-2026-12 -->

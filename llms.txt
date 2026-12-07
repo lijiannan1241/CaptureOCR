@@ -37,6 +37,8 @@ CaptureOCR is a desktop application, not a web service: no account, no upload, n
 - Home (English): https://captureocr.pages.dev/
 - 首页（简体中文）: https://captureocr.pages.dev/zh/
 - Blog (tutorials, comparisons, workflows): https://captureocr.pages.dev/blog/
+- Engineering deep dives (how the app is built): https://captureocr.pages.dev/tech/
+- 技术深度（中文）: https://captureocr.pages.dev/zh/tech/
 - Privacy policy: https://captureocr.pages.dev/privacy/
 
 ## Contact
@@ -85,3 +87,16 @@ CaptureOCR is a desktop application, not a web service: no account, no upload, n
 - 125% 缩放、多显示器下截图 OCR 为什么会错位 — https://captureocr.pages.dev/zh/blog/multi-monitor-dpi-ocr/
 - 极速模式还是精准模式：6.6 MB 与 30 MB 模型怎么选 — https://captureocr.pages.dev/zh/blog/fast-vs-accurate-ocr-mode/
 - 截图文件命名模板：别再手工改 Snip_2026…png — https://captureocr.pages.dev/zh/blog/capture-filename-template/
+
+## Engineering deep dives (/tech/)
+
+Developer-facing write-ups on how the application is built, with measured numbers and the
+places where the approach breaks. Five parts, each in English and Chinese:
+
+- Architecture: Building a Local-First Windows OCR Application — https://captureocr.pages.dev/tech/architecture-local-first-ocr-app/
+- Integrating PP-OCRv6 with ONNX Runtime — https://captureocr.pages.dev/tech/pp-ocrv6-onnx-runtime-integration/
+- Multi-Region Capture & DPI Handling on Windows — https://captureocr.pages.dev/tech/multi-region-capture-dpi-windows/
+- Scrolling Capture: Row-Signature Stitching — https://captureocr.pages.dev/tech/scrolling-capture-row-signature-stitching/
+- Export System: Markdown, CSV and the .snipx Session Package — https://captureocr.pages.dev/tech/export-system-markdown-csv-session-package/
+
+Chinese equivalents use the same slugs under https://captureocr.pages.dev/zh/tech/.
