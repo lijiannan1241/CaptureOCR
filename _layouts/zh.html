@@ -9,7 +9,7 @@
   <link rel="canonical" href="https://captureocr.pages.dev{{ page.url }}">
   <link rel="alternate" hreflang="en" href="https://captureocr.pages.dev{{ page.alt_url | default: '/blog/' }}">
   <link rel="alternate" hreflang="zh-Hans" href="https://captureocr.pages.dev{{ page.url }}">
-  <link rel="alternate" hreflang="x-default" href="https://captureocr.pages.dev/">
+  <link rel="alternate" hreflang="x-default" href="https://captureocr.pages.dev{{ page.alt_url | default: '/' }}">
   <meta property="og:type" content="{% if page.date %}article{% else %}website{% endif %}">
   <meta property="og:site_name" content="CaptureOCR">
   <meta property="og:title" content="{{ page.title }}">
