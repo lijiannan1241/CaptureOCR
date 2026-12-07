@@ -124,7 +124,7 @@ SELECT
     elapsed_ms,
     model_hash,
     CURRENT_TIMESTAMP AS loaded_at
-FROM {{ source('raw', 'captureocr_csv') }}
+FROM {% raw %}{{ source('raw', 'captureocr_csv') }}{% endraw %}
 WHERE confidence >= 0.80
 ```
 

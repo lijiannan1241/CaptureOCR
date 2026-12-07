@@ -11,6 +11,43 @@ Practical guides, comparisons, and workflows for getting the most out of screens
 
 ---
 
+<!-- new-guides-2026-12 -->
+
+## Developer & support workflows
+
+### [Screenshot Code to Text on Windows: Which Characters Break OCR](/blog/screenshot-code-to-text)
+A prose screenshot survives two wrong characters. Code does not. Here is which character families always break, three things that actually raise accuracy, and how to recover indentation from the coordinates inside a session package.
+
+### [Full-Text Search Your Screenshot History on Windows](/blog/screenshot-history-full-text-search)
+Screenshots get lost because filenames carry no content. How a local screenshot history index works, what it can and cannot find, and why a two-character Chinese query takes the fallback path.
+
+### [Hand Off Screenshots as a .snipx Session Package](/blog/session-package-snipx-handoff)
+Sending a folder of PNGs forces the other person to redo your framing. A session package bundles the originals, the recognized text, per-line boxes and confidence, and the region order into one zip you can reopen.
+
+## Docs & content production
+
+### [Beautify Screenshots for Docs Without Losing the Text](/blog/beautify-screenshot-for-docs)
+Screenshots in docs need to be legible, focused, and not ugly. What annotation and beautify each change, how to tune the nine parameters, and why OCR still runs on the original after beautifying.
+
+### [Delayed Capture: Grab Context Menus, Dropdowns and Tooltips](/blog/delayed-capture-context-menus)
+The menu closes the instant the hotkey fires — the classic screenshot failure. Delayed capture postpones the shutter by 1 to 10 seconds so you can set the UI up first. Includes when to include the mouse cursor.
+
+### [Extract UI Strings into an i18n CSV, One Label per Region](/blog/ui-strings-to-i18n-csv)
+Localization glossaries often start from screenshots: legacy systems, competitor products, design mockups. How to frame one label per region, turn region numbers into glossary order, and which CSV columns actually matter.
+
+## Environment & output management
+
+### [Multi-Monitor and 125% Scaling: Why Screenshot OCR Breaks](/blog/multi-monitor-dpi-ocr)
+The same UI at 100% and 150% scaling yields coordinates 1.5× apart. Where logical pixels end and physical pixels begin, how to handle per-monitor scaling, and how to convert exported coordinates.
+
+### [Fast vs Accurate OCR Mode: Tiny (6.6 MB) vs Small (30 MB)](/blog/fast-vs-accurate-ocr-mode)
+The measured gap between the two tiers is 0.45 points of accuracy and 3× the latency. When that 0.45 is worth waiting for, how memory behaves, and why narrow strips used to be 8.9× slower.
+
+### [Filename Templates for Screenshots: Stop Renaming by Hand](/blog/capture-filename-template)
+The default filename is a timestamp, and three days later nobody knows which is which. What each of the seven placeholders produces, how templates are validated, how collisions are handled, and three templates worth copying.
+
+---
+
 ## Tutorials & Workflows
 
 ### [How to Extract Text from Multiple Screenshots at Once on Windows](/blog/extract-text-multiple-screenshots-windows)
@@ -80,6 +117,10 @@ Compare ShareX + CaptureOCR vs built-in scrolling. Row-signature stitching (32 b
 
 | Need | Start Here |
 |------|------------|
+| "Turn a code or log screenshot into text" | [Screenshot code to text](/blog/screenshot-code-to-text) |
+| "Find an old screenshot by what it said" | [History full-text search](/blog/screenshot-history-full-text-search) |
+| "Coordinates are off at 125% scaling" | [DPI and multi-monitor](/blog/multi-monitor-dpi-ocr) |
+| "Stop renaming Snip_2026... files" | [Filename templates](/blog/capture-filename-template) |
 | "I have 10 invoice fields to extract" | [Multiple screenshots at once](/blog/extract-text-multiple-screenshots-windows) |
 | "Process invoices offline" | [Invoice OCR offline](/blog/offline-ocr-software-invoices-windows-11) |
 | "Need Markdown for docs" | [Screenshot to Markdown](/blog/convert-screenshot-to-markdown-table-windows) |
@@ -108,7 +149,7 @@ Compare ShareX + CaptureOCR vs built-in scrolling. Row-signature stitching (32 b
 - **Download**: [CaptureOCR on Microsoft Store](https://apps.microsoft.com/detail/9pbp8vbg4rj1?hl=zh-CN&gl=CN) — $11.99 one-time
 - **GitHub**: [github.com/lijiannan1241/CaptureOCR](https://github.com/lijiannan1241/CaptureOCR)
 - **Issues/Support**: [GitHub Issues](https://github.com/lijiannan1241/CaptureOCR/issues)
-- **中文博客**: [/zh/blog/](/zh/blog/) — five Chinese guides on multi-region capture, invoices, error logs and tool comparison
+- **中文博客**: [/zh/blog/](/zh/blog/) — fourteen Chinese guides on multi-region capture, code and log extraction, screenshot history search, session handover, annotation, DPI scaling, model tiers and filename templates
 - **Full FAQ**: [/#frequently-asked-questions](/#frequently-asked-questions)
 
 ---

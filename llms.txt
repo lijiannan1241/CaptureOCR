@@ -50,3 +50,37 @@ CaptureOCR is a desktop application, not a web service: no account, no upload, n
 - 发票和报表的离线 OCR — https://captureocr.pages.dev/zh/blog/offline-invoice-ocr-csv/
 - 从报错截图里提取信息 — https://captureocr.pages.dev/zh/blog/extract-error-message-screenshot/
 - Windows 自带截图工具的 OCR 够用吗 — https://captureocr.pages.dev/zh/blog/windows-snipping-tool-ocr-limits/
+
+<!-- new-guides-2026-12 -->
+
+## New guides (December 2026)
+
+### Developer & support workflows
+
+- Screenshot Code to Text on Windows: Which Characters Break OCR — https://captureocr.pages.dev/blog/screenshot-code-to-text
+- Full-Text Search Your Screenshot History on Windows — https://captureocr.pages.dev/blog/screenshot-history-full-text-search
+- Hand Off Screenshots as a .snipx Session Package — https://captureocr.pages.dev/blog/session-package-snipx-handoff
+
+### Docs & content production
+
+- Beautify Screenshots for Docs Without Losing the Text — https://captureocr.pages.dev/blog/beautify-screenshot-for-docs
+- Delayed Capture: Grab Context Menus, Dropdowns and Tooltips — https://captureocr.pages.dev/blog/delayed-capture-context-menus
+- Extract UI Strings into an i18n CSV, One Label per Region — https://captureocr.pages.dev/blog/ui-strings-to-i18n-csv
+
+### Environment & output management
+
+- Multi-Monitor and 125% Scaling: Why Screenshot OCR Breaks — https://captureocr.pages.dev/blog/multi-monitor-dpi-ocr
+- Fast vs Accurate OCR Mode: Tiny (6.6 MB) vs Small (30 MB) — https://captureocr.pages.dev/blog/fast-vs-accurate-ocr-mode
+- Filename Templates for Screenshots: Stop Renaming by Hand — https://captureocr.pages.dev/blog/capture-filename-template
+
+### 中文（对应篇目）
+
+- 从代码和日志截图里捞文字：哪些字符一定会错，怎么校对 — https://captureocr.pages.dev/zh/blog/screenshot-code-to-text/
+- 截图历史记录全文检索：三个月前的报错还能搜回来 — https://captureocr.pages.dev/zh/blog/screenshot-history-full-text-search/
+- 用 .snipx 会话包交接截图：图、文字、坐标一起给出去 — https://captureocr.pages.dev/zh/blog/session-package-snipx-handoff/
+- 截图做文档配图：标注加一键美化，识别结果不受影响 — https://captureocr.pages.dev/zh/blog/beautify-screenshot-for-docs/
+- 延迟截图抓右键菜单、下拉框和悬停提示 — https://captureocr.pages.dev/zh/blog/delayed-capture-context-menus/
+- 把界面文案批量抽成 i18n 词表：一个标签一个区域 — https://captureocr.pages.dev/zh/blog/ui-strings-to-i18n-csv/
+- 125% 缩放、多显示器下截图 OCR 为什么会错位 — https://captureocr.pages.dev/zh/blog/multi-monitor-dpi-ocr/
+- 极速模式还是精准模式：6.6 MB 与 30 MB 模型怎么选 — https://captureocr.pages.dev/zh/blog/fast-vs-accurate-ocr-mode/
+- 截图文件命名模板：别再手工改 Snip_2026…png — https://captureocr.pages.dev/zh/blog/capture-filename-template/
