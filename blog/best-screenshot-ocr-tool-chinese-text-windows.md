@@ -143,4 +143,4 @@ $11.99 one-time. [Try it from Microsoft Store](https://apps.microsoft.com/detail
 - [How to Extract Text from Multiple Screenshots at Once](/blog/extract-text-multiple-screenshots-windows)
 - [PP-OCRv6 vs Windows Snipping Tool OCR Comparison](/blog/pp-ocrv6-vs-windows-snipping-tool-ocr-comparison)
 
-<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "af67430422fd46f696313cf220e055ac"}}'></script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{% raw %}{"token": "af67430422fd46f696313cf220e055ac"}{% endraw %}'></script>

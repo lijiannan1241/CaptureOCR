@@ -128,4 +128,4 @@ The 30 MB download happens once. After that, it's just as offline as Fast mode.
 - [Convert Screenshot to Markdown Table on Windows](/blog/convert-screenshot-to-markdown-table-windows)
 - [Best Screenshot OCR Tool for Chinese Text Windows](/blog/best-screenshot-ocr-tool-chinese-text-windows)
 
-<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "af67430422fd46f696313cf220e055ac"}}'></script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{% raw %}{"token": "af67430422fd46f696313cf220e055ac"}{% endraw %}'></script>

@@ -198,4 +198,4 @@ Share `.snipx` with colleague → they open in CaptureOCR → full session resto
 - [Extract Error Messages from Screenshots: Support Workflow](/blog/extract-error-messages-from-screenshot-windows)
 - [Export Screenshot OCR to CSV with Coordinates](/blog/export-screenshot-ocr-to-csv-coordinates)
 
-<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "af67430422fd46f696313cf220e055ac"}}'></script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{% raw %}{"token": "af67430422fd46f696313cf220e055ac"}{% endraw %}'></script>

@@ -155,4 +155,4 @@ Low-confidence rows (under 0.90) often need review. In your editor, search for `
 - [Export Screenshot OCR to CSV with Coordinates](/blog/export-screenshot-ocr-to-csv-coordinates)
 - [Batch OCR Multiple Regions Single Session Windows](/blog/batch-ocr-multiple-regions-single-session-windows)
 
-<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "af67430422fd46f696313cf220e055ac"}}'></script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{% raw %}{"token": "af67430422fd46f696313cf220e055ac"}{% endraw %}'></script>

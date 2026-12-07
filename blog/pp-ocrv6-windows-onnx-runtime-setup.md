@@ -216,4 +216,4 @@ pip install --no-deps rapidocr
 - [Offline OCR Tool That Works on Windows Without Internet](/blog/offline-ocr-tool-windows-no-internet)
 - [Best Offline OCR for Chinese Invoices on Windows 11](/blog/offline-ocr-chinese-invoices-windows-11)
 
-<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "af67430422fd46f696313cf220e055ac"}}'></script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{% raw %}{"token": "af67430422fd46f696313cf220e055ac"}{% endraw %}'></script>

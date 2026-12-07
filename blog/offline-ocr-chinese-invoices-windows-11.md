@@ -136,4 +136,4 @@ The 30 MB download happens once. After that, it's just as offline as Fast mode.
 - [How to Export Screenshot OCR to CSV with Coordinates](/blog/export-screenshot-ocr-to-csv-coordinates)
 - [PP-OCRv6 vs Windows Snipping Tool OCR Comparison](/blog/pp-ocrv6-vs-windows-snipping-tool-ocr-comparison)
 
-<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "af67430422fd46f696313cf220e055ac"}}'></script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{% raw %}{"token": "af67430422fd46f696313cf220e055ac"}{% endraw %}'></script>

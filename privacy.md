@@ -62,4 +62,4 @@ Since we do not store personal data from the app, there is normally nothing to e
 
 If the app ever gains an online feature that changes any of the above, this page will be updated and the effective date revised before that feature ships. Material changes will also be noted in the release notes.
 
-<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "af67430422fd46f696313cf220e055ac"}}'></script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{% raw %}{"token": "af67430422fd46f696313cf220e055ac"}{% endraw %}'></script>

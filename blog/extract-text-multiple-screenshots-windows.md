@@ -125,4 +125,4 @@ No retyping. No "wait, which cell was this?" The coordinates tell you exactly wh
 - [Offline OCR Software for Invoices on Windows 11](/blog/offline-ocr-software-invoices-windows-11)
 - [Batch OCR Multiple Regions Single Session Windows](/blog/batch-ocr-multiple-regions-single-session-windows)
 
-<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "af67430422fd46f696313cf220e055ac"}}'></script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{% raw %}{"token": "af67430422fd46f696313cf220e055ac"}{% endraw %}'></script>

@@ -183,4 +183,4 @@ For compliance/offline requirements: **Yes**. Only option with full local proces
 - [Offline OCR Software for Invoices on Windows 11](/blog/offline-ocr-software-invoices-windows-11)
 - [How to Extract Text from Multiple Screenshots at Once](/blog/extract-text-multiple-screenshots-windows)
 
-<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "af67430422fd46f696313cf220e055ac"}}'></script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{% raw %}{"token": "af67430422fd46f696313cf220e055ac"}{% endraw %}'></script>
