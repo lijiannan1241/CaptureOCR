@@ -70,6 +70,9 @@ Capture 10+ regions once, recognize all at once, export structured data. Elimina
 ### [Export Screenshot to CSV with Coordinates and Confidence](/blog/export-screenshot-to-csv-coordinates-confidence)
 Every row carries screen coordinates, line numbers, confidence scores, OCR mode, processing time, and model hash. Ready for Excel, Python, data pipelines.
 
+### [How to Export Screenshot OCR to CSV with Coordinates and Confidence](/blog/export-screenshot-ocr-to-csv-coordinates)
+All 12 CSV columns explained — session ID, region x/y/w/h, line index, confidence, text, mode, elapsed time and model hash — with UTF-8 BOM so Excel opens Chinese text correctly.
+
 ### [Annotate Screenshot and Still Extract Text on Windows](/blog/annotate-screenshot-still-extract-text-windows)
 Add arrows, highlights, mosaic, gradient backgrounds — the beautified image still yields extractable text. OCR runs on originals, annotation on canvas.
 
@@ -129,6 +132,7 @@ Compare ShareX + CaptureOCR vs built-in scrolling. Row-signature stitching (32 b
 | "Support ticket workflow" | [Error message extraction](/blog/extract-error-messages-from-screenshot-windows) |
 | "Batch 20 regions at once" | [Batch OCR single session](/blog/batch-ocr-multiple-regions-single-session-windows) |
 | "CSV with coordinates for Python" | [CSV export with confidence](/blog/export-screenshot-to-csv-coordinates-confidence) |
+| "Every CSV column explained" | [12-column CSV reference](/blog/export-screenshot-ocr-to-csv-coordinates) |
 | "Annotate + keep text" | [Annotate + OCR](/blog/annotate-screenshot-still-extract-text-windows) |
 | "Chinese text problems" | [Best Chinese OCR tool](/blog/best-screenshot-ocr-tool-chinese-text-windows) |
 | "Is it better than Windows OCR?" | [PP-OCRv6 vs Windows comparison](/blog/pp-ocrv6-vs-windows-snipping-tool-ocr-comparison) |
