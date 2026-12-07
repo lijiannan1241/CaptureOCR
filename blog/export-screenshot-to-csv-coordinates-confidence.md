@@ -6,6 +6,7 @@ date: 2026-10-28
 author: nannan2008
 tags: [csv, export, data, windows, automation]
 canonical_url: https://captureocr.pages.dev/blog/export-screenshot-to-csv-coordinates-confidence
+image: /assets/img/blog/export-screenshot-to-csv-coordinates-confidence.png
 ---
 
 # Export Screenshot to CSV with Coordinates and Confidence on Windows

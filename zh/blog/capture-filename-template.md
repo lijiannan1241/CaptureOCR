@@ -81,3 +81,8 @@ image: /assets/img/blog/capture-filename-template.png
 设一次模板，后面几百张图都受益。这是投入产出比最高的一次设置。
 
 相关阅读：[截图历史记录全文检索](/zh/blog/screenshot-history-full-text-search/)、[用会话包交接截图](/zh/blog/session-package-snipx-handoff/)。见[定价页](/zh/pricing/)。
+
+---
+
+**在自己的屏幕上试一次。** 文中这套流程在 CaptureOCR 里是原生功能：框选区域、离线 PP-OCRv6 识别、导出 Markdown 或 CSV。[Microsoft Store 上 ¥85 买断](https://apps.microsoft.com/detail/9pbp8vbg4rj1)，无订阅。
+

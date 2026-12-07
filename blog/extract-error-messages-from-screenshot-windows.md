@@ -6,6 +6,8 @@ date: 2026-10-28
 author: nannan2008
 tags: [support, error-handling, workflow, windows]
 canonical_url: https://captureocr.pages.dev/blog/extract-error-messages-from-screenshot-windows
+alt_url: /zh/blog/extract-error-message-screenshot/
+image: /assets/img/blog/extract-error-messages-from-screenshot-windows.png
 ---
 
 # Extract Error Messages from Screenshots on Windows: Support Workflow

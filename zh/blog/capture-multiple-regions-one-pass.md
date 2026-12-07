@@ -8,6 +8,8 @@ author: nannan2008
 tags: [批量ocr, 多区域截图, 截图识字, windows]
 permalink: /zh/blog/capture-multiple-regions-one-pass/
 canonical_url: https://captureocr.pages.dev/zh/blog/capture-multiple-regions-one-pass/
+alt_url: /blog/capture-multiple-screen-regions-hotkey
+image: /assets/img/blog/capture-multiple-regions-one-pass.png
 ---
 
 # 一次框选多个区域批量 OCR：把十几次截图压成一次会话
@@ -72,3 +74,8 @@ canonical_url: https://captureocr.pages.dev/zh/blog/capture-multiple-regions-one
 
 
 相关阅读：[截图转 Markdown 表格](/zh/blog/screenshot-to-markdown-table/)、[发票与报表离线 OCR](/zh/blog/offline-invoice-ocr-csv/)。见[定价页](/zh/pricing/)。
+
+---
+
+**在自己的屏幕上试一次。** 文中这套流程在 CaptureOCR 里是原生功能：框选区域、离线 PP-OCRv6 识别、导出 Markdown 或 CSV。[Microsoft Store 上 ¥85 买断](https://apps.microsoft.com/detail/9pbp8vbg4rj1)，无订阅。
+

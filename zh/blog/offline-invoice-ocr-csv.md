@@ -8,6 +8,8 @@ author: nannan2008
 tags: [离线ocr, 发票识别, 报表, csv]
 permalink: /zh/blog/offline-invoice-ocr-csv/
 canonical_url: https://captureocr.pages.dev/zh/blog/offline-invoice-ocr-csv/
+alt_url: /blog/offline-ocr-chinese-invoices-windows-11
+image: /assets/img/blog/offline-invoice-ocr-csv.png
 ---
 
 # 发票和报表的离线 OCR：不上传、导出 CSV、逐项核对
@@ -77,3 +79,8 @@ canonical_url: https://captureocr.pages.dev/zh/blog/offline-invoice-ocr-csv/
 
 
 相关阅读：[一次框选多个区域](/zh/blog/capture-multiple-regions-one-pass/)、[报错截图提取](/zh/blog/extract-error-message-screenshot/)。见[定价页](/zh/pricing/)。
+
+---
+
+**在自己的屏幕上试一次。** 文中这套流程在 CaptureOCR 里是原生功能：框选区域、离线 PP-OCRv6 识别、导出 Markdown 或 CSV。[Microsoft Store 上 ¥85 买断](https://apps.microsoft.com/detail/9pbp8vbg4rj1)，无订阅。
+

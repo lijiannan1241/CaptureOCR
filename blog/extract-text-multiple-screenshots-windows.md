@@ -6,6 +6,7 @@ date: 2026-10-28
 author: nannan2008
 tags: [tutorial, windows, ocr, productivity]
 canonical_url: https://captureocr.pages.dev/blog/extract-text-multiple-screenshots-windows
+image: /assets/img/blog/extract-text-multiple-screenshots-windows.png
 ---
 
 # How to Extract Text from Multiple Screenshots at Once on Windows

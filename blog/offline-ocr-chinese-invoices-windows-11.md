@@ -6,6 +6,8 @@ date: 2026-11-16
 author: nannan2008
 tags: [invoice-ocr, chinese-ocr, offline-ocr, windows-11, finance]
 canonical_url: https://captureocr.pages.dev/blog/offline-ocr-chinese-invoices-windows-11
+alt_url: /zh/blog/offline-invoice-ocr-csv/
+image: /assets/img/blog/offline-ocr-chinese-invoices-windows-11.png
 ---
 
 # Best Offline OCR for Chinese Invoices on Windows 11

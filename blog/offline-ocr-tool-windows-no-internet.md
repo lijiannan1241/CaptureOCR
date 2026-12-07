@@ -6,6 +6,7 @@ date: 2026-11-21
 author: nannan2008
 tags: [offline-ocr, windows, privacy, onnx-runtime, no-internet]
 canonical_url: https://captureocr.pages.dev/blog/offline-ocr-tool-windows-no-internet
+image: /assets/img/blog/offline-ocr-tool-windows-no-internet.png
 ---
 
 # OCR Tool That Works Offline on Windows Without Internet

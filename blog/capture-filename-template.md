@@ -6,6 +6,7 @@ date: 2026-12-07
 author: nannan2008
 tags: [filename-template, file-organization, settings, workflow]
 canonical_url: https://captureocr.pages.dev/blog/capture-filename-template
+alt_url: /zh/blog/capture-filename-template/
 image: /assets/img/blog/capture-filename-template.png
 ---
 
@@ -78,6 +79,10 @@ Because it is the only search dimension that works **without opening the file**.
 Set the template once and the next few hundred captures inherit it. It is the highest-return setting in the whole app.
 
 Related: [Full-text search your screenshot history](/blog/screenshot-history-full-text-search), [hand off screenshots as a .snipx package](/blog/session-package-snipx-handoff).
+
+---
+
+**CaptureOCR does this on your own screen.** The workflow above is what the app does natively on Windows 10/11: capture regions, run PP-OCRv6 offline, export Markdown or CSV. [Get it from the Microsoft Store](https://apps.microsoft.com/detail/9pbp8vbg4rj1) — $11.99 once, no subscription.
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Filename Templates for Screenshots: Stop Renaming by Hand","description":"The default filename is a timestamp, and three days later nobody knows which is which. What each of the seven placeholders produces, how templates are validated, how collisions are handled, and three templates worth copying.","inLanguage":"en","datePublished":"2026-12-07","dateModified":"2026-12-07","url":"https://captureocr.pages.dev/blog/capture-filename-template","mainEntityOfPage":"https://captureocr.pages.dev/blog/capture-filename-template","image":"https://captureocr.pages.dev/assets/img/blog/capture-filename-template.png","author":{"@type":"Person","name":"nannan2008","url":"https://captureocr.pages.dev/"},"publisher":{"@type":"Organization","name":"CaptureOCR","logo":{"@type":"ImageObject","url":"https://captureocr.pages.dev/assets/og-cover.png"}},"about":{"@type":"SoftwareApplication","name":"CaptureOCR","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11","offers":{"@type":"Offer","price":"11.99","priceCurrency":"USD"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://captureocr.pages.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://captureocr.pages.dev/blog/"},{"@type":"ListItem","position":3,"name":"Filename Templates for Screenshots: Stop Renaming by Hand","item":"https://captureocr.pages.dev/blog/capture-filename-template"}]}]}

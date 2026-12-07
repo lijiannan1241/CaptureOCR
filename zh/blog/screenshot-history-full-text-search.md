@@ -81,3 +81,8 @@ image: /assets/img/blog/screenshot-history-full-text-search.png
 3. **定期清空。** 200 条上限会自己淘汰旧数据，但含敏感信息的记录不必等它淘汰。
 
 相关阅读：[从代码和日志截图里捞文字](/zh/blog/screenshot-code-to-text/)、[用会话包交接截图](/zh/blog/session-package-snipx-handoff/)。见[定价页](/zh/pricing/)。
+
+---
+
+**在自己的屏幕上试一次。** 文中这套流程在 CaptureOCR 里是原生功能：框选区域、离线 PP-OCRv6 识别、导出 Markdown 或 CSV。[Microsoft Store 上 ¥85 买断](https://apps.microsoft.com/detail/9pbp8vbg4rj1)，无订阅。
+

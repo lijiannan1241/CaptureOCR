@@ -8,6 +8,8 @@ author: nannan2008
 tags: [报错截图, 错误日志, 工单, ocr]
 permalink: /zh/blog/extract-error-message-screenshot/
 canonical_url: https://captureocr.pages.dev/zh/blog/extract-error-message-screenshot/
+alt_url: /blog/extract-error-messages-from-screenshot-windows
+image: /assets/img/blog/extract-error-message-screenshot.png
 ---
 
 # 从报错截图里提取信息：客服和测试该有的工单写法
@@ -76,3 +78,8 @@ canonical_url: https://captureocr.pages.dev/zh/blog/extract-error-message-screen
 
 
 相关阅读：[Windows 自带截图工具 OCR 的局限](/zh/blog/windows-snipping-tool-ocr-limits/)、[截图转 Markdown 表格](/zh/blog/screenshot-to-markdown-table/)。见[定价页](/zh/pricing/)。
+
+---
+
+**在自己的屏幕上试一次。** 文中这套流程在 CaptureOCR 里是原生功能：框选区域、离线 PP-OCRv6 识别、导出 Markdown 或 CSV。[Microsoft Store 上 ¥85 买断](https://apps.microsoft.com/detail/9pbp8vbg4rj1)，无订阅。
+

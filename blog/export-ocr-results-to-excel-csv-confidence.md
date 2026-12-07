@@ -6,6 +6,7 @@ date: 2026-11-24
 author: nannan2008
 tags: [excel-csv, ocr-confidence, data-export, windows, automation]
 canonical_url: https://captureocr.pages.dev/blog/export-ocr-results-to-excel-csv-confidence
+image: /assets/img/blog/export-ocr-results-to-excel-csv-confidence.png
 ---
 
 # Export OCR Results to Excel CSV with Confidence Scores

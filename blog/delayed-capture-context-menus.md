@@ -6,6 +6,7 @@ date: 2026-12-07
 author: nannan2008
 tags: [delayed-capture, context-menu, tooltip, screenshot]
 canonical_url: https://captureocr.pages.dev/blog/delayed-capture-context-menus
+alt_url: /zh/blog/delayed-capture-context-menus/
 image: /assets/img/blog/delayed-capture-context-menus.png
 ---
 
@@ -66,6 +67,10 @@ A small decision with a real effect on legibility.
 A delayed capture usually catches an interface that will not come back easily, so recognize and annotate immediately rather than discovering a missing element while writing the doc. Recognized text lands in history, where you can find it again by content — covered in [the history article](/blog/screenshot-history-full-text-search).
 
 Related: [Beautify screenshots for docs](/blog/beautify-screenshot-for-docs), [125% scaling and multi-monitor coordinates](/blog/multi-monitor-dpi-ocr).
+
+---
+
+**CaptureOCR does this on your own screen.** The workflow above is what the app does natively on Windows 10/11: capture regions, run PP-OCRv6 offline, export Markdown or CSV. [Get it from the Microsoft Store](https://apps.microsoft.com/detail/9pbp8vbg4rj1) — $11.99 once, no subscription.
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Delayed Capture: Grab Context Menus, Dropdowns and Tooltips","description":"The menu closes the instant the hotkey fires — the classic screenshot failure. Delayed capture postpones the shutter by 1 to 10 seconds so you can set the UI up first. Includes when to include the mouse cursor.","inLanguage":"en","datePublished":"2026-12-07","dateModified":"2026-12-07","url":"https://captureocr.pages.dev/blog/delayed-capture-context-menus","mainEntityOfPage":"https://captureocr.pages.dev/blog/delayed-capture-context-menus","image":"https://captureocr.pages.dev/assets/img/blog/delayed-capture-context-menus.png","author":{"@type":"Person","name":"nannan2008","url":"https://captureocr.pages.dev/"},"publisher":{"@type":"Organization","name":"CaptureOCR","logo":{"@type":"ImageObject","url":"https://captureocr.pages.dev/assets/og-cover.png"}},"about":{"@type":"SoftwareApplication","name":"CaptureOCR","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11","offers":{"@type":"Offer","price":"11.99","priceCurrency":"USD"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://captureocr.pages.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://captureocr.pages.dev/blog/"},{"@type":"ListItem","position":3,"name":"Delayed Capture: Grab Context Menus, Dropdowns and Tooltips","item":"https://captureocr.pages.dev/blog/delayed-capture-context-menus"}]}]}

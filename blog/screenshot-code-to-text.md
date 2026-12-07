@@ -6,6 +6,7 @@ date: 2026-12-07
 author: nannan2008
 tags: [screenshot-ocr, code, log, proofreading]
 canonical_url: https://captureocr.pages.dev/blog/screenshot-code-to-text
+alt_url: /zh/blog/screenshot-code-to-text/
 image: /assets/img/blog/screenshot-code-to-text.png
 ---
 
@@ -105,6 +106,10 @@ Two caveats. CJK comments are full-width glyphs and skew the `x0 / CHAR_W` estim
 - **Understanding semantics.** It returns characters, not an AST.
 
 Related: [Extract UI strings into an i18n CSV](/blog/ui-strings-to-i18n-csv), [hand off screenshots as a .snipx package](/blog/session-package-snipx-handoff), [Fast vs Accurate mode](/blog/fast-vs-accurate-ocr-mode).
+
+---
+
+**CaptureOCR does this on your own screen.** The workflow above is what the app does natively on Windows 10/11: capture regions, run PP-OCRv6 offline, export Markdown or CSV. [Get it from the Microsoft Store](https://apps.microsoft.com/detail/9pbp8vbg4rj1) — $11.99 once, no subscription.
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Screenshot Code to Text on Windows: Which Characters Break OCR","description":"A prose screenshot survives two wrong characters. Code does not. Here is which character families always break, three things that actually raise accuracy, and how to recover indentation from the coordinates inside a session package.","inLanguage":"en","datePublished":"2026-12-07","dateModified":"2026-12-07","url":"https://captureocr.pages.dev/blog/screenshot-code-to-text","mainEntityOfPage":"https://captureocr.pages.dev/blog/screenshot-code-to-text","image":"https://captureocr.pages.dev/assets/img/blog/screenshot-code-to-text.png","author":{"@type":"Person","name":"nannan2008","url":"https://captureocr.pages.dev/"},"publisher":{"@type":"Organization","name":"CaptureOCR","logo":{"@type":"ImageObject","url":"https://captureocr.pages.dev/assets/og-cover.png"}},"about":{"@type":"SoftwareApplication","name":"CaptureOCR","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11","offers":{"@type":"Offer","price":"11.99","priceCurrency":"USD"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://captureocr.pages.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://captureocr.pages.dev/blog/"},{"@type":"ListItem","position":3,"name":"Screenshot Code to Text on Windows: Which Characters Break OCR","item":"https://captureocr.pages.dev/blog/screenshot-code-to-text"}]}]}

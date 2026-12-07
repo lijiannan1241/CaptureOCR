@@ -1,0 +1,15 @@
+{%- comment -%}
+Bilingual alternates for English pages rendered by the minima default layout.
+Only pages that declare alt_url have a Chinese counterpart; everything else
+stays single-language on purpose, so no alternate is emitted at all.
+{%- endcomment -%}
+{%- if page.alt_url -%}
+{%- assign _base = 'https://captureocr.pages.dev' -%}
+{%- assign _self = page.canonical_url -%}
+{%- unless _self -%}
+{%- assign _self = _base | append: page.url -%}
+{%- endunless -%}
+  <link rel="alternate" hreflang="en" href="{{ _self }}">
+  <link rel="alternate" hreflang="zh-Hans" href="{{ _base }}{{ page.alt_url }}">
+  <link rel="alternate" hreflang="x-default" href="{{ _self }}">
+{%- endif -%}

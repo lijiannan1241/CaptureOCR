@@ -6,6 +6,7 @@ date: 2026-10-28
 author: nannan2008
 tags: [chinese-ocr, windows, pp-ocrv6, comparison]
 canonical_url: https://captureocr.pages.dev/blog/best-screenshot-ocr-tool-chinese-text-windows
+image: /assets/img/blog/best-screenshot-ocr-tool-chinese-text-windows.png
 ---
 
 # Best Screenshot OCR Tool for Chinese Text on Windows (2026)

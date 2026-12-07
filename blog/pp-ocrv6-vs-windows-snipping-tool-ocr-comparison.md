@@ -6,6 +6,8 @@ date: 2026-10-28
 author: nannan2008
 tags: [pp-ocrv6, comparison, windows-ocr, benchmark]
 canonical_url: https://captureocr.pages.dev/blog/pp-ocrv6-vs-windows-snipping-tool-ocr-comparison
+alt_url: /zh/blog/windows-snipping-tool-ocr-limits/
+image: /assets/img/blog/pp-ocrv6-vs-windows-snipping-tool-ocr-comparison.png
 ---
 
 # PP-OCRv6 vs Windows Snipping Tool OCR: Detailed Comparison (2026)

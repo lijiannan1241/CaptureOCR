@@ -8,6 +8,8 @@ author: nannan2008
 tags: [截图转markdown, 图片转表格, ocr, windows]
 permalink: /zh/blog/screenshot-to-markdown-table/
 canonical_url: https://captureocr.pages.dev/zh/blog/screenshot-to-markdown-table/
+alt_url: /blog/convert-screenshot-to-markdown-table-windows
+image: /assets/img/blog/screenshot-to-markdown-table.png
 ---
 
 # 截图转 Markdown 表格：把一张图变成能粘进 Notion 的结构化数据
@@ -78,3 +80,8 @@ CaptureOCR 的流程是反过来的：不是先截一张大图再识别，而是
 
 
 相关阅读：[一次框选多个区域批量识别](/zh/blog/capture-multiple-regions-one-pass/)、[Windows 自带截图工具 OCR 的局限](/zh/blog/windows-snipping-tool-ocr-limits/)。安装与价格见[定价页](/zh/pricing/)。
+
+---
+
+**在自己的屏幕上试一次。** 文中这套流程在 CaptureOCR 里是原生功能：框选区域、离线 PP-OCRv6 识别、导出 Markdown 或 CSV。[Microsoft Store 上 ¥85 买断](https://apps.microsoft.com/detail/9pbp8vbg4rj1)，无订阅。
+

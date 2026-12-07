@@ -6,6 +6,7 @@ date: 2026-11-22
 author: nannan2008
 tags: [error-dialog-ocr, support-workflow, stack-trace, windows, debugging]
 canonical_url: https://captureocr.pages.dev/blog/extract-text-error-dialog-boxes-windows
+image: /assets/img/blog/extract-text-error-dialog-boxes-windows.png
 ---
 
 # How to Extract Text from Error Dialog Boxes on Windows

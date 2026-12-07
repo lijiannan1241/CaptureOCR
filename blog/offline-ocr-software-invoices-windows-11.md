@@ -6,6 +6,7 @@ date: 2026-10-28
 author: nannan2008
 tags: [invoice, ocr, offline, windows-11, finance]
 canonical_url: https://captureocr.pages.dev/blog/offline-ocr-software-invoices-windows-11
+image: /assets/img/blog/offline-ocr-software-invoices-windows-11.png
 ---
 
 # Offline OCR Software for Invoices on Windows 11: No Cloud, No Subscription

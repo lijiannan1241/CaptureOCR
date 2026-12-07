@@ -109,3 +109,8 @@ for sel in session["selections"]:
 - **指望它理解语义。** 它给的是字符，不是 AST。
 
 相关阅读：[把界面文案批量抽成 i18n 词表](/zh/blog/ui-strings-to-i18n-csv/)、[用会话包交接截图](/zh/blog/session-package-snipx-handoff/)、[极速模式还是精准模式](/zh/blog/fast-vs-accurate-ocr-mode/)。见[定价页](/zh/pricing/)。
+
+---
+
+**在自己的屏幕上试一次。** 文中这套流程在 CaptureOCR 里是原生功能：框选区域、离线 PP-OCRv6 识别、导出 Markdown 或 CSV。[Microsoft Store 上 ¥85 买断](https://apps.microsoft.com/detail/9pbp8vbg4rj1)，无订阅。
+

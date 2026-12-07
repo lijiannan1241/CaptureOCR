@@ -6,6 +6,7 @@ date: 2026-10-28
 author: nannan2008
 tags: [scrolling-screenshot, ocr, windows, comparison]
 canonical_url: https://captureocr.pages.dev/blog/scrolling-screenshot-ocr-windows-free-alternative
+image: /assets/img/blog/scrolling-screenshot-ocr-windows-free-alternative.png
 ---
 
 # Scrolling Screenshot OCR on Windows: Free Alternative vs CaptureOCR

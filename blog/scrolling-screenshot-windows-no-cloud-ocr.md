@@ -6,6 +6,7 @@ date: 2026-11-15
 author: nannan2008
 tags: [scrolling-screenshot, offline-ocr, windows, privacy]
 canonical_url: https://captureocr.pages.dev/blog/scrolling-screenshot-windows-no-cloud-ocr
+image: /assets/img/blog/scrolling-screenshot-windows-no-cloud-ocr.png
 ---
 
 # How to Capture Scrolling Screenshots on Windows Without Cloud OCR

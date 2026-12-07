@@ -6,6 +6,8 @@ date: 2026-10-28
 author: nannan2008
 tags: [markdown, tutorial, windows, documentation]
 canonical_url: https://captureocr.pages.dev/blog/convert-screenshot-to-markdown-table-windows
+alt_url: /zh/blog/screenshot-to-markdown-table/
+image: /assets/img/blog/convert-screenshot-to-markdown-table-windows.png
 ---
 
 # How to Convert Screenshot to Markdown Table on Windows

@@ -6,6 +6,7 @@ date: 2026-10-28
 author: nannan2008
 tags: [batch-ocr, workflow, windows, productivity]
 canonical_url: https://captureocr.pages.dev/blog/batch-ocr-multiple-regions-single-session-windows
+image: /assets/img/blog/batch-ocr-multiple-regions-single-session-windows.png
 ---
 
 # Batch OCR Multiple Regions in a Single Session on Windows

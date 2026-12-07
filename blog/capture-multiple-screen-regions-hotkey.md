@@ -6,6 +6,8 @@ date: 2026-11-20
 author: nannan2008
 tags: [hotkey, multi-region-capture, windows-shortcuts, ocr, productivity]
 canonical_url: https://captureocr.pages.dev/blog/capture-multiple-screen-regions-hotkey
+alt_url: /zh/blog/capture-multiple-regions-one-pass/
+image: /assets/img/blog/capture-multiple-screen-regions-hotkey.png
 ---
 
 # Capture Multiple Screen Regions at Once with Windows Hotkey

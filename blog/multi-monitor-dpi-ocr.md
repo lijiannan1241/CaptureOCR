@@ -6,6 +6,7 @@ date: 2026-12-07
 author: nannan2008
 tags: [dpi-scaling, multi-monitor, coordinates, windows]
 canonical_url: https://captureocr.pages.dev/blog/multi-monitor-dpi-ocr
+alt_url: /zh/blog/multi-monitor-dpi-ocr/
 image: /assets/img/blog/multi-monitor-dpi-ocr.png
 ---
 
@@ -78,6 +79,10 @@ That is why each region records a screen index and a scaling factor alongside it
 If your workflow is coordinate-sensitive, pin the primary display to one scaling value (100% or 125%) and read `dpr` from the session package instead of hardcoding it. A script that hardcodes 1.25 breaks wholesale on a 150% machine.
 
 Related: [Delayed capture for menus and tooltips](/blog/delayed-capture-context-menus), [hand off screenshots as a .snipx package](/blog/session-package-snipx-handoff).
+
+---
+
+**CaptureOCR does this on your own screen.** The workflow above is what the app does natively on Windows 10/11: capture regions, run PP-OCRv6 offline, export Markdown or CSV. [Get it from the Microsoft Store](https://apps.microsoft.com/detail/9pbp8vbg4rj1) — $11.99 once, no subscription.
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Multi-Monitor and 125% Scaling: Why Screenshot OCR Breaks","description":"The same UI at 100% and 150% scaling yields coordinates 1.5× apart. Where logical pixels end and physical pixels begin, how to handle per-monitor scaling, and how to convert exported coordinates.","inLanguage":"en","datePublished":"2026-12-07","dateModified":"2026-12-07","url":"https://captureocr.pages.dev/blog/multi-monitor-dpi-ocr","mainEntityOfPage":"https://captureocr.pages.dev/blog/multi-monitor-dpi-ocr","image":"https://captureocr.pages.dev/assets/img/blog/multi-monitor-dpi-ocr.png","author":{"@type":"Person","name":"nannan2008","url":"https://captureocr.pages.dev/"},"publisher":{"@type":"Organization","name":"CaptureOCR","logo":{"@type":"ImageObject","url":"https://captureocr.pages.dev/assets/og-cover.png"}},"about":{"@type":"SoftwareApplication","name":"CaptureOCR","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11","offers":{"@type":"Offer","price":"11.99","priceCurrency":"USD"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://captureocr.pages.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://captureocr.pages.dev/blog/"},{"@type":"ListItem","position":3,"name":"Multi-Monitor and 125% Scaling: Why Screenshot OCR Breaks","item":"https://captureocr.pages.dev/blog/multi-monitor-dpi-ocr"}]}]}

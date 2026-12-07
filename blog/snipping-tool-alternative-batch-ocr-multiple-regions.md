@@ -5,7 +5,8 @@ description: "Tired of single-region OCR? CaptureOCR captures 10+ regions in one
 date: 2026-11-18
 author: nannan2008
 tags: [snipping-tool-alternative, batch-ocr, multi-region, windows, productivity]
-canonical_url: https://captureocr.pages.dev/blog/snipping-tool-alternative-batch-ocr-multiple-regions.md
+canonical_url: https://captureocr.pages.dev/blog/snipping-tool-alternative-batch-ocr-multiple-regions
+image: /assets/img/blog/snipping-tool-alternative-batch-ocr-multiple-regions.png
 ---
 
 # Windows Snipping Tool Alternative for Batch OCR Multiple Regions

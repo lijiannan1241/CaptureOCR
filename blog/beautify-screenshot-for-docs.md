@@ -6,6 +6,7 @@ date: 2026-12-07
 author: nannan2008
 tags: [screenshot-annotation, beautify, documentation, tutorial]
 canonical_url: https://captureocr.pages.dev/blog/beautify-screenshot-for-docs
+alt_url: /zh/blog/beautify-screenshot-for-docs/
 image: /assets/img/blog/beautify-screenshot-for-docs.png
 ---
 
@@ -79,6 +80,10 @@ Which means: if the goal is redaction, either re-recognize after covering, or de
 5. Export PNG into the document; export Markdown when you need the text version.
 
 Related: [Delayed capture for menus and tooltips](/blog/delayed-capture-context-menus), [extract UI strings into an i18n CSV](/blog/ui-strings-to-i18n-csv).
+
+---
+
+**CaptureOCR does this on your own screen.** The workflow above is what the app does natively on Windows 10/11: capture regions, run PP-OCRv6 offline, export Markdown or CSV. [Get it from the Microsoft Store](https://apps.microsoft.com/detail/9pbp8vbg4rj1) — $11.99 once, no subscription.
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Beautify Screenshots for Docs Without Losing the Text","description":"Screenshots in docs need to be legible, focused, and not ugly. What annotation and beautify each change, how to tune the nine parameters, and why OCR still runs on the original after beautifying.","inLanguage":"en","datePublished":"2026-12-07","dateModified":"2026-12-07","url":"https://captureocr.pages.dev/blog/beautify-screenshot-for-docs","mainEntityOfPage":"https://captureocr.pages.dev/blog/beautify-screenshot-for-docs","image":"https://captureocr.pages.dev/assets/img/blog/beautify-screenshot-for-docs.png","author":{"@type":"Person","name":"nannan2008","url":"https://captureocr.pages.dev/"},"publisher":{"@type":"Organization","name":"CaptureOCR","logo":{"@type":"ImageObject","url":"https://captureocr.pages.dev/assets/og-cover.png"}},"about":{"@type":"SoftwareApplication","name":"CaptureOCR","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11","offers":{"@type":"Offer","price":"11.99","priceCurrency":"USD"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://captureocr.pages.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://captureocr.pages.dev/blog/"},{"@type":"ListItem","position":3,"name":"Beautify Screenshots for Docs Without Losing the Text","item":"https://captureocr.pages.dev/blog/beautify-screenshot-for-docs"}]}]}

@@ -6,6 +6,7 @@ date: 2026-10-28
 author: nannan2008
 tags: [annotation, beautify, ocr, windows, workflow]
 canonical_url: https://captureocr.pages.dev/blog/annotate-screenshot-still-extract-text-windows
+image: /assets/img/blog/annotate-screenshot-still-extract-text-windows.png
 ---
 
 # Annotate Screenshot and Still Extract Text on Windows
