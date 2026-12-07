@@ -22,13 +22,14 @@ CaptureOCR is a desktop application, not a web service: no account, no upload, n
 ## Core capabilities
 
 - Multi-region batch capture and recognition in one pass
+- Scrolling capture: keeps scrolling and stitching a selected region until the page stops moving, so long documents, chat threads and log tails come back as one tall image
 - Structured export: Markdown table or CSV with row number, coordinates (x,y,w,h), line text, confidence and role columns
 - Annotation, beautify and OCR in the same window, so the OCR input is exactly what was intended
 - Offline operation: recognition works with the network disabled; screenshots and text stay on the device
 
 ## Known limitations
 
-- Scrolling capture is on the roadmap (P1), not shipped
+- Scrolling capture ships in 1.0.0.0 and stitches frames until the page stops moving (verified end-to-end on real screens: a 500x220 region reached the document bottom in 60 frames). Practical bounds: 999 frames per capture, canvas height capped by a 512 MB memory budget, and very long pages or pages with sticky headers plus lazy-loaded content can stop early with a `no_overlap` reason
 - Table and vertical-text structure is recognised as lines rather than a reconstructed grid (P2)
 
 ## Pages

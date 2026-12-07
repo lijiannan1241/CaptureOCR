@@ -164,6 +164,7 @@ def render_body(blocks: list, lang: str) -> str:
 
 
 def front_matter(post: dict, lang: str) -> str:
+    slug = post["slug"]
     if lang == "zh":
         lines = [
             "---",
@@ -174,8 +175,10 @@ def front_matter(post: dict, lang: str) -> str:
             f"date: {post['date']}",
             "author: nannan2008",
             "tags: [" + ", ".join(post["tags_zh"]) + "]",
-            f"permalink: /zh/blog/{post['slug']}/",
-            f"alt_url: /blog/{post['slug']}",
+            f"permalink: /zh/blog/{slug}/",
+            f"alt_url: /blog/{slug}",
+            f"canonical_url: {SITE}/zh/blog/{slug}/",
+            f"image: /assets/img/blog/{slug}.png",
             "---",
         ]
     else:
@@ -187,9 +190,56 @@ def front_matter(post: dict, lang: str) -> str:
             f"date: {post['date']}",
             "author: nannan2008",
             "tags: [" + ", ".join(post["tags_en"]) + "]",
+            f"canonical_url: {SITE}/blog/{slug}",
+            f"image: /assets/img/blog/{slug}.png",
             "---",
         ]
     return "\n".join(lines)
+
+
+def ld_json(post: dict) -> str:
+    """英文页补一块 BlogPosting + BreadcrumbList：minima 只给 WebPage，信息量不够。"""
+    slug = post["slug"]
+    url = f"{SITE}/blog/{slug}"
+    graph = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "BlogPosting",
+                "headline": post["title_en"],
+                "description": post["desc_en"],
+                "inLanguage": "en",
+                "datePublished": post["date"],
+                "dateModified": post["date"],
+                "url": url,
+                "mainEntityOfPage": url,
+                "image": f"{SITE}/assets/img/blog/{slug}.png",
+                "author": {"@type": "Person", "name": "nannan2008", "url": f"{SITE}/"},
+                "publisher": {
+                    "@type": "Organization",
+                    "name": "CaptureOCR",
+                    "logo": {"@type": "ImageObject", "url": f"{SITE}/assets/og-cover.png"},
+                },
+                "about": {
+                    "@type": "SoftwareApplication",
+                    "name": "CaptureOCR",
+                    "applicationCategory": "UtilitiesApplication",
+                    "operatingSystem": "Windows 10, Windows 11",
+                    "offers": {"@type": "Offer", "price": "11.99", "priceCurrency": "USD"},
+                },
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
+                    {"@type": "ListItem", "position": 2, "name": "Blog", "item": f"{SITE}/blog/"},
+                    {"@type": "ListItem", "position": 3, "name": post["title_en"], "item": url},
+                ],
+            },
+        ],
+    }
+    payload = json.dumps(graph, ensure_ascii=False, separators=(",", ":"))
+    return f'<script type="application/ld+json">\n{payload}\n</script>'
 
 
 def write_posts() -> list[str]:
@@ -200,7 +250,7 @@ def write_posts() -> list[str]:
             title = post["title_" + lang]
             text = f"{front_matter(post, lang)}\n\n# {title}\n\n{body}\n"
             if lang == "en":
-                text += f"\n{BEACON}\n"
+                text += f"\n{ld_json(post)}\n\n{BEACON}\n"
             dest = folder / f"{post['slug']}.md"
             if not dest.exists() or dest.read_text(encoding="utf-8") != text:
                 dest.write_text(text, encoding="utf-8")
