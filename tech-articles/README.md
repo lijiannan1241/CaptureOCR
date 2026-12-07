@@ -2,6 +2,12 @@
 
 *Developer-focused technical deep-dives for promotion and traffic generation*
 
+> **站点版从这里生成。** 站上的 `/tech/` 与 `/zh/tech/` 由 `tools/gen_tech.py` 读取本目录渲染，
+> 并在生成时修正三处与产品现状不符的内容：价格（`$2.99` / `$6.99` → `$11.99`，`¥21` → `¥85`）、
+> 第 5 篇声称的 JSON 导出（实际只有 MD/CSV/TXT 加 `.snipx` 包）、第 4 篇硬上限表
+> （20,000 px 是下限不是上限，单帧重试是 3 次不是 4 次）。
+> 改内容请改本目录再跑脚本，不要直接改 `tech/` 与 `zh/tech/` 下的文件——会被覆盖。
+
 ---
 
 ## Series Overview
