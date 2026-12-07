@@ -17,7 +17,10 @@ theme: minima
 plugins:
   - jekyll-seo-tag
   - jekyll-sitemap
-  - jekyll-feed
+# jekyll-feed is deliberately absent: it only emits posts and collections, and
+# every article here is a plain page under blog/ and tech/, so it produced an
+# empty /feed.xml. The feeds are hand-written instead: feed.xml and zh/feed.xml
+# both include _includes/feed_atom.xml.
 
 # Google Search Console verification.
 # jekyll-seo-tag writes this into <head> on every rendered page, which keeps

@@ -32,7 +32,7 @@
   <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/og-cover.png">
   <link rel="stylesheet" href="/assets/css/styles.css">
-  <link rel="alternate" type="application/atom+xml" href="https://captureocr.pages.dev/feed.xml" title="CaptureOCR">
+  <link rel="alternate" type="application/atom+xml" href="https://captureocr.pages.dev{% if is_zh %}/zh{% endif %}/feed.xml" title="{% if is_zh %}CaptureOCR 中文{% else %}CaptureOCR{% endif %}">
   <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"{% if page.date %}BlogPosting{% else %}CollectionPage{% endif %}","headline":{{ page.title | jsonify }},"description":{{ page.description | jsonify }},"inLanguage":"{% if is_zh %}zh-Hans{% else %}en{% endif %}","url":"https://captureocr.pages.dev{{ page.url }}","mainEntityOfPage":"https://captureocr.pages.dev{{ page.url }}"{% if page.date %},"datePublished":"{{ page.date | date: '%Y-%m-%d' }}","dateModified":"{{ page.date | date: '%Y-%m-%d' }}","author":{"@type":"Person","name":"nannan2008","url":"https://captureocr.pages.dev/{% if is_zh %}zh/{% endif %}"},"publisher":{"@type":"Organization","name":"CaptureOCR","logo":{"@type":"ImageObject","url":"https://captureocr.pages.dev/assets/og-cover.png"}},"isPartOf":{"@type":"CreativeWorkSeries","name":"{% if is_zh %}CaptureOCR 技术深度{% else %}CaptureOCR Engineering Deep Dives{% endif %}","url":"https://captureocr.pages.dev{% if is_zh %}/zh/tech/{% else %}/tech/{% endif %}"},"about":{"@type":"SoftwareApplication","name":"CaptureOCR","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11","offers":{"@type":"Offer","price":"{% if is_zh %}85{% else %}11.99{% endif %}","priceCurrency":"{% if is_zh %}CNY{% else %}USD{% endif %}"}}}{% endif %}</script>
   <style>
@@ -161,7 +161,7 @@
             <li><a href="https://github.com/lijiannan1241/CaptureOCR">GitHub</a></li>
             <li><a href="https://github.com/lijiannan1241/CaptureOCR/issues">{% if is_zh %}支持{% else %}Support{% endif %}</a></li>
             <li><a href="/privacy/">{% if is_zh %}隐私{% else %}Privacy{% endif %}</a></li>
-            <li><a href="/feed.xml">RSS / Atom</a></li>
+            <li><a href="{% if is_zh %}/zh/feed.xml{% else %}/feed.xml{% endif %}">RSS / Atom</a></li>
             <li><a href="/sitemap.xml">Sitemap</a></li>
             <li><a href="{% if is_zh %}/{% else %}/zh/{% endif %}" hreflang="{% if is_zh %}en{% else %}zh-Hans{% endif %}" lang="{% if is_zh %}en{% else %}zh-Hans{% endif %}">{% if is_zh %}English{% else %}中文页面{% endif %}</a></li>
           </ul>

@@ -1,0 +1,9 @@
+---
+layout: null
+sitemap: false
+---
+{%- assign feed_lang = 'en' -%}
+{%- assign feed_title = 'CaptureOCR — screenshot OCR guides and engineering notes' -%}
+{%- assign feed_subtitle = 'Tutorials, comparisons and engineering deep dives on turning Windows screenshots into structured text with offline PP-OCRv6 OCR.' -%}
+{%- assign feed_home = 'https://captureocr.pages.dev/' -%}
+{%- include feed_atom.xml -%}

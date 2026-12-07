@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+{%- comment -%}
+Atom body shared by /feed.xml (English) and /zh/feed.xml (Chinese).
+
+jekyll-feed only emits posts and collections, and this site keeps every
+article as a plain page under blog/ and tech/, so the plugin produced an
+empty feed. This template walks site.pages instead and keeps the pages
+that carry a date, which is the marker that distinguishes an article from
+an index page.
+
+Caller must set feed_lang, feed_title, feed_subtitle and feed_home.
+{%- endcomment -%}
+{%- assign _self = page.url | absolute_url -%}
+{%- assign _zh = false -%}
+{%- if feed_lang == 'zh-Hans' -%}{%- assign _zh = true -%}{%- endif -%}
+{%- assign _items = '' | split: '' -%}
+{%- for p in site.pages -%}
+  {%- unless p.date -%}{%- continue -%}{%- endunless -%}
+  {%- if _zh -%}
+    {%- unless p.url contains '/zh/' -%}{%- continue -%}{%- endunless -%}
+  {%- else -%}
+    {%- if p.url contains '/zh/' -%}{%- continue -%}{%- endif -%}
+  {%- endif -%}
+  {%- assign _items = _items | push: p -%}
+{%- endfor -%}
+{%- assign _items = _items | sort: 'date' | reverse -%}
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="{{ feed_lang }}">
+  <generator uri="https://jekyllrb.com/" version="{{ jekyll.version }}">Jekyll</generator>
+  <link href="{{ _self }}" rel="self" type="application/atom+xml" />
+  <link href="{{ feed_home }}" rel="alternate" type="text/html" hreflang="{{ feed_lang }}" />
+  <id>{{ _self }}</id>
+  <title type="text">{{ feed_title | xml_escape }}</title>
+  <subtitle type="text">{{ feed_subtitle | xml_escape }}</subtitle>
+  <updated>{% if _items.size > 0 %}{{ _items.first.date | date_to_xmlschema }}{% else %}{{ site.time | date_to_xmlschema }}{% endif %}</updated>
+  <author>
+    <name>CaptureOCR</name>
+    <uri>{{ '/' | absolute_url }}</uri>
+  </author>
+  <rights type="text">{% if _zh %}© CaptureOCR。文章可引用，请注明出处并附原文链接。{% else %}Copyright CaptureOCR. Article text may be quoted with attribution and a link.{% endif %}</rights>
+{%- for p in _items limit: 50 %}
+  {%- assign _u = p.canonical_url -%}
+  {%- unless _u -%}{%- assign _u = p.url | absolute_url -%}{%- endunless %}
+  <entry>
+    <title type="text">{{ p.title | xml_escape }}</title>
+    <link href="{{ _u }}" rel="alternate" type="text/html" />
+    <id>{{ _u }}</id>
+    <published>{{ p.date | date_to_xmlschema }}</published>
+    <updated>{{ p.date | date_to_xmlschema }}</updated>
+    <author>
+      <name>{{ p.author | default: 'nannan2008' | xml_escape }}</name>
+    </author>
+    <summary type="text">{{ p.description | xml_escape }}</summary>
+    {%- for tag in p.tags %}
+    <category term="{{ tag | xml_escape }}" />
+    {%- endfor %}
+  </entry>
+{%- endfor %}
+</feed>

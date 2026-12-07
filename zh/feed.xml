@@ -1,0 +1,9 @@
+---
+layout: null
+sitemap: false
+---
+{%- assign feed_lang = 'zh-Hans' -%}
+{%- assign feed_title = 'CaptureOCR 中文 — 截图 OCR 教程与技术深度' -%}
+{%- assign feed_subtitle = '把 Windows 截图变成结构化文本：多区域框选、离线 PP-OCRv6 识别、导出 Markdown 与 CSV 的教程与技术笔记。' -%}
+{%- assign feed_home = 'https://captureocr.pages.dev/zh/' -%}
+{%- include feed_atom.xml -%}
