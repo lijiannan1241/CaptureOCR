@@ -165,6 +165,10 @@ def stitch_frames(frames: list[np.ndarray]) -> np.ndarray:
             # 兜底：假设单页滚动步长
             shift = estimate_wheel_step(canvas.shape[0])
         
+        # 高度上限：按当前帧宽的内存预算反算，4K 宽能拼的高度远小于 600 px 宽
+        if canvas.shape[0] + shift > height_cap_for(curr_frame.shape[1], curr_frame.shape[2]):
+            break  # StopReason.HEIGHT_LIMIT
+
         # 追加非重叠部分
         if shift < curr_frame.shape[0]:
             new_content = curr_frame[shift:]
@@ -172,11 +176,9 @@ def stitch_frames(frames: list[np.ndarray]) -> np.ndarray:
         
         prev_sig = frame_to_signature(canvas[-prev_sig.shape[0]:])  # 用尾部更新
         
-        # 硬上限
-        if canvas.shape[0] > 20000:  # 最大高度
-            break
-        if i > 999:  # 最大帧数
-            break
+        # 帧数上限：i + 1 就是已计入的帧数
+        if i + 1 >= MAX_FRAMES:
+            break  # StopReason.FRAME_LIMIT
     
     return canvas
 ```

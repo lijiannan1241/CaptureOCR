@@ -165,6 +165,11 @@ def stitch_frames(frames: list[np.ndarray]) -> np.ndarray:
             # Fallback: assume single-page scroll step
             shift = estimate_wheel_step(canvas.shape[0])
         
+        # Height cap: derived from the memory budget for this frame width, so a
+        # 4K-wide capture stops far earlier than a 600 px one
+        if canvas.shape[0] + shift > height_cap_for(curr_frame.shape[1], curr_frame.shape[2]):
+            break  # StopReason.HEIGHT_LIMIT
+
         # Append non-overlapping portion
         if shift < curr_frame.shape[0]:
             new_content = curr_frame[shift:]
@@ -172,11 +177,9 @@ def stitch_frames(frames: list[np.ndarray]) -> np.ndarray:
         
         prev_sig = frame_to_signature(canvas[-prev_sig.shape[0]:])  # Update with tail
         
-        # Hard caps
-        if canvas.shape[0] > 20000:  # Max height
-            break
-        if i > 999:  # Max frames
-            break
+        # Frame cap, checked after the frame has been counted (i + 1 = frames so far)
+        if i + 1 >= MAX_FRAMES:
+            break  # StopReason.FRAME_LIMIT
     
     return canvas
 ```

@@ -3,7 +3,8 @@
 
 源文件是投稿底稿（Nov 2026），直接搬到站上会带几处与产品现状不符的内容：
 价格（$2.99 / ¥21 → $11.99 / ¥85）、导出格式（JSON 只在 .snipx 内部，不是独立
-导出格式）、滚动截图的硬上限表（20,000 px 是下限不是上限）、结束原因枚举
+导出格式）、滚动截图的硬上限（20,000 px 是下限不是上限，伪代码里那两处硬编码
+20000 / 999 一并换成 height_cap_for 与 MAX_FRAMES）、结束原因枚举
 （源码是 StopReason.FRAME_LIMIT / HEIGHT_LIMIT，重试在 UI 层按原因码判定）。
 这里统一修正后再加 front matter 与系列内链，输出幂等。
 
@@ -220,6 +221,47 @@ def _retry(self, code: str) -> bool:
     elif code in (StopReason.NO_OVERLAP.value, StopReason.AMBIGUOUS.value):
         self._notches_used = max(MIN_NOTCHES, self._notches_used // 2)  # 这步滚太远"""
 
+#: Step 4 的 stitch_frames 伪代码把 20,000 当成了硬编码上限，与上面的表结论相反。
+#: 真实逻辑在 VerticalStitcher.add()：先拿「已拼高度 + 本次位移」和
+#: height_cap_for(宽, 通道) 比，超了就 HEIGHT_LIMIT；帧数则在追加后按
+#: len(self.offsets) 判。这里拆成两处替换，避免碰到行尾空格。
+CAP_TAIL_OLD_EN = """        # Hard caps
+        if canvas.shape[0] > 20000:  # Max height
+            break
+        if i > 999:  # Max frames
+            break"""
+
+CAP_TAIL_NEW_EN = """        # Frame cap, checked after the frame has been counted (i + 1 = frames so far)
+        if i + 1 >= MAX_FRAMES:
+            break  # StopReason.FRAME_LIMIT"""
+
+APPEND_OLD_EN = "        # Append non-overlapping portion"
+
+APPEND_NEW_EN = """        # Height cap: derived from the memory budget for this frame width, so a
+        # 4K-wide capture stops far earlier than a 600 px one
+        if canvas.shape[0] + shift > height_cap_for(curr_frame.shape[1], curr_frame.shape[2]):
+            break  # StopReason.HEIGHT_LIMIT
+
+        # Append non-overlapping portion"""
+
+CAP_TAIL_OLD_ZH = """        # 硬上限
+        if canvas.shape[0] > 20000:  # 最大高度
+            break
+        if i > 999:  # 最大帧数
+            break"""
+
+CAP_TAIL_NEW_ZH = """        # 帧数上限：i + 1 就是已计入的帧数
+        if i + 1 >= MAX_FRAMES:
+            break  # StopReason.FRAME_LIMIT"""
+
+APPEND_OLD_ZH = "        # 追加非重叠部分"
+
+APPEND_NEW_ZH = """        # 高度上限：按当前帧宽的内存预算反算，4K 宽能拼的高度远小于 600 px 宽
+        if canvas.shape[0] + shift > height_cap_for(curr_frame.shape[1], curr_frame.shape[2]):
+            break  # StopReason.HEIGHT_LIMIT
+
+        # 追加非重叠部分"""
+
 
 def fix_body(text: str, lang: str, slug: str) -> str:
     for old, new in PRICE_FIXES:
@@ -241,6 +283,16 @@ def fix_body(text: str, lang: str, slug: str) -> str:
         if old not in text:
             raise SystemExit(f"结束原因枚举没找到：{lang} {slug}")
         text = text.replace(old, new)
+
+        tail_old, tail_new = (CAP_TAIL_OLD_EN, CAP_TAIL_NEW_EN) if lang == "en" else (CAP_TAIL_OLD_ZH, CAP_TAIL_NEW_ZH)
+        if tail_old not in text:
+            raise SystemExit(f"硬上限伪代码没找到：{lang} {slug}")
+        text = text.replace(tail_old, tail_new)
+
+        app_old, app_new = (APPEND_OLD_EN, APPEND_NEW_EN) if lang == "en" else (APPEND_OLD_ZH, APPEND_NEW_ZH)
+        if app_old not in text:
+            raise SystemExit(f"追加片段没找到：{lang} {slug}")
+        text = text.replace(app_old, app_new)
 
     return text
 
