@@ -40,6 +40,8 @@ CaptureOCR is a desktop application, not a web service: no account, no upload, n
 - Engineering deep dives (how the app is built): https://captureocr.pages.dev/tech/
 - 技术深度（中文）: https://captureocr.pages.dev/zh/tech/
 - Privacy policy: https://captureocr.pages.dev/privacy/
+- Support / FAQ: https://captureocr.pages.dev/support/
+- 帮助与支持（中文）: https://captureocr.pages.dev/zh/support/
 - Feed (English, Atom, 35 entries): https://captureocr.pages.dev/feed.xml
 - Feed（中文，Atom，19 条）: https://captureocr.pages.dev/zh/feed.xml
 
