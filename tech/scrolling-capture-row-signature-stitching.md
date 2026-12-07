@@ -231,23 +231,31 @@ class AdaptiveWheelStep:
 ## Failure Handling (Code-Based, Not String-Based)
 
 ```python
-class StitchResult:
-    SUCCESS = "success"
+class StopReason(str, Enum):
     NO_CHANGE = "no_change"        # Wheel didn't move content
     NO_OVERLAP = "no_overlap"      # Scrolled too far / mid-animation
     AMBIGUOUS = "ambiguous"        # Multiple equally good shifts
-    MAX_FRAMES = "max_frames"      # Hit 999 frame cap
-    MAX_HEIGHT = "max_height"      # Hit 20,000px cap
+    FRAME_LIMIT = "frame_limit"    # Hit the 999-frame cap
+    HEIGHT_LIMIT = "height_limit"  # Hit the derived canvas-height cap
 
-def handle_failure(reason: str, wheel_notches: int) -> tuple[bool, int]:
-    """Returns (should_retry, new_notches)"""
-    if reason == StitchResult.NO_CHANGE:
-        # Wheel probably didn't reach target — resend same notches
-        return True, wheel_notches
-    elif reason in (StitchResult.NO_OVERLAP, StitchResult.AMBIGUOUS):
-        # Likely mid-animation or scrolled too far — halve and retry
-        return True, max(1, wheel_notches // 2)
-    return False, 0
+# Never worth retrying: the capture really is over.
+FATAL_REASONS = frozenset({"height_limit", "frame_limit", "frame_too_small"})
+
+# ui/scroll_capture.py — the decision is keyed on the reason code, so it never
+# depends on the display language.
+MAX_RETRIES = 4
+
+def _can_retry(self, code: str) -> bool:
+    return self._retries < MAX_RETRIES and code not in FATAL_REASONS
+
+def _retry(self, code: str) -> bool:
+    if not self._can_retry(code):
+        return False
+    self._retries += 1
+    if code == StopReason.NO_CHANGE.value:
+        send_wheel(self._notches_used)             # wheel never landed: resend
+    elif code in (StopReason.NO_OVERLAP.value, StopReason.AMBIGUOUS.value):
+        self._notches_used = max(MIN_NOTCHES, self._notches_used // 2)  # step too big
 ```
 
 ---
@@ -258,7 +266,7 @@ def handle_failure(reason: str, wheel_notches: int) -> tuple[bool, int]:
 |-----|-------|--------|
 | Max frames | 999 | Product cap on how many frames one capture may take |
 | Canvas height cap | `max(20,000 px, 512 MB ÷ (width × channels))` | 999 frames at 4K width would need a three-million-pixel-tall canvas, so the cap is derived from a 512 MB memory budget; 20,000 px is only the floor |
-| Retry per frame | 3 attempts | After three failed shift searches on a frame, stop and report the reason code |
+| Retry limit | 4 per frame | Consecutive failures on one frame, reset once a frame stitches; `height_limit`, `frame_limit` and `frame_too_small` are never retried |
 
 ---
 

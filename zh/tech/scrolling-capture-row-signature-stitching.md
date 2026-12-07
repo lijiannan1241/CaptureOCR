@@ -231,23 +231,30 @@ class AdaptiveWheelStep:
 ## 基于错误码的失败处理 (非字符串匹配)
 
 ```python
-class StitchResult:
-    SUCCESS = "success"
+class StopReason(str, Enum):
     NO_CHANGE = "no_change"        # 滚轮未移动内容
     NO_OVERLAP = "no_overlap"      # 滚太远 / 动画中
     AMBIGUOUS = "ambiguous"        # 多个等优位移
-    MAX_FRAMES = "max_frames"      # 触及 999 帧上限
-    MAX_HEIGHT = "max_height"      # 触及 20,000px 上限
+    FRAME_LIMIT = "frame_limit"    # 触及 999 帧上限
+    HEIGHT_LIMIT = "height_limit"  # 触及按内存预算反算的画布高度上限
 
-def handle_failure(reason: str, wheel_notches: int) -> tuple[bool, int]:
-    """返回 (是否重试, 新步长)"""
-    if reason == StitchResult.NO_CHANGE:
-        # 滚轮可能未到位 —— 重发相同步长
-        return True, wheel_notches
-    elif reason in (StitchResult.NO_OVERLAP, StitchResult.AMBIGUOUS):
-        # 可能动画中或滚太远 —— 减半重试
-        return True, max(1, wheel_notches // 2)
-    return False, 0
+# 这些原因重试也不会变好，直接收工
+FATAL_REASONS = frozenset({"height_limit", "frame_limit", "frame_too_small"})
+
+# ui/scroll_capture.py —— 判定只看原因码，与界面语言无关
+MAX_RETRIES = 4
+
+def _can_retry(self, code: str) -> bool:
+    return self._retries < MAX_RETRIES and code not in FATAL_REASONS
+
+def _retry(self, code: str) -> bool:
+    if not self._can_retry(code):
+        return False
+    self._retries += 1
+    if code == StopReason.NO_CHANGE.value:
+        send_wheel(self._notches_used)             # 滚轮没生效：原步长重发
+    elif code in (StopReason.NO_OVERLAP.value, StopReason.AMBIGUOUS.value):
+        self._notches_used = max(MIN_NOTCHES, self._notches_used // 2)  # 这步滚太远
 ```
 
 ---
@@ -258,7 +265,7 @@ def handle_failure(reason: str, wheel_notches: int) -> tuple[bool, int]:
 |------|-----|------|
 | 最大帧数 | 999 | 产品约定的单次捕获帧数上限 |
 | 画布高度上限 | `max(20,000 px, 512 MB ÷ (宽 × 通道))` | 999 帧 × 4K 宽能拼出三百万像素高的画布，所以上限按 512 MB 内存预算反算，20,000 px 只是下限 |
-| 单帧重试 | 3 次 | 三次位移搜索都失败就停下，给出原因码 |
+| 单帧重试 | 4 次 | 同一帧连续失败 4 次才放弃，拼成一帧后计数清零；`height_limit`、`frame_limit`、`frame_too_small` 不重试 |
 
 ---
 

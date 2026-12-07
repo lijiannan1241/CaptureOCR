@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """把 tech-articles/ 下的五组技术深度文渲染成站点页面（/tech/ 与 /zh/tech/）。
 
-源文件是投稿底稿（Nov 2026），直接搬到站上会带三处与产品现状不符的内容：
+源文件是投稿底稿（Nov 2026），直接搬到站上会带几处与产品现状不符的内容：
 价格（$2.99 / ¥21 → $11.99 / ¥85）、导出格式（JSON 只在 .snipx 内部，不是独立
-导出格式）、滚动截图的硬上限表（20,000 px 是下限不是上限，重试是 3 次不是 4 次）。
+导出格式）、滚动截图的硬上限表（20,000 px 是下限不是上限）、结束原因枚举
+（源码是 StopReason.FRAME_LIMIT / HEIGHT_LIMIT，重试在 UI 层按原因码判定）。
 这里统一修正后再加 front matter 与系列内链，输出幂等。
 
 用法：python tools/gen_tech.py
@@ -108,8 +109,9 @@ FORMAT_FIX_ZH = (
     "— ¥85 一次性购买，导出 Markdown / CSV / TXT，另可打包成 `.snipx` 会话包。",
 )
 
-#: 源稿的硬上限表把 20,000 px 当成了上限，实际它是 height_cap_for() 的下限；
-#: 单帧重试是 3 次（infra/scroll_capture.py:705 `for attempt in range(3)`）。
+#: 源稿的硬上限表把 20,000 px 当成了上限，实际它是 height_cap_for() 的下限。
+#: 重试次数源稿写的 4 是对的（ui/scroll_capture.py:46 `MAX_RETRIES = 4`，
+#: `_retries` 在每拼成一帧后清零，所以是「单帧连续失败 4 次」），只补上不重试的原因码。
 CAPS_OLD_EN = """| Max frames | 999 | Prevent infinite loops |
 | Max canvas height | 20,000 px | 999 frames × 4K would OOM |
 | Min canvas height | 20,000 px | Actually a minimum for "long enough" detection |
@@ -117,7 +119,7 @@ CAPS_OLD_EN = """| Max frames | 999 | Prevent infinite loops |
 
 CAPS_NEW_EN = """| Max frames | 999 | Product cap on how many frames one capture may take |
 | Canvas height cap | `max(20,000 px, 512 MB ÷ (width × channels))` | 999 frames at 4K width would need a three-million-pixel-tall canvas, so the cap is derived from a 512 MB memory budget; 20,000 px is only the floor |
-| Retry per frame | 3 attempts | After three failed shift searches on a frame, stop and report the reason code |"""
+| Retry limit | 4 per frame | Consecutive failures on one frame, reset once a frame stitches; `height_limit`, `frame_limit` and `frame_too_small` are never retried |"""
 
 CAPS_OLD_ZH = """| 最大帧数 | 999 | 防无限循环 |
 | 最大画布高度 | 20,000 px | 999帧×4K 会 OOM |
@@ -126,7 +128,97 @@ CAPS_OLD_ZH = """| 最大帧数 | 999 | 防无限循环 |
 
 CAPS_NEW_ZH = """| 最大帧数 | 999 | 产品约定的单次捕获帧数上限 |
 | 画布高度上限 | `max(20,000 px, 512 MB ÷ (宽 × 通道))` | 999 帧 × 4K 宽能拼出三百万像素高的画布，所以上限按 512 MB 内存预算反算，20,000 px 只是下限 |
-| 单帧重试 | 3 次 | 三次位移搜索都失败就停下，给出原因码 |"""
+| 单帧重试 | 4 次 | 同一帧连续失败 4 次才放弃，拼成一帧后计数清零；`height_limit`、`frame_limit`、`frame_too_small` 不重试 |"""
+
+#: 源稿的结束原因枚举叫 StitchResult、成员是 MAX_FRAMES / MAX_HEIGHT，
+#: 与源码对不上（infra/scroll_capture.py 里是 StopReason.FRAME_LIMIT / HEIGHT_LIMIT），
+#: 而且「Hit 20,000px cap」正好和上面那张表的结论相反。
+REASON_OLD_EN = """class StitchResult:
+    SUCCESS = "success"
+    NO_CHANGE = "no_change"        # Wheel didn't move content
+    NO_OVERLAP = "no_overlap"      # Scrolled too far / mid-animation
+    AMBIGUOUS = "ambiguous"        # Multiple equally good shifts
+    MAX_FRAMES = "max_frames"      # Hit 999 frame cap
+    MAX_HEIGHT = "max_height"      # Hit 20,000px cap
+
+def handle_failure(reason: str, wheel_notches: int) -> tuple[bool, int]:
+    \"\"\"Returns (should_retry, new_notches)\"\"\"
+    if reason == StitchResult.NO_CHANGE:
+        # Wheel probably didn't reach target — resend same notches
+        return True, wheel_notches
+    elif reason in (StitchResult.NO_OVERLAP, StitchResult.AMBIGUOUS):
+        # Likely mid-animation or scrolled too far — halve and retry
+        return True, max(1, wheel_notches // 2)
+    return False, 0"""
+
+REASON_NEW_EN = """class StopReason(str, Enum):
+    NO_CHANGE = "no_change"        # Wheel didn't move content
+    NO_OVERLAP = "no_overlap"      # Scrolled too far / mid-animation
+    AMBIGUOUS = "ambiguous"        # Multiple equally good shifts
+    FRAME_LIMIT = "frame_limit"    # Hit the 999-frame cap
+    HEIGHT_LIMIT = "height_limit"  # Hit the derived canvas-height cap
+
+# Never worth retrying: the capture really is over.
+FATAL_REASONS = frozenset({"height_limit", "frame_limit", "frame_too_small"})
+
+# ui/scroll_capture.py — the decision is keyed on the reason code, so it never
+# depends on the display language.
+MAX_RETRIES = 4
+
+def _can_retry(self, code: str) -> bool:
+    return self._retries < MAX_RETRIES and code not in FATAL_REASONS
+
+def _retry(self, code: str) -> bool:
+    if not self._can_retry(code):
+        return False
+    self._retries += 1
+    if code == StopReason.NO_CHANGE.value:
+        send_wheel(self._notches_used)             # wheel never landed: resend
+    elif code in (StopReason.NO_OVERLAP.value, StopReason.AMBIGUOUS.value):
+        self._notches_used = max(MIN_NOTCHES, self._notches_used // 2)  # step too big"""
+
+REASON_OLD_ZH = """class StitchResult:
+    SUCCESS = "success"
+    NO_CHANGE = "no_change"        # 滚轮未移动内容
+    NO_OVERLAP = "no_overlap"      # 滚太远 / 动画中
+    AMBIGUOUS = "ambiguous"        # 多个等优位移
+    MAX_FRAMES = "max_frames"      # 触及 999 帧上限
+    MAX_HEIGHT = "max_height"      # 触及 20,000px 上限
+
+def handle_failure(reason: str, wheel_notches: int) -> tuple[bool, int]:
+    \"\"\"返回 (是否重试, 新步长)\"\"\"
+    if reason == StitchResult.NO_CHANGE:
+        # 滚轮可能未到位 —— 重发相同步长
+        return True, wheel_notches
+    elif reason in (StitchResult.NO_OVERLAP, StitchResult.AMBIGUOUS):
+        # 可能动画中或滚太远 —— 减半重试
+        return True, max(1, wheel_notches // 2)
+    return False, 0"""
+
+REASON_NEW_ZH = """class StopReason(str, Enum):
+    NO_CHANGE = "no_change"        # 滚轮未移动内容
+    NO_OVERLAP = "no_overlap"      # 滚太远 / 动画中
+    AMBIGUOUS = "ambiguous"        # 多个等优位移
+    FRAME_LIMIT = "frame_limit"    # 触及 999 帧上限
+    HEIGHT_LIMIT = "height_limit"  # 触及按内存预算反算的画布高度上限
+
+# 这些原因重试也不会变好，直接收工
+FATAL_REASONS = frozenset({"height_limit", "frame_limit", "frame_too_small"})
+
+# ui/scroll_capture.py —— 判定只看原因码，与界面语言无关
+MAX_RETRIES = 4
+
+def _can_retry(self, code: str) -> bool:
+    return self._retries < MAX_RETRIES and code not in FATAL_REASONS
+
+def _retry(self, code: str) -> bool:
+    if not self._can_retry(code):
+        return False
+    self._retries += 1
+    if code == StopReason.NO_CHANGE.value:
+        send_wheel(self._notches_used)             # 滚轮没生效：原步长重发
+    elif code in (StopReason.NO_OVERLAP.value, StopReason.AMBIGUOUS.value):
+        self._notches_used = max(MIN_NOTCHES, self._notches_used // 2)  # 这步滚太远"""
 
 
 def fix_body(text: str, lang: str, slug: str) -> str:
@@ -143,6 +235,11 @@ def fix_body(text: str, lang: str, slug: str) -> str:
         old, new = (CAPS_OLD_EN, CAPS_NEW_EN) if lang == "en" else (CAPS_OLD_ZH, CAPS_NEW_ZH)
         if old not in text:
             raise SystemExit(f"硬上限表没找到：{lang} {slug}")
+        text = text.replace(old, new)
+
+        old, new = (REASON_OLD_EN, REASON_NEW_EN) if lang == "en" else (REASON_OLD_ZH, REASON_NEW_ZH)
+        if old not in text:
+            raise SystemExit(f"结束原因枚举没找到：{lang} {slug}")
         text = text.replace(old, new)
 
     return text
