@@ -1,209 +1,101 @@
 ---
 layout: default
-title: "Export Screenshot to CSV with Coordinates and Confidence on Windows"
-description: "CaptureOCR exports CSV with region coordinates, line numbers, confidence scores, and model metadata. UTF-8 BOM for Excel. Ready for data pipelines."
+title: "Confidence Scores in OCR CSV: Set Thresholds and Review Smart"
+description: "How to turn the confidence column into a quality gate: choose a threshold by field type, build a review queue, re-capture instead of correcting, and keep an audit trail."
 date: 2026-10-28
 author: nannan2008
-tags: [csv, export, data, windows, automation]
+tags: [ocr-confidence, quality-gate, csv-export, review-workflow, windows]
 canonical_url: https://captureocr.pages.dev/blog/export-screenshot-to-csv-coordinates-confidence
 image: /assets/img/blog/export-screenshot-to-csv-coordinates-confidence.png
 ---
 
-# Export Screenshot to CSV with Coordinates and Confidence on Windows
+# Confidence Scores in OCR CSV: Set Thresholds and Review Smart
 
-Most OCR tools give you text. CaptureOCR gives you **data**: every row carries screen coordinates, line index, confidence score, OCR mode, processing time, and model hash. Ready for Excel, Python, or your data pipeline.
+Every row in a CaptureOCR CSV carries a number between 0.0000 and 1.0000. It is easy to ignore, and easy to over-trust. Used properly, it is a triage tool: it tells you which lines deserve human attention before the data goes anywhere else. This guide is about setting thresholds and running the review, not about the CSV format itself.
 
-## What's in the CSV
+## What the number is — and is not
 
-Export → CSV (UTF-8 with BOM) → open in Excel. Columns:
+Confidence is the engine's estimate that the recognized line is correct. It is not a percentage chance that the whole row is usable, and it is not comparable across different model tiers. A 0.93 in fast mode is not the same evidence as 0.93 in accurate mode. The CSV includes a `mode` column and a `model_hash` column for exactly this reason.
 
-| Column | Type | Description |
-|--------|------|-------------|
-| `session_id` | UUID | Unique session identifier |
-| `index` | int | Display order (1, 2, 3... matches drawer) |
-| `x` | int | Region left (physical pixels) |
-| `y` | int | Region top (physical pixels) |
-| `w` | int | Region width (physical pixels) |
-| `h` | int | Region height (physical pixels) |
-| `line_index` | int | Line number within region (0-based) |
-| `confidence` | float | 0.0000–1.0000 (4 decimal places) |
-| `text` | string | Recognized text (UTF-8) |
-| `mode` | string | `fast` or `accurate` |
-| `elapsed_ms` | int | OCR time for this region |
-| `model_hash` | string | SHA-256 of model files (reproducibility) |
+Treat confidence as a ranking signal. Sort ascending and the rows most likely to be wrong come first.
 
-## Why Coordinates Matter
+## Choose a threshold by field type
 
-| Use Case | How Coordinates Help |
-|----------|---------------------|
-| **Reproducibility** | Navigate to exact UI location for reproduction |
-| **DPI independence** | Physical pixels → works across 100%/125%/150% displays |
-| **Automation** | Feed coordinates to UI automation tools |
-| **Audit trail** | Prove which screen area produced which data |
-| **Multi-monitor** | `x,y` are virtual desktop coordinates — knows which monitor |
+| Field | Suggested floor | Why |
+|---|---|---|
+| Free-form prose | 0.88 | a wrong word is annoying, not costly |
+| Product names, addresses | 0.92 | fuzzy matching can still recover them |
+| Error codes, SKUs, invoice numbers | 0.97 | one character changes the meaning |
+| Dates and amounts | 0.97 | feeds arithmetic or compliance |
+| Stack traces | 0.94 | frames can be checked against source |
 
-## Why Confidence Scores Matter
+A single global threshold of 0.90 is a reasonable start, but it is too loose for identifiers and too strict for prose. If you export several region types in one session, add a column that names the region and apply a different floor to each.
 
-| Confidence Range | Meaning | Action |
-|------------------|---------|--------|
-| 0.99–1.00 | Very high | Trust completely |
-| 0.95–0.98 | High | Trust, quick visual check |
-| 0.90–0.94 | Medium | Review if critical |
-| 0.80–0.89 | Low | Likely needs correction |
-| < 0.80 | Very low | Likely garbage, re-capture |
+## Build the review queue
 
-**Pro tip**: In Excel, filter `confidence < 0.90` → highlight rows → review only those.
+1. Import the CSV into Excel or a spreadsheet of your choice.
+2. Add a computed column: `needs_review = confidence < floor_for_this_region`.
+3. Filter to true and sort by confidence ascending.
+4. Open the source image for each flagged row, compare, and mark accepted or corrected.
+5. Export the reviewed file separately so the raw capture stays untouched.
 
-## CSV Sample (Real Export)
+Keep the raw export. If a corrected value is later disputed, the original confidence and the model hash show what the engine produced before a human touched it.
 
-```csv
-session_id,index,x,y,w,h,line_index,confidence,text,mode,elapsed_ms,model_hash
-a1b2c3d4-5678-90ab-cdef-1234567890ab,1,120,45,380,80,0,0.9984,Invoice #INV-2024-0315,fast,78,abc123def456...
-a1b2c3d4-5678-90ab-cdef-1234567890ab,1,120,45,380,80,1,0.9921,Date: 2024-03-15,fast,78,abc123def456...
-a1b2c3d4-5678-90ab-cdef-1234567890ab,2,120,140,380,60,0,0.9953,Vendor: Acme Corp,fast,65,abc123def456...
-```
+## Correct or re-capture?
 
-**UTF-8 BOM**: The file starts with `\ufeff` — Excel opens Chinese/Japanese correctly without "Data → Text to Columns."
+A low score is a symptom, not a diagnosis. Decide by looking at the image:
 
-## CSV vs Markdown vs JSON
+| What you see | Action |
+|---|---|
+| Text is clear, engine misread a character | correct the cell |
+| Text is blurred, rotated or partially cut off | re-capture that region |
+| Region includes unrelated chrome | redraw the region |
+| Line wraps across two rows | re-capture with a wider box |
+| Sticky header or overlapping text | re-capture with scrolling settings adjusted |
 
-| Feature | CSV | Markdown | JSON (.snipx) |
-|---------|-----|----------|---------------|
-| Excel native | ✅ | ❌ | ❌ |
-| Python/pandas | ✅ | ⚠️ | ✅ |
-| Coordinates | ✅ | ✅ | ✅ (normalized) |
-| Confidence | ✅ | ✅ | ✅ |
-| Model metadata | ✅ | ✅ | ✅ |
-| Normalized boxes | ❌ | ❌ | ✅ (0–1 relative) |
-| Images included | ❌ | ❌ | ✅ (PNG in ZIP) |
+Re-capturing one region costs seconds. Correcting twenty lines of blurred text costs minutes and leaves no record of what the pixels actually said.
 
-**Choose CSV for**: Excel analysis, Python pandas, BI tools, data pipelines.  
-**Choose .snipx for**: Full reproducibility, sharing with team, re-export with different settings.
+## Characters that deserve an extra look
 
-## Python: Read CaptureOCR CSV
+| Printed | Misread as | Consequence |
+|---|---|---|
+| 0 | O | invalid hex code |
+| 1 / l / I | each other | wrong module name |
+| 8 | B | wrong build number |
+| rn | m | wrong word in a message |
+| , and . | swapped | wrong decimal amount |
 
-```python
-import pandas as pd
+These are exactly the cases where the engine tends to drop below the threshold, so a confidence filter catches most of them without reading every row.
 
-df = pd.read_csv('capture_export.csv', encoding='utf-8-sig')
+## Measure whether your threshold works
 
-# Filter low confidence
-low_conf = df[df['confidence'] < 0.90]
-print(f"Low confidence rows: {len(low_conf)}")
+Take a batch of fifty rows and read all of them once, ignoring confidence. Count how many were actually wrong. Then count how many of those were below your threshold. If the threshold caught nine out of ten, it is doing its job. If it flags half the batch, raise the floor only for the region types that are genuinely reliable; do not loosen it globally.
 
-# Group by region
-for region_idx, group in df.groupby('index'):
-    print(f"Region {region_idx}: {len(group)} lines, avg conf {group['confidence'].mean():.4f}")
+Record the result with the `model_hash`. When you switch models or update the app, repeat the check. A model change can move the whole distribution and make a previously good threshold meaningless.
 
-# Export low-confidence for review
-low_conf[['index', 'line_index', 'confidence', 'text']].to_csv('review.csv', index=False)
-```
+## An audit trail that survives questions
 
-## Python: Reconstruct Regions from Coordinates
+A reviewed export should be able to answer three questions: what did the image say, what did the engine read, and who changed it. Keep four columns in the final file:
 
-```python
-import pyautogui
+- original `text` and `confidence` from the capture
+- corrected `text`
+- reviewer initials and date
+- `model_hash` and `mode`
 
-# Click center of region 3
-row = df[df['index'] == 3].iloc[0]
-center_x = row['x'] + row['w'] // 2
-center_y = row['y'] + row['h'] // 2
-pyautogui.click(center_x, center_y)
-```
+CaptureOCR supplies the first and last groups; the review step adds the middle two. That is enough to satisfy most internal QA processes without a separate system.
 
-## Excel: Conditional Formatting for Confidence
+## Get the workflow
 
-1. Select `confidence` column
-2. Home → Conditional Formatting → Color Scales
-3. Green (high) → Yellow (medium) → Red (low)
-4. Instant visual: green = trust, red = review
+1. Install CaptureOCR from the Microsoft Store — $11.99 one-time.
+2. Run accurate mode for codes, amounts and dates.
+3. Export CSV, sort by confidence ascending, review only the flagged rows.
+4. Keep the raw export next to the reviewed one.
 
-## Data Pipeline Integration
+---
 
-### Airflow/Dagster Task
-```python
-def process_capture_csv(**context):
-    df = pd.read_csv('/data/captures/latest.csv', encoding='utf-8-sig')
-    
-    # Validate
-    assert df['confidence'].min() > 0.80, "Unacceptably low confidence"
-    
-    # Transform
-    df['source'] = 'captureocr'
-    df['ingested_at'] = pd.Timestamp.now()
-    
-    # Load to warehouse
-    df.to_sql('ocr_captures', con=engine, if_exists='append', index=False)
-```
-
-### dbt Model
-```sql
--- models/staging/stg_captureocr.sql
-SELECT
-    session_id,
-    index AS region_display_order,
-    x, y, w, h,
-    line_index,
-    confidence,
-    text,
-    mode,
-    elapsed_ms,
-    model_hash,
-    CURRENT_TIMESTAMP AS loaded_at
-FROM {% raw %}{{ source('raw', 'captureocr_csv') }}{% endraw %}
-WHERE confidence >= 0.80
-```
-
-## Advanced: Session Package for Full Fidelity
-
-Export `.snipx` → unzip → `session.json` contains:
-
-```json
-{
-  "id": "uuid",
-  "mode": "fast",
-  "selections": [
-    {"index": 1, "rect_phys": [120,45,380,80], "screen_index": 0, "dpr": 1.5}
-  ],
-  "results": {
-    "1": {
-      "ok": true,
-      "lines": [
-        {"text": "Invoice #INV-2024-0315", "confidence": 0.9984, "box": [0.1, 0.1, 0.9, 0.2], "line_index": 0}
-      ],
-      "elapsed_ms": 78,
-      "model_hash": "abc123..."
-    }
-  }
-}
-```
-
-**Normalized boxes** (`box`: x0,y0,x1,y1 in 0–1 relative to region) — only in JSON, not CSV/Markdown. Use for precise overlay rendering.
-
-## Compare: CaptureOCR CSV vs Other Tools
-
-| Feature | CaptureOCR | Windows OCR | Snagit | ABBYY |
-|---------|------------|-------------|--------|-------|
-| Coordinates | ✅ Physical px | ❌ | ❌ | ✅ |
-| Confidence | ✅ 4 decimals | ❌ | ❌ | ✅ |
-| Line index | ✅ | ❌ | ❌ | ✅ |
-| Model metadata | ✅ | ❌ | ❌ | ⚠️ |
-| UTF-8 BOM | ✅ | ✅ | ✅ | ✅ |
-| Batch export | ✅ | ❌ | ❌ | ✅ |
-
-## Automation Ideas
-
-1. **Watch folder**: New CSV → auto-ingest to database
-2. **Quality gate**: Fail CI if any confidence < 0.85
-3. **Alerting**: Low confidence → Slack notification
-4. **Versioning**: Store `model_hash` → detect model drift
-5. **A/B testing**: Compare `fast` vs `accurate` confidence distributions
-
-## Get Structured Data from Screenshots
-
-1. [Install CaptureOCR](https://apps.microsoft.com/detail/9pbp8vbg4rj1?hl=zh-CN&gl=CN) ($11.99 one-time)
-2. Capture regions → batch OCR
-3. Export CSV → feed your pipeline
+<a href="https://apps.microsoft.com/detail/9pbp8vbg4rj1?hl=zh-CN&gl=CN" target="_blank" rel="noopener" aria-label="Get CaptureOCR from the Microsoft Store">
+  <img src="/assets/ms-store-badge-en.png" alt="Get CaptureOCR from Microsoft Store" width="200" style="height:auto; border:0;">
+</a>
 
 ---
 

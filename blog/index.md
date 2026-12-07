@@ -55,8 +55,8 @@ The default filename is a timestamp, and three days later nobody knows which is 
 ### [How to Extract Text from Multiple Screenshots at Once on Windows](/blog/extract-text-multiple-screenshots-windows)
 Stop taking one screenshot at a time. Capture 10+ regions in a single session, auto-numbered, batch OCR, export structured Markdown/CSV with coordinates and confidence.
 
-### [Offline OCR Software for Invoices on Windows 11: No Cloud, No Subscription](/blog/offline-ocr-software-invoices-windows-11)
-Process invoices locally with PP-OCRv6. Extract vendor, date, line items, totals to CSV. $11.99 one-time. Works fully offline.
+### [Processing Software and SaaS Invoices Offline on Windows 11](/blog/offline-ocr-software-invoices-windows-11)
+A monthly-close workflow for renewal receipts, seat changes and purchase-order invoices. Capture the fields reconciliation needs, export CSV, keep vendor data local.
 
 ### [How to Convert Screenshot to Markdown Table on Windows](/blog/convert-screenshot-to-markdown-table-windows)
 Turn screenshot regions into clean Markdown tables with coordinates and confidence. No manual formatting. Paste into GitHub, Notion, Obsidian.
@@ -67,11 +67,11 @@ Turn error dialogs, stack traces, and log lines into structured tickets. Capture
 ### [Batch OCR Multiple Regions in a Single Session on Windows](/blog/batch-ocr-multiple-regions-single-session-windows)
 Capture 10+ regions once, recognize all at once, export structured data. Eliminate repetitive capture-OCR-copy cycles.
 
-### [Export Screenshot to CSV with Coordinates and Confidence](/blog/export-screenshot-to-csv-coordinates-confidence)
-Every row carries screen coordinates, line numbers, confidence scores, OCR mode, processing time, and model hash. Ready for Excel, Python, data pipelines.
+### [Confidence Scores in OCR CSV: Set Thresholds and Review Smart](/blog/export-screenshot-to-csv-coordinates-confidence)
+Choose a threshold by field type, build a review queue, decide when to re-capture instead of correcting, and keep an audit trail.
 
-### [How to Export Screenshot OCR to CSV with Coordinates and Confidence](/blog/export-screenshot-ocr-to-csv-coordinates)
-All 12 CSV columns explained — session ID, region x/y/w/h, line index, confidence, text, mode, elapsed time and model hash — with UTF-8 BOM so Excel opens Chinese text correctly.
+### [Work With Bounding-Box Coordinates From Screenshot OCR](/blog/export-screenshot-ocr-to-csv-coordinates)
+Use the x, y, w and h values: physical versus logical pixels, cropping a region back out of the image, annotation datasets and layout-drift checks.
 
 ### [Annotate Screenshot and Still Extract Text on Windows](/blog/annotate-screenshot-still-extract-text-windows)
 Add arrows, highlights, mosaic, gradient backgrounds — the beautified image still yields extractable text. OCR runs on originals, annotation on canvas.
@@ -82,17 +82,17 @@ Stop the capture-OCR-copy loop. Press Ctrl+Shift+X, drag 10+ regions, auto-numbe
 ### [Offline OCR Tool for Chinese Invoices on Windows 11](/blog/offline-ocr-chinese-invoices-windows-11)
 Process Chinese invoices locally with PP-OCRv6. Extract vendor, date, line items, totals to CSV. No cloud, no subscription.
 
-### [Offline Screenshot OCR Tool That Exports Markdown Tables](/blog/offline-screenshot-ocr-markdown-table-export)
-Turn screenshot regions into clean Markdown tables with coordinates and confidence. No manual formatting. Works offline.
+### [Offline Markdown Tables From Screenshots: An Air-Gapped Workflow](/blog/offline-screenshot-ocr-markdown-table-export)
+For no-upload machines: verify recognition stays local, redact before OCR, paste clean Markdown, and hand off in a .snipx session package.
 
-### [How to Capture Scrolling Screenshots on Windows Without Cloud OCR](/blog/scrolling-screenshot-windows-no-cloud-ocr)
-Learn how to capture full-page scrolling screenshots locally on Windows. Row-signature stitching, tiled OCR, no cloud upload.
+### [No-Cloud Scrolling Capture: Long Screenshots Without Uploading Anything](/blog/scrolling-screenshot-windows-no-cloud-ocr)
+A privacy-first workflow: local row-signature stitching, offline OCR, practical frame and canvas limits, and how to prove nothing left the machine.
 
-### [Export OCR Results to Excel CSV with Confidence Scores](/blog/export-ocr-results-to-excel-csv-confidence)
-Every row carries screen coordinates, line numbers, confidence scores, OCR mode, processing time, and model hash. Ready for Excel, Python.
+### [Open OCR Results in Excel: CSV Import, Confidence Filters and Cleanup](/blog/export-ocr-results-to-excel-csv-confidence)
+Import with the right encoding, map the twelve columns, keep leading zeros, filter low-confidence rows and build a review queue.
 
-### [Extract Text from Error Dialog Boxes on Windows](/blog/extract-text-error-dialog-boxes-windows)
-Turn error dialogs, stack traces, and log lines into structured tickets. Export Markdown/CSV with coordinates for Jira, GitHub.
+### [Read Error Dialog Text on Windows: Code, Message and Stack Trace](/blog/extract-text-error-dialog-boxes-windows)
+Anatomy of a dialog, when Ctrl+C works, keyboard-first capture, localized messages, error-code lookup and the characters OCR misreads.
 
 ### [PP-OCRv6 Windows ONNX Runtime Setup: Local OCR Without Python](/blog/pp-ocrv6-windows-onnx-runtime-setup)
 How CaptureOCR bundles PP-OCRv6 with ONNX Runtime for zero-dependency local OCR. Model management, tiling, performance tuning.
@@ -100,8 +100,8 @@ How CaptureOCR bundles PP-OCRv6 with ONNX Runtime for zero-dependency local OCR.
 ### [Scrolling Capture OCR on Windows 11: Local Processing, No Cloud](/blog/scrolling-capture-ocr-windows-11-local)
 Capture full-page scrolling screenshots and run OCR locally on Windows 11. Row-signature stitching, tiled PP-OCRv6, no cloud.
 
-### [Windows Snipping Tool Alternative for Batch OCR Multiple Regions](/blog/snipping-tool-alternative-batch-ocr-multiple-regions)
-Capture 10+ regions in one session, batch recognize, export structured data. No more capture-OCR-copy cycles.
+### [Replacing Windows Snipping Tool With a Batch OCR Workflow](/blog/snipping-tool-alternative-batch-ocr-multiple-regions)
+A migration guide: what the built-in tool still does well, a feature comparison, and how to move an existing capture routine to batch OCR.
 
 ---
 
@@ -131,22 +131,25 @@ Compare ShareX + CaptureOCR vs built-in scrolling. Row-signature stitching (32 b
 | "Need Markdown for docs" | [Screenshot to Markdown](/blog/convert-screenshot-to-markdown-table-windows) |
 | "Support ticket workflow" | [Error message extraction](/blog/extract-error-messages-from-screenshot-windows) |
 | "Batch 20 regions at once" | [Batch OCR single session](/blog/batch-ocr-multiple-regions-single-session-windows) |
-| "CSV with coordinates for Python" | [CSV export with confidence](/blog/export-screenshot-to-csv-coordinates-confidence) |
-| "Every CSV column explained" | [12-column CSV reference](/blog/export-screenshot-ocr-to-csv-coordinates) |
+| "CSV with coordinates for Python" | [Bounding-box coordinates](/blog/export-screenshot-ocr-to-csv-coordinates) |
+| "Every CSV column explained" | [12-column CSV reference](/blog/export-ocr-results-to-excel-csv-confidence) |
 | "Annotate + keep text" | [Annotate + OCR](/blog/annotate-screenshot-still-extract-text-windows) |
 | "Chinese text problems" | [Best Chinese OCR tool](/blog/best-screenshot-ocr-tool-chinese-text-windows) |
 | "Is it better than Windows OCR?" | [PP-OCRv6 vs Windows comparison](/blog/pp-ocrv6-vs-windows-snipping-tool-ocr-comparison) |
 | "Long page scrolling OCR" | [Scrolling screenshot OCR](/blog/scrolling-screenshot-ocr-windows-free-alternative) |
 | "Chinese invoice OCR offline" | [Chinese invoice OCR](/blog/offline-ocr-chinese-invoices-windows-11) |
-| "Markdown table export" | [Markdown table export](/blog/offline-screenshot-ocr-markdown-table-export) |
+| "Markdown table export" | [Markdown table export](/blog/convert-screenshot-to-markdown-table-windows) |
+| "Air-gapped Markdown export" | [Offline Markdown table](/blog/offline-screenshot-ocr-markdown-table-export) |
 | "Scrolling OCR no cloud" | [Scrolling no cloud](/blog/scrolling-screenshot-windows-no-cloud-ocr) |
 | "Hotkey multi-region capture" | [Hotkey multi-region](/blog/capture-multiple-screen-regions-hotkey) |
 | "Offline OCR no internet" | [Offline no internet](/blog/offline-ocr-tool-windows-no-internet) |
 | "Error dialog OCR" | [Error dialog OCR](/blog/extract-text-error-dialog-boxes-windows) |
 | "PP-OCRv6 ONNX setup" | [PP-OCRv6 ONNX setup](/blog/pp-ocrv6-windows-onnx-runtime-setup) |
-| "CSV with confidence scores" | [CSV confidence scores](/blog/export-ocr-results-to-excel-csv-confidence) |
+| "CSV with confidence scores" | [Confidence thresholds](/blog/export-screenshot-to-csv-coordinates-confidence) |
+| "Excel CSV import for OCR" | [Excel import workflow](/blog/export-ocr-results-to-excel-csv-confidence) |
 | "Windows 11 scrolling local" | [Windows 11 scrolling local](/blog/scrolling-capture-ocr-windows-11-local) |
-| "Batch OCR Snipping Tool alt" | [Snipping Tool alt batch OCR](/blog/snipping-tool-alternative-batch-ocr-multiple-regions) |
+| "Batch OCR Snipping Tool alt" | [Snipping Tool migration](/blog/snipping-tool-alternative-batch-ocr-multiple-regions) |
+| "Software invoice OCR offline" | [SaaS invoice workflow](/blog/offline-ocr-software-invoices-windows-11) |
 
 ---
 

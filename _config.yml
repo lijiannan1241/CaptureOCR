@@ -74,7 +74,8 @@ exclude:
   - vendor
   - node_modules
   - "*.gemspec"
-  - llms.txt
+  # llms.txt 是无 front matter 的静态文件，Jekyll 会原样拷进产物，不要排除，
+  # 否则部署后线上仍是上一版（Cloudflare 不会清理已存在的旧文件）。
   # 源稿与生成脚本不是页面：不让 Jekyll 把 .md 原样拷进站点
   - tech-articles
   - tools

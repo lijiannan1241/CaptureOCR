@@ -1,147 +1,75 @@
 ---
 layout: default
-title: "Offline Screenshot OCR Tool That Exports Markdown Tables"
-description: "Turn screenshot regions into clean Markdown tables with coordinates and confidence. Paste straight into GitHub, Notion or Obsidian — fully offline."
+title: "Offline Markdown Tables From Screenshots: An Air-Gapped Documentation Workflow"
+description: "How teams on air-gapped or no-upload machines turn screenshot regions into Markdown tables locally, verify that recognition stays offline, and move results through a controlled handoff."
 date: 2026-11-19
 author: nannan2008
-tags: [markdown-export, ocr, offline, documentation, windows]
+tags: [offline-ocr, markdown-tables, air-gapped, documentation, privacy]
 canonical_url: https://captureocr.pages.dev/blog/offline-screenshot-ocr-markdown-table-export
 image: /assets/img/blog/offline-screenshot-ocr-markdown-table-export.png
 ---
 
-# Offline Screenshot OCR Tool That Exports Markdown Tables
+# Offline Markdown Tables From Screenshots: An Air-Gapped Documentation Workflow
 
-You have a screenshot with structured data — a config file, an error dialog, a table from a PDF. You need it in Markdown for GitHub, Notion, Obsidian, or a README. Manually typing pipes and aligning columns is painful.
+For most people, converting a screenshot to a Markdown table is a formatting problem. On an air-gapped machine it is a chain-of-custody problem. The text may be a configuration value, a customer record or an internal error that is not allowed to leave the device — and the usual online OCR tools require an upload. This guide describes a local workflow that produces the same clean table without creating a network event.
 
-CaptureOCR exports Markdown tables directly from screenshot regions. Works fully offline. No manual formatting.
+## Where the data boundary actually sits
 
-## The Manual Markdown Table Pain
+CaptureOCR is a desktop application, not a service. The PP-OCRv6 models are bundled with the installer in two tiers, recognition runs through ONNX Runtime on the device, and there is no account to sign in to. There is no step in the capture-to-export path that contacts a recognition endpoint.
 
-| Manual Approach | Pain Points |
-|-----------------|-------------|
-| Type `\| Header \| Header \|` then each row | Slow, error-prone, alignment breaks |
-| Copy from Excel → Markdown converter | Extra tool, loses coordinates, no confidence |
-| Screenshot → OCR → manual formatting | Double work, easy to misalign columns |
+That claim is worth verifying once in your own environment:
 
-## CaptureOCR: Screenshot → Markdown in 30 Seconds
+1. Disconnect the network adapter or apply a firewall rule that blocks the application.
+2. Capture a region containing a known string.
+3. Run OCR, export Markdown, and compare the result with the online run.
 
-### Step 1: Capture Regions
-`Ctrl+Shift+X` → drag around each data region. Auto-numbered ①②③.
+If the output is identical with the network down, the workflow is genuinely local. Keep a screenshot of that test in your SOP; it is more useful than a vendor statement.
 
-For a table, you have two options:
-- **Capture whole table as one region** → OCR returns text lines, export as Markdown
-- **Capture each cell/column as separate regions** → more control, each cell gets its own row
+## The five-step local SOP
 
-### Step 2: Run OCR
-Fast mode (tiny model) for clean tables. Accurate mode for messy scans.
+| Step | Action | Record to keep |
+|---|---|---|
+| 1 | Capture regions with `Ctrl+Shift+X` | original PNGs |
+| 2 | Redact sensitive areas with the mosaic tool | redacted image |
+| 3 | Recognize in accurate mode | confidence values |
+| 4 | Export Markdown | table file |
+| 5 | Hand off through the approved channel | session package or reviewed file |
 
-### Step 3: Export Markdown
-Click Export → Markdown. You get:
+Redaction comes before recognition, not after. OCR reads the pixels it is given, so a token hidden after the fact is still present in the exported text. Blur or mosaic the field first, then run OCR; the recognized result only covers the unredacted areas.
 
-```markdown
-| # | Region (x,y,w,h) | Line | Confidence | Text |
-|---|---|---|---|---|
-| 1 | (120,45,380,80) | 1 | 0.998 | Config: database.url=postgres://... |
-| 1 | (120,45,380,80) | 2 | 0.995 | Config: database.pool=20 |
-| 2 | (120,140,380,60) | 1 | 0.992 | Server: api.example.com:443 |
-```
+## Getting a table that pastes cleanly
 
-Every row includes:
-- Region index (which capture it came from)
-- Screen coordinates (x,y,width,height) — physical pixels, DPI-independent
-- Line number within region
-- Confidence score (0.00–1.00)
-- Recognized text (pipes and newlines escaped)
+The exporter emits a Markdown table with one row per recognized line and columns for region number, coordinates, confidence and text. A few habits make it usable in GitHub, Notion or Obsidian:
 
-## Markdown Table Features
+- Keep one region per logical column group. Mixing a label and its value in the same region produces a single long cell.
+- Escape literal pipe characters in the source text. A `|` inside a recognized value splits the cell when rendered.
+- Accept that line breaks inside a cell become separate rows. For a paragraph-length field, keep the region narrow and join the rows manually.
+- Use accurate mode on numbers and identifiers. Fast mode is fine for headings.
 
-| Feature | How It Works |
-|---------|--------------|
-| **Pipe escaping** | Any `\|` in text becomes `\\|` — table never breaks |
-| **Newline handling** | Multi-line OCR text becomes `<br>` in cell |
-| **Backslash escaping** | `\\` becomes `\\\\` — no parsing surprises |
-| **Coordinates included** | Trace any row back to exact screen location |
-| **Confidence scores** | Spot low-confidence rows needing review |
+The result is a table, not a reconstructed spreadsheet grid. Vertical text and merged cells come back as lines. If you need the original grid, keep the PNG beside the Markdown and refer to the coordinates.
 
-## Paste Directly Into
+## Moving results without a shared drive
 
-| Platform | Works? |
-|----------|--------|
-| GitHub/GitLab README | ✅ Native render |
-| Notion | ✅ Paste → converts to table block |
-| Obsidian | ✅ Native |
-| VS Code Markdown preview | ✅ |
-| Confluence (Markdown macro) | ✅ |
-| Docusaurus/GitBook/Hugo | ✅ |
+On an air-gapped machine the handoff is usually a USB stick or an internal review tool. A session package is a good container: it is a `.snipx` file, technically a zip, that carries the original images, the Markdown and CSV exports, and the full data with normalized boxes. The reviewer can reopen it, verify the pixels against the text, and re-export in another format without asking the original operator to repeat the capture.
 
-## Real Example: Config File to Docs
+If your policy allows only plain text, export Markdown alone and keep the image on the controlled machine. The coordinate columns still let a reviewer locate any line in the original capture.
 
-**Source**: A YAML config file on screen
+## A worked example
 
-```yaml
-database:
-  host: db.prod.internal
-  port: 5432
-  name: orders
-  pool: 20
-redis:
-  host: cache.internal
-  port: 6379
-```
+A network engineer needs to document a firewall rule table from a console that is only reachable on a segregated network. She captures the table in three regions — rule name, source, action — redacts an internal IP in the fourth column, runs accurate mode, and exports Markdown. The result goes into a `.snipx` package on an approved USB stick. The reviewer opens it on a separate machine, checks the two rows below 0.90 confidence against the images, and pastes the verified table into the change record. No screenshot and no recognized text was ever uploaded.
 
-**CaptureOCR workflow**:
-1. Capture whole config as one region
-2. Fast mode OCR (~78ms)
-3. Export Markdown
-4. Paste into docs → instant formatted table
+## Limits worth stating up front
 
-**Result in GitHub**:
-| # | Region (x,y,w,h) | Line | Confidence | Text |
-|---|---|---|---|---|
-| 1 | (100,50,400,300) | 1 | 0.998 | database: |
-| 1 | (100,50,400,300) | 2 | 0.995 | host: db.prod.internal |
-| 1 | (100,50,400,300) | 3 | 0.992 | port: 5432 |
+- Tables are exported as lines; column alignment is preserved by region order, not by a reconstructed grid.
+- Very long pages need scrolling capture, which is capped by frame and canvas limits.
+- Full-width and half-width punctuation may be normalized, so verify identifiers character by character.
+- The tool does not enforce your data policy. The offline test and the SOP do that.
 
-## Pro Tips
+## Get the workflow
 
-### For Actual Tables (Grid Data)
-If your screenshot *is* a visual table (rows/columns visible):
-1. Capture the whole table as one region
-2. OCR reads row-by-row
-3. Export Markdown → you get sequential lines
-4. **Post-process in Excel**: Paste CSV → pivot into grid
-
-> CaptureOCR exports **line-level rows**, not cell-level grid reconstruction. A 4×6 table becomes 24 rows with region coordinates. Many users paste CSV into Excel and use "Text to Columns" or pivot tables.
-
-### For Documentation
-Add a note in your docs:
-> *Table generated from screenshot via CaptureOCR. Coordinates reference source UI.*
-
-### Confidence Thresholding
-Low-confidence rows (under 0.90) often need review. In your editor, search for `0.8` or `0.7` in the Markdown to find them fast.
-
-## Compare: Manual vs CaptureOCR
-
-| Task | Manual | CaptureOCR |
-|------|--------|------------|
-| 10-row table | 5–10 min | 30 sec |
-| Pipe escaping | Manual | Automatic |
-| Coordinates | None | Included |
-| Confidence scores | None | Included |
-| Reproducibility | Low | High (session package) |
-
-## Offline = No Data Leaves Your Machine
-
-- Tiny model (6.6 MB) bundled in installer — works offline immediately
-- Accurate model (30 MB) downloads once, then runs offline
-- No cloud API calls, no telemetry, no account required
-- Settings and sessions in `%LOCALAPPDATA%\CaptureOCR\`
-
-## Get the Workflow
-
-1. [Install CaptureOCR](https://apps.microsoft.com/detail/9pbp8vbg4rj1?hl=zh-CN&gl=CN) ($11.99 one-time)
-2. `Ctrl+Shift+X` → capture your data
-3. Export Markdown → paste anywhere
+1. Install CaptureOCR on the controlled machine from the Microsoft Store — $11.99 one-time, no subscription.
+2. Run the offline verification test once and archive the result.
+3. Capture, redact, recognize, export, hand off through the approved channel.
 
 ---
 

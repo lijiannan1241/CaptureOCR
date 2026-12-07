@@ -1,114 +1,80 @@
 ---
 layout: default
-title: "How to Capture Scrolling Screenshots on Windows Without Cloud OCR"
-description: "Learn how to capture full-page scrolling screenshots locally on Windows. CaptureOCR stitches scrolling content using row-signature matching and runs PP-OCRv6."
+title: "No-Cloud Scrolling Capture: Long Screenshots Without Uploading Anything"
+description: "A privacy-first workflow for capturing long pages on Windows: local row-signature stitching, offline OCR, practical limits, and how to show that nothing left the machine."
 date: 2026-11-15
 author: nannan2008
-tags: [scrolling-screenshot, offline-ocr, windows, privacy]
+tags: [no-cloud-ocr, scrolling-capture, privacy, offline, windows]
 canonical_url: https://captureocr.pages.dev/blog/scrolling-screenshot-windows-no-cloud-ocr
 image: /assets/img/blog/scrolling-screenshot-windows-no-cloud-ocr.png
 ---
 
-# How to Capture Scrolling Screenshots on Windows Without Cloud OCR
+# No-Cloud Scrolling Capture: Long Screenshots Without Uploading Anything
 
-Most "scrolling capture" tools either don't do OCR, or they send your screenshots to a cloud API. If you're dealing with internal docs, chat logs, or long web pages, that's a problem.
+Some screenshots cannot be uploaded. A policy page under review, an internal chat thread, a customer-facing admin console — the content is fine to look at locally but not fine to send to a third-party recognizer. That rules out most online OCR sites and browser extensions that quietly proxy images through a server. This guide is about capturing a long page, stitching it and recognizing it without creating an upload.
 
-I built CaptureOCR to solve this exact gap. Here's how it works and why the local-first approach matters.
+## Where long-page workflows usually leak
 
-## The Cloud OCR Problem
+| Step | Common tool | Where the data goes |
+|---|---|---|
+| Capture | browser extension | sometimes the extension vendor |
+| Stitch | online image merger | uploaded PNG |
+| Recognize | cloud OCR API | uploaded PNG, stored text |
+| Translate or summarize | web AI tool | uploaded text |
 
-You've probably tried this: install a browser extension for full-page screenshots, then upload to some OCR service. Three issues:
+Any one of those steps is enough to break a no-cloud rule. The local equivalent replaces all four with one desktop application: capture region, scroll and stitch, recognize, export.
 
-1. **Data leaves your machine** — not great for internal Slack conversations, Jira tickets, or financial reports
-2. **Rate limits and costs** — per-page pricing adds up fast
-3. **You're blocked offline** — no internet = no OCR
+## The local pipeline
 
-Windows Snipping Tool and ShareX capture scrolling content fine, but they stop at the image. You still need OCR.
+CaptureOCR selects a region, then scrolls it and stitches frames using a one-dimensional row signature rather than template matching. Frames are compared by column buckets, the vertical shift is found by minimising the difference, and overlapping rows are merged. Recognition then runs on the stitched image with PP-OCRv6 through ONNX Runtime, entirely on the device. There is no account, no upload endpoint and no subscription.
 
-## How CaptureOCR Does Scrolling Capture Locally
+Practical limits are worth knowing before you start:
 
-The capture side uses a row-signature approach instead of template matching. Here's why that matters:
+- one capture stops at 999 frames
+- the stitched canvas is capped by a 512 MB memory budget
+- pages with sticky headers or lazy-loaded content can stop early with a `no_overlap` reason
+- very long pages are better captured in sections than in one pass
 
-**Template matching fails on scrolling** because consecutive frames overlap without either containing the other. `cv2.matchTemplate` expects the template to be a sub-image of the target — that's not how scrolling works.
+## Capture settings that work
 
-**Row signatures work better**: each frame gets compressed into a 32-bucket row signature (mean pixel values per column bucket). Then we search for the vertical shift that minimizes mean absolute difference between overlapping regions.
+1. Choose a region that excludes the browser chrome and the scrollbar. A narrower region stitches more reliably.
+2. Use a moderate scroll step. Very small steps produce hundreds of near-identical frames; very large steps miss overlap.
+3. Watch for sticky headers. If the same header appears at several heights, the stitcher can mistake it for the previous frame; split the capture before that section.
+4. Let lazy-loaded content finish before scrolling past it. A blank section cannot be recovered by stitching.
 
-Why 32 buckets? Tested 12/24/32/64 on real frame pairs. 12 buckets got 7/9 correct alignments, 24 got 8/9, 32 and 64 both got 9/9. 32 is the sweet spot — cheap enough, accurate enough.
+For a page that exceeds the frame limit, capture it in two passes and keep the two exports as separate sections of the same review.
 
-### Sticky headers (the real headache)
+## How to show nothing left the machine
 
-Fixed nav bars break naive stitching because the overlap region never matches. The matcher retries while skipping 8%, 16%, then 25% of the top rows. If there's no sticky element, the first pass works normally.
+A no-cloud claim is only useful if you can demonstrate it:
 
-### Adaptive wheel stepping
+- Disconnect the network and repeat the capture, stitch and OCR. If the output is identical, the pipeline is local.
+- Add a firewall rule blocking the application and check that recognition still works.
+- Confirm the installer is the signed MSIX package from the Store, not a repackaged build.
+- Keep the exported CSV and the original stitched image together as the evidence record.
 
-One scroll notch means wildly different pixel distances across apps. The stepper starts at one notch, measures actual shift, then targets ~45% of selection height with 2× growth cap and 1–12 notch range.
+The last point matters for review. A text file on its own cannot prove what the pixels said; the image and the recognized rows with their coordinates can.
 
-Hard caps: 999 frames, 512 MB canvas, 20,000 px minimum height.
+## Recognize only what you need
 
-## The OCR Side: Tiled PP-OCRv6
+A full-page stitch can produce thousands of words of text. Most reviews need a subset. Capture the region you need, export the lines you care about, and keep the whole image for reference. If the page contains a mix of languages, the engine handles Simplified Chinese, Traditional Chinese and English in the same pass, but keep codes and amounts in their own region so they can be checked at higher confidence.
 
-Here's where it gets interesting. A 20,000 px tall image fed to an OCR engine with a 1600 px cap gets globally downscaled. A 30 px text line becomes ~2 px — noise.
+For the actual review, export CSV and filter rows below 0.90 confidence. Those are the lines to check against the stitched image; the rest can be accepted. The coordinate columns point to the exact location.
 
-CaptureOCR tiles tall images instead:
+## A worked example
 
-- Tile height target: 1600 px
-- Overlap: 64 px (about two lines at 1080p)
-- Core bands: `[0, 1536)`, `[1536, 3072)`, ...
-- Each tile extends 32 px above/below for context
-- Lines assigned by center Y to exactly one core band
-- Boxes remapped to whole-image coordinates, sorted by Y then X
+A compliance reviewer needs the text of a forty-screen internal policy, hosted on a machine with no internet access. She selects the article region, starts scrolling capture, and stops when the stitcher reports the end of the document. Recognition runs with the network adapter disabled. She exports the CSV, filters to the low-confidence rows, checks seven of them against the stitched image, and attaches both files to the review record. The policy text never left the machine, and the record contains enough to reproduce the result.
 
-Core bands are contiguous and non-overlapping, so every line is claimed exactly once. Overlap only ensures boundary lines are complete in at least one tile.
+## When to split instead of stitch
 
-Tiles process serially (single ONNX session constraint). Tiling solves precision, not throughput.
+Split the capture when the page contains a video player, an infinite feed, a chat that keeps loading new messages, or a sticky toolbar with changing content. Those are not long documents; they are moving targets. Capture the stable sections and link them in your notes.
 
-## Real Test Results
+## Get the workflow
 
-| Selection | Frames | Height | Stop Reason | Rows Extracted |
-|-----------|--------|--------|-------------|----------------|
-| 500×400 | 30 | 7,226 px | frame_limit | 6 → 183 |
-| 500×220 | 60 | 6,420 px | **bottom** (natural stop) | 10 → 191 |
-
-The small region (220px tall) scrolled all the way to the document bottom naturally. Row numbers increment cleanly from top to bottom — no duplicates, no gaps.
-
-## When It Works (and When It Doesn't)
-
-**Works well:**
-- Terminal output, log viewers
-- Simple web pages with stable scrolling
-- Notepad++, VS Code output panels
-- PDF viewers with smooth scroll
-
-**Struggles with:**
-- Virtualized lists (Discord, Slack, Twitter) — content not rendered until scrolled into view
-- Lazy-loaded images — content appears mid-scroll
-- Custom scroll animations — frame alignment breaks
-- Horizontal scrolling — vertical only
-
-Region capture is the reliable fallback. If scrolling fails, capture regions manually.
-
-## The Workflow
-
-1. `Ctrl+Shift+X` → hold `Shift` → drag scrollable area
-2. Click "Start Scroll Capture" in the floating panel
-3. Watch progress (frame count, canvas height)
-4. Stop at bottom or click "Stop"
-5. OCR runs automatically (tiled, 1600px tiles with 64px overlap)
-6. Export Markdown/CSV/TXT/.snipx
-
-## Privacy & Compliance
-
-- **No telemetry**, no account, no cloud calls
-- Tiny model (6.6 MB) bundled in installer — works offline immediately
-- Small model (30 MB) downloads once on first use, then runs offline
-- Payment via Microsoft Store; we never see payment details
-- Settings and sessions in `%LOCALAPPDATA%\CaptureOCR\`
-
-## Bottom Line
-
-If you need full-page OCR without sending data out, CaptureOCR is one of the few tools that does scrolling capture + local OCR in one package. $11.99 one-time on the Microsoft Store.
-
-[Get it here](https://apps.microsoft.com/detail/9pbp8vbg4rj1?hl=zh-CN&gl=CN) — no subscription, works offline.
+1. Install CaptureOCR from the Microsoft Store — $11.99 one-time.
+2. Run the offline test once with the network disabled.
+3. Capture a tight region, scroll, stitch, recognize locally, export CSV.
+4. Keep the stitched image beside the export as the evidence record.
 
 ---
 

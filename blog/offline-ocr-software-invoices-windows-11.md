@@ -1,126 +1,85 @@
 ---
 layout: default
-title: "Offline OCR Software for Invoices on Windows 11: No Cloud, No Subscription"
-description: "Process invoices locally with PP-OCRv6. Extract vendor, date, line items, and totals to CSV. $11.99 one-time purchase. Works fully offline."
+title: "Processing Software and SaaS Invoices Offline on Windows 11"
+description: "A monthly-close workflow for software subscriptions, renewal receipts and purchase-order invoices: capture the fields reconciliation needs, export CSV, and keep vendor data local."
 date: 2026-10-28
 author: nannan2008
-tags: [invoice, ocr, offline, windows-11, finance]
+tags: [software-invoices, saas-receipts, monthly-close, offline-ocr, windows-11]
 canonical_url: https://captureocr.pages.dev/blog/offline-ocr-software-invoices-windows-11
 image: /assets/img/blog/offline-ocr-software-invoices-windows-11.png
 ---
 
-# Offline OCR Software for Invoices on Windows 11: No Cloud, No Subscription
+# Processing Software and SaaS Invoices Offline on Windows 11
 
-Most invoice OCR tools send your documents to the cloud. If you handle vendor invoices, expense receipts, or financial statements, that's a non-starter. You need local processing, structured output, and predictable pricing.
+Software invoices are awkward. They arrive as renewal notices, seat-change credits, prorated charges and purchase-order confirmations, often as an email receipt rather than a proper PDF. Each one is small; together they are the part of month-end that nobody wants to touch. This guide covers capturing the fields reconciliation actually needs, exporting them to CSV, and doing it without sending vendor names and amounts to an online service.
 
-CaptureOCR does exactly that.
+## Fields worth capturing
 
-## Why Offline Matters for Invoices
+A software invoice usually carries more identifiers than a paper receipt. Capture these, in this order:
 
-- **Data sovereignty**: Financial documents never leave your machine
-- **Compliance**: Meets internal policies that forbid cloud upload of financial data
-- **Speed**: No upload/download latency, no queue waiting
-- **Cost predictability**: $11.99 once. No per-page fees, no monthly subscription, no API rate limits
+| Field | Why it matters |
+|---|---|
+| Vendor / issuer | groups the receipt by supplier |
+| Invoice number | the key used in the ledger |
+| Issue date and billing period | assigns the cost to the right month |
+| Plan and seat count | checks against the contract |
+| Subtotal, tax, total | reconciliation arithmetic |
+| Purchase-order number | approval trail |
+| Payment method | separates card from invoice billing |
 
-## How It Works for Invoices
+Do not capture everything on the screen. A region that includes the email header, a signature and three pasted replies will produce a wall of text you then have to ignore.
 
-### 1. Open the Invoice on Screen
-PDF in Edge, scanned image in Photos, web portal in browser — doesn't matter. CaptureOCR captures *pixels*, not file formats.
+## A capture template that survives renewals
 
-### 2. Capture Key Fields as Regions
-Press `Ctrl+Shift+X`. Drag around each field you need:
-- ① Invoice number
-- ② Date
-- ③ Vendor name
-- ④ Line items area (capture the whole table region)
-- ⑤ Subtotal
-- ⑥ Tax
-- ⑦ Total
+Use one region per field group, not one region per invoice:
 
-Each region auto-numbered. Reorder in the drawer if needed.
+1. Region 1 — vendor and invoice number, usually the top block.
+2. Region 2 — billing period, plan and seat count.
+3. Region 3 — the amounts table, including subtotal and tax.
+4. Region 4 — purchase order and payment details, if present.
 
-### 3. Run OCR (Two Modes)
-| Mode | Model | Speed | Languages | Best For |
-|------|-------|-------|-----------|----------|
-| Fast | tiny (~6.6 MB) | ~78 ms/img | 49 (no Japanese) | Clean English/Chinese invoices |
-| Accurate | small (~30 MB) | ~258 ms/img | 50 (includes Japanese) | Low contrast, small print, mixed scripts |
+Numbering stays consistent across invoices, so the exported CSV has the same column meaning every time. For a seat-change credit, add a fifth region around the credit line; do not let it get mixed into the total.
 
-Both run 100% locally via ONNX Runtime. The tiny model is bundled in the installer — works immediately after install. The small model downloads once (~30 MB) then runs offline forever.
+Run accurate mode for the amounts and the invoice number. Fast mode is adequate for the vendor name and the plan description.
 
-### 4. Export to CSV (Excel-Ready)
-Export → CSV → open in Excel. Every row includes:
-- Region index (1, 2, 3...)
-- Screen coordinates (x, y, w, h)
-- Line number within region
-- Confidence score (0.00–1.00)
-- Recognized text
-- OCR mode used
-- Processing time
-- Model hash (for reproducibility)
+## Batch a month of receipts
 
-<figure>
-  <img src="/assets/shots/03-export.png" alt="Exported Markdown table showing invoice fields with coordinates and confidence" width="800">
-  <figcaption>CSV opens directly in Excel with UTF-8 BOM for correct Chinese character display.</figcaption>
-</figure>
+Open each invoice on screen and capture into the same session. CaptureOCR keeps the regions in order and gives them a shared session id. At the end of the month, export one CSV and it is ready to import:
 
-## Real Invoice Example
+- filter by `index` to pull one field group across all invoices
+- sort by `line_index` to keep the original reading order
+- review every row below 0.90 confidence before it reaches the ledger
 
-**Input**: A typical vendor invoice with:
-- Chinese vendor name + English address
-- Mixed currency symbols (¥ and $)
-- Small-print terms at bottom
-- A 12-row line items table
+If you receive the invoices as downloaded PDFs or images, open them full-screen and capture from the viewer. The export keeps the region coordinates, so a reviewer can find the exact line in the source image.
 
-**CaptureOCR output** (Fast mode, 5 regions, ~390ms total):
+## Why offline matters here
 
-| Region | Field | Confidence | Sample Output |
-|--------|-------|------------|---------------|
-| ① | Invoice # | 0.998 | INV-2024-0315 |
-| ② | Date | 0.992 | 2024-03-15 |
-| ③ | Vendor | 0.987 | 北京华夏科技有限公司 |
-| ④ | Line items | 0.981 | Widget A × 100 @ ¥25.00<br>Widget B × 50 @ ¥45.00 |
-| ⑤ | Total | 0.999 | ¥4,750.00 |
+Vendor names, seat counts and amounts reveal a company's tooling and spending. Cloud OCR tools send the image to a third party, which is a hard no for many finance teams even when the document itself is not confidential. CaptureOCR runs PP-OCRv6 locally through ONNX Runtime; the models ship with the installer and there is no account or upload step. Recipients see the CSV, not a service provider's log.
 
-The line items region captures the whole table as text lines. You get each row as a separate line with coordinates. Pivot in Excel for analysis.
+## Pitfalls specific to software invoices
 
-## Privacy & Compliance
+- **Prorated amounts.** A credit and a charge may be on the same line. Capture them in separate regions so the sign is not lost.
+- **Currency.** A symbol attached to a number can be read as a letter. Verify any non-USD amount against the image.
+- **Threaded email receipts.** The current invoice is often at the bottom, below older messages. Scroll to it and capture only the newest block.
+- **Long invoice numbers with zeros.** `0` and `O` are the classic OCR swap. Accurate mode plus a confidence check catches most of them.
+- **Dates in two formats.** An issue date and a billing period may use different separators. Normalize them after export, not during capture.
 
-- **No telemetry**: CaptureOCR collects zero usage data
-- **No account required**: Install and run
-- **Payment via Microsoft**: We never see payment details
-- **Local storage only**: Settings, sessions, and images stay in `%LOCALAPPDATA%\CaptureOCR\`
+## A worked month-end
 
-## Compare: Cloud API vs CaptureOCR
+An analyst has fourteen software receipts for the month. She captures four regions from each into one session, exports a CSV with about eighty rows, and filters to the ten rows below 0.90 confidence. Three are invoice numbers where a zero was misread; she checks those against the images. The rest are plan descriptions she does not need for the ledger. She imports the cleaned file into the spreadsheet, matches six entries against purchase orders, and archives the session packages beside the CSV. The whole pass takes under an hour, and no receipt leaves the machine.
 
-| Factor | Cloud OCR APIs (AWS/Azure/Google) | CaptureOCR |
-|--------|-----------------------------------|------------|
-| Data leaves machine | Yes | **Never** |
-| Per-page cost | $0.001–$0.015/page | **$0** (one-time $11.99) |
-| Internet required | Yes | **No** (after install) |
-| Setup complexity | API keys, SDK, billing | **Install → run** |
-| Output format | JSON (custom parsing) | **CSV/Markdown ready for Excel** |
-| Chinese/English mixed | Good (extra cost) | **Native PP-OCRv6 support** |
+## Get the workflow
 
-## When to Use Accurate Mode
+1. Install CaptureOCR from the Microsoft Store — $11.99 one-time, no subscription.
+2. Set accurate mode for amounts and invoice numbers.
+3. Use the four-region template for every receipt.
+4. Export CSV, review low-confidence rows, then import.
 
-Switch to Accurate (small model) when:
-- Invoice has low contrast (light gray text on white)
-- Text is unusually small (under 10pt)
-- Mixed Chinese/English/Japanese on same page
-- Dot-matrix or unusual fonts
-
-The 30 MB download happens once. After that, it's just as offline as Fast mode.
-
-## Get Started
-
-1. [Install from Microsoft Store](https://apps.microsoft.com/detail/9pbp8vbg4rj1?hl=zh-CN&gl=CN) ($11.99 one-time)
+---
 
 <a href="https://apps.microsoft.com/detail/9pbp8vbg4rj1?hl=zh-CN&gl=CN" target="_blank" rel="noopener" aria-label="Get CaptureOCR from the Microsoft Store">
   <img src="/assets/ms-store-badge-en.png" alt="Get CaptureOCR from Microsoft Store" width="200" style="height:auto; border:0;">
 </a>
-2. Open your invoice on screen
-3. `Ctrl+Shift+X` → capture 5–7 regions
-4. Export CSV → drop into your accounting workflow
 
 ---
 

@@ -90,6 +90,52 @@ CaptureOCR is a desktop application, not a web service: no account, no upload, n
 - 极速模式还是精准模式：6.6 MB 与 30 MB 模型怎么选 — https://captureocr.pages.dev/zh/blog/fast-vs-accurate-ocr-mode/
 - 截图文件命名模板：别再手工改 Snip_2026…png — https://captureocr.pages.dev/zh/blog/capture-filename-template/
 
+## More English guides (October 2026 library)
+
+### Capture workflow and multiple regions
+
+- Annotate Screenshot and Still Extract Text on Windows — https://captureocr.pages.dev/blog/annotate-screenshot-still-extract-text-windows/
+- Batch OCR Multiple Regions in a Single Session on Windows — https://captureocr.pages.dev/blog/batch-ocr-multiple-regions-single-session-windows/
+- Capture Multiple Screen Regions at Once with Windows Hotkey — https://captureocr.pages.dev/blog/capture-multiple-screen-regions-hotkey/
+- Replacing Windows Snipping Tool With a Batch OCR Workflow — https://captureocr.pages.dev/blog/snipping-tool-alternative-batch-ocr-multiple-regions/
+- How to Extract Text from Multiple Screenshots at Once on Windows — https://captureocr.pages.dev/blog/extract-text-multiple-screenshots-windows/
+
+### Markdown and CSV export
+
+- How to Convert Screenshot to Markdown Table on Windows — https://captureocr.pages.dev/blog/convert-screenshot-to-markdown-table-windows/
+- Offline Markdown Tables From Screenshots: An Air-Gapped Documentation Workflow — https://captureocr.pages.dev/blog/offline-screenshot-ocr-markdown-table-export/
+- Open OCR Results in Excel: CSV Import, Confidence Filters and Cleanup — https://captureocr.pages.dev/blog/export-ocr-results-to-excel-csv-confidence/
+- Work With Bounding-Box Coordinates From Screenshot OCR — https://captureocr.pages.dev/blog/export-screenshot-ocr-to-csv-coordinates/
+- Confidence Scores in OCR CSV: Set Thresholds and Review Smart — https://captureocr.pages.dev/blog/export-screenshot-to-csv-coordinates-confidence/
+
+### Error messages and text extraction
+
+- Extract Error Messages from Screenshots on Windows: Support Workflow — https://captureocr.pages.dev/blog/extract-error-messages-from-screenshot-windows/
+- Read Error Dialog Text on Windows: Code, Message and Stack Trace — https://captureocr.pages.dev/blog/extract-text-error-dialog-boxes-windows/
+
+### Offline OCR and the recognition engine
+
+- OCR Tool That Works Offline on Windows Without Internet — https://captureocr.pages.dev/blog/offline-ocr-tool-windows-no-internet/
+- Best Offline OCR for Chinese Invoices on Windows 11 — https://captureocr.pages.dev/blog/offline-ocr-chinese-invoices-windows-11/
+- Processing Software and SaaS Invoices Offline on Windows 11 — https://captureocr.pages.dev/blog/offline-ocr-software-invoices-windows-11/
+- Best Screenshot OCR Tool for Chinese Text on Windows (2026) — https://captureocr.pages.dev/blog/best-screenshot-ocr-tool-chinese-text-windows/
+- PP-OCRv6 vs Windows Snipping Tool OCR: Detailed Comparison (2026) — https://captureocr.pages.dev/blog/pp-ocrv6-vs-windows-snipping-tool-ocr-comparison/
+- PP-OCRv6 Windows ONNX Runtime Setup: Local OCR Without Python Dependencies — https://captureocr.pages.dev/blog/pp-ocrv6-windows-onnx-runtime-setup/
+
+### Scrolling capture
+
+- Scrolling Capture OCR on Windows 11: Local Processing, No Cloud — https://captureocr.pages.dev/blog/scrolling-capture-ocr-windows-11-local/
+- Scrolling Screenshot OCR on Windows: Free Alternative vs CaptureOCR — https://captureocr.pages.dev/blog/scrolling-screenshot-ocr-windows-free-alternative/
+- No-Cloud Scrolling Capture: Long Screenshots Without Uploading Anything — https://captureocr.pages.dev/blog/scrolling-screenshot-windows-no-cloud-ocr/
+
+## 中文技术深度（/zh/tech/）
+
+- CaptureOCR 架构设计：构建本地优先的 Windows OCR 应用 — https://captureocr.pages.dev/zh/tech/architecture-local-first-ocr-app/
+- 导出系统设计：OCR 结果的结构化输出 — https://captureocr.pages.dev/zh/tech/export-system-markdown-csv-session-package/
+- Windows 上的多区域捕获与 DPI 处理 — https://captureocr.pages.dev/zh/tech/multi-region-capture-dpi-windows/
+- PP-OCRv6 与 ONNX Runtime 集成实战 — https://captureocr.pages.dev/zh/tech/pp-ocrv6-onnx-runtime-integration/
+- 滚动捕获实现：行签名拼接 — https://captureocr.pages.dev/zh/tech/scrolling-capture-row-signature-stitching/
+
 ## Engineering deep dives (/tech/)
 
 Developer-facing write-ups on how the application is built, with measured numbers and the

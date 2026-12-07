@@ -1,209 +1,97 @@
 ---
 layout: default
-title: "How to Export Screenshot OCR to CSV with Coordinates and Confidence"
-description: "CaptureOCR exports CSV with region coordinates (x,y,w,h), line numbers, confidence scores, OCR mode, and model hash. UTF-8 BOM for Excel."
+title: "Work With Bounding-Box Coordinates From Screenshot OCR"
+description: "How to use the x, y, w and h values in a CaptureOCR CSV: physical versus logical pixels, cropping a region back out of the image, annotating datasets and checking layout drift."
 date: 2026-11-17
 author: nannan2008
-tags: [csv-export, ocr-data, coordinates, confidence-scores, windows]
+tags: [bounding-box, coordinates, ocr-data, annotation, windows]
 canonical_url: https://captureocr.pages.dev/blog/export-screenshot-ocr-to-csv-coordinates
 image: /assets/img/blog/export-screenshot-ocr-to-csv-coordinates.png
 ---
 
-# How to Export Screenshot OCR to CSV with Coordinates and Confidence
+# Work With Bounding-Box Coordinates From Screenshot OCR
 
-Most OCR tools give you text. CaptureOCR gives you **data**: every row carries screen coordinates, line index, confidence score, OCR mode, processing time, and model hash. Ready for Excel, Python, or your data pipeline.
+Most guides treat OCR as a way to get text. This one is about the other half of the result: where each line was on the screen. CaptureOCR writes `x, y, w, h` for every region and a line number for every row. Those four numbers are enough to crop the original image, check a layout, or build a small annotation dataset without opening a drawing tool.
 
-## What's Actually in the CSV
+## What the four numbers mean
 
-Export → CSV (UTF-8 with BOM) → open in Excel. Here's every column:
+| Value | Meaning |
+|---|---|
+| x | left edge of the selected region, physical pixels |
+| y | top edge of the selected region, physical pixels |
+| w | width of the region, physical pixels |
+| h | height of the region, physical pixels |
 
-| Column | Type | Description |
-|--------|------|-------------|
-| `session_id` | UUID | Unique session identifier |
-| `index` | int | Display order (1, 2, 3... matches drawer) |
-| `x` | int | Region left (physical pixels) |
-| `y` | int | Region top (physical pixels) |
-| `w` | int | Region width (physical pixels) |
-| `h` | int | Region height (physical pixels) |
-| `line_index` | int | Line number within region (0-based) |
-| `confidence` | float | 0.0000–1.0000 (4 decimal places) |
-| `text` | string | Recognized text (UTF-8) |
-| `mode` | string | `fast` or `accurate` |
-| `elapsed_ms` | int | OCR time for this region |
-| `model_hash` | string | SHA-256 of model files (reproducibility) |
+They describe the region you selected, not the bounding box of each individual line. `line_index` tells you which row inside that region produced the text. This is a deliberate choice: region boxes are stable and easy to verify, while per-character boxes change with font and anti-aliasing.
 
-## Why Coordinates Matter
+All values are in physical pixels. On a 125% scaled display, a window that reports 800 logical units wide occupies 1000 physical pixels. If you compare coordinates with a value from Windows Settings or a browser's developer tools, convert first or the numbers will not line up.
 
-| Use Case | How Coordinates Help |
-|----------|---------------------|
-| **Reproducibility** | Navigate to exact UI location for reproduction |
-| **DPI independence** | Physical pixels → works across 100%/125%/150% displays |
-| **Automation** | Feed coordinates to UI automation tools (pyautogui, etc.) |
-| **Audit trail** | Prove which screen area produced which data |
-| **Multi-monitor** | `x,y` are virtual desktop coordinates — knows which monitor |
+## Crop a region back out of the original image
 
-Physical pixels means coordinates are DPI-independent. On a 150% display, a region at logical (100, 100) with 150% DPR becomes physical (150, 150) — the CSV stores the physical values so they're consistent regardless of display scaling.
-
-## Why Confidence Scores Matter
-
-| Confidence Range | Meaning | Action |
-|------------------|---------|--------|
-| 0.99–1.00 | Very high | Trust completely |
-| 0.95–0.98 | High | Trust, quick visual check |
-| 0.90–0.94 | Medium | Review if critical |
-| 0.80–0.89 | Low | Likely needs correction |
-| < 0.80 | Very low | Likely garbage, re-capture |
-
-**Pro tip**: In Excel, filter `confidence < 0.90` → highlight rows → review only those.
-
-## Real CSV Sample (Actual Export)
-
-```csv
-session_id,index,x,y,w,h,line_index,confidence,text,mode,elapsed_ms,model_hash
-a1b2c3d4-5678-90ab-cdef-1234567890ab,1,120,45,380,80,0,0.9984,Invoice #INV-2024-0315,fast,78,abc123def456...
-a1b2c3d4-5678-90ab-cdef-1234567890ab,1,120,45,380,80,1,0.9921,Date: 2024-03-15,fast,78,abc123def456...
-a1b2c3d4-5678-90ab-cdef-1234567890ab,2,120,140,380,60,0,0.9953,Vendor: Acme Corp,fast,65,abc123def456...
-```
-
-**UTF-8 BOM** — the file starts with `\ufeff` so Excel opens Chinese/Japanese correctly without "Data → Text to Columns."
-
-## CSV vs Markdown vs JSON (.snipx)
-
-| Feature | CSV | Markdown | JSON (.snipx) |
-|---------|-----|----------|---------------|
-| Excel native | ✅ | ❌ | ❌ |
-| Python/pandas | ✅ | ⚠️ | ✅ |
-| Coordinates | ✅ | ✅ | ✅ (normalized 0–1) |
-| Confidence | ✅ | ✅ | ✅ |
-| Model metadata | ✅ | ✅ | ✅ |
-| Normalized boxes | ❌ | ❌ | ✅ (0–1 relative) |
-| Images included | ❌ | ❌ | ✅ (PNG in ZIP) |
-
-**Choose CSV for**: Excel analysis, Python pandas, BI tools, data pipelines.  
-**Choose .snipx for**: Full reproducibility, sharing with team, re-export with different settings.
-
-## Python: Read CaptureOCR CSV
+The session package contains the original PNG alongside the CSV. With the box values you can recover exactly what was read:
 
 ```python
-import pandas as pd
+from PIL import Image
+import csv
 
-df = pd.read_csv('capture_export.csv', encoding='utf-8-sig')
+with open("capture.csv", encoding="utf-8-sig") as f:
+    row = next(csv.DictReader(f))
 
-# Filter low confidence
-low_conf = df[df['confidence'] < 0.90]
-print(f"Low confidence rows: {len(low_conf)}")
-
-# Group by region
-for region_idx, group in df.groupby('index'):
-    print(f"Region {region_idx}: {len(group)} lines, avg conf {group['confidence'].mean():.4f}")
-
-# Export low-confidence for review
-low_conf[['index', 'line_index', 'confidence', 'text']].to_csv('review.csv', index=False)
+box = (int(row["x"]), int(row["y"]),
+       int(row["x"]) + int(row["w"]),
+       int(row["y"]) + int(row["h"]))
+Image.open("screen.png").crop(box).save("region_1.png")
 ```
 
-## Python: Reconstruct Regions from Coordinates
+Use the source image stored with the region, not a fresh full-screen screenshot. Coordinates are only valid for the image they were captured from; the next screenshot may have a different window position.
 
-```python
-import pyautogui
+## Use coordinates for visual QA
 
-# Click center of region 3
-row = df[df['index'] == 3].iloc[0]
-center_x = row['x'] + row['w'] // 2
-center_y = row['y'] + row['h'] // 2
-pyautogui.click(center_x, center_y)
-```
+When a row looks wrong, the box tells you where to look. A practical review loop:
 
-## Excel: Conditional Formatting for Confidence
+1. Sort rows by `index`, then `line_index`.
+2. For a doubtful row, open the matching region image and draw the box.
+3. Compare the text with the pixels inside it.
+4. Correct the cell, or re-capture that region only.
 
-1. Select `confidence` column
-2. Home → Conditional Formatting → Color Scales
-3. Green (high) → Yellow (medium) → Red (low)
-4. Instant visual: green = trust, red = review
+This is much faster than re-reading a full-page screenshot, and it gives you a defensible record: the number, the text and the pixels all refer to the same area.
 
-## Data Pipeline Integration
+## Build an annotation dataset
 
-### Airflow/Dagster Task
-```python
-def process_capture_csv(**context):
-    df = pd.read_csv('/data/captures/latest.csv', encoding='utf-8-sig')
-    
-    # Quality gate
-    assert df['confidence'].min() > 0.80, "Unacceptably low confidence"
-    
-    # Transform
-    df['source'] = 'captureocr'
-    df['ingested_at'] = pd.Timestamp.now()
-    
-    # Load to warehouse
-    df.to_sql('ocr_captures', con=engine, if_exists='append', index=False)
-```
+If you are collecting samples for a recognition or layout model, the export is already half a label file:
 
-### dbt Model
-```sql
--- models/staging/stg_captureocr.sql
-SELECT
-    session_id,
-    index AS region_display_order,
-    x, y, w, h,
-    line_index,
-    confidence,
-    text,
-    mode,
-    elapsed_ms,
-    model_hash,
-    CURRENT_TIMESTAMP AS loaded_at
-FROM {% raw %}{{ source('raw', 'captureocr_csv') }}{% endraw %}
-WHERE confidence >= 0.80
-```
+| CSV column | Dataset field |
+|---|---|
+| image file | `image_path` |
+| x, y, w, h | `bbox` |
+| text | `transcript` |
+| confidence | `quality_hint` |
+| mode | `engine_tier` |
 
-## Advanced: Session Package for Full Fidelity
+Rows below 0.90 confidence are useful as hard examples rather than discard material. Keep `model_hash` in the dataset so you can see which engine version produced each label.
 
-Export `.snipx` → unzip → `session.json` contains normalized boxes (0–1 relative to region) — only in JSON, not CSV/Markdown. Use for precise overlay rendering.
+## Check for layout drift
 
-```json
-{
-  "id": "uuid",
-  "mode": "fast",
-  "selections": [
-    {"index": 1, "rect_phys": [120,45,380,80], "screen_index": 0, "dpr": 1.5}
-  ],
-  "results": {
-    "1": {
-      "ok": true,
-      "lines": [
-        {"text": "Invoice #INV-2024-0315", "confidence": 0.9984, "box": [0.1, 0.1, 0.9, 0.2], "line_index": 0}
-      ],
-      "elapsed_ms": 78,
-      "model_hash": "abc123..."
-    }
-  }
-}
-```
+Capture the same dialog or report every week and compare the boxes. If `x` or `y` moves while the text stays the same, the UI has shifted — a button was added, a font changed, a DPI setting was altered. A simple spreadsheet formula on the difference between this week's and last week's `x` is enough to catch it.
 
-## Compare: CaptureOCR CSV vs Other Tools
+This also catches a subtler problem: if `w` grows while the text is unchanged, you may be selecting extra chrome such as a scrollbar. Tighten the region and re-export.
 
-| Feature | CaptureOCR | Windows Snipping Tool | Snagit | ABBYY |
-|---------|------------|----------------------|--------|-------|
-| Coordinates | ✅ Physical px | ❌ | ❌ | ✅ |
-| Confidence | ✅ 4 decimals | ❌ | ❌ | ✅ |
-| Line index | ✅ | ❌ | ❌ | ✅ |
-| Model metadata | ✅ | ❌ | ❌ | ⚠️ |
-| UTF-8 BOM | ✅ | ✅ | ✅ | ✅ |
-| Batch export | ✅ | ❌ | ❌ | ✅ |
+## Coordinate pitfalls
 
-## Automation Ideas
+- **Multi-monitor setups.** Negative coordinates are possible when the primary monitor is not the leftmost. Do not clamp them to zero.
+- **Sticky headers in scrolling capture.** They appear at several vertical positions. A row attributed to the wrong section is a layout problem, not an OCR problem.
+- **Window movement during capture.** The box is recorded at selection time. If the window moves before recognition, crop from the captured image rather than a new screenshot.
+- **Scaling changes.** A region captured at 100% and another at 150% are not comparable in physical pixels even if the window looks the same size.
 
-1. **Watch folder**: New CSV → auto-ingest to database
-2. **Quality gate**: Fail CI if any confidence < 0.85
-3. **Alerting**: Low confidence → Slack notification
-4. **Versioning**: Store `model_hash` → detect model drift
-5. **A/B testing**: Compare `fast` vs `accurate` confidence distributions
+## A concrete workflow
 
-## Get Structured Data from Screenshots
+A support team captures an error dialog in three regions: code, message, stack trace. The CSV shows code at `(200,150,400,120)` and the stack at `(200,300,500,400)`. A frame reads as `0x00007FF` with 0.86 confidence. The reviewer opens region three, draws the box, sees the character is a zero, corrects it and keeps the row. The corrected CSV becomes both the ticket attachment and an annotation sample. Nothing was retyped from scratch.
 
-1. [Install CaptureOCR](https://apps.microsoft.com/detail/9pbp8vbg4rj1?hl=zh-CN&gl=CN) ($11.99 one-time)
-2. Capture regions → batch OCR
-3. Export CSV → feed your pipeline
+## Get the coordinates
+
+1. Install CaptureOCR from the Microsoft Store — $11.99 one-time.
+2. Capture regions with `Ctrl+Shift+X`; export CSV.
+3. Keep the original PNGs — the coordinates are only meaningful together with the image.
 
 ---
 

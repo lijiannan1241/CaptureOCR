@@ -218,3 +218,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Jekyll build artifacts
+.sass-cache/
+.jekyll-cache/
+_site/
