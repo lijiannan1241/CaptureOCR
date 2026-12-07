@@ -81,8 +81,3 @@ image: /assets/img/blog/multi-monitor-dpi-ocr.png
 如果工作流对坐标敏感，把主屏缩放固定在一个值（100% 或 125%），并且在脚本里读会话包的 `dpr` 而不是写死。写死 1.25 的脚本，换一台 150% 的机器就会全线错位。
 
 相关阅读：[延迟截图抓菜单和悬停提示](/zh/blog/delayed-capture-context-menus/)、[用会话包交接截图](/zh/blog/session-package-snipx-handoff/)。见[定价页](/zh/pricing/)。
-
----
-
-**在自己的屏幕上试一次。** 文中这套流程在 CaptureOCR 里是原生功能：框选区域、离线 PP-OCRv6 识别、导出 Markdown 或 CSV。[Microsoft Store 上 ¥85 买断](https://apps.microsoft.com/detail/9pbp8vbg4rj1)，无订阅。
-

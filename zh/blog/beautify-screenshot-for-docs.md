@@ -82,8 +82,3 @@ image: /assets/img/blog/beautify-screenshot-for-docs.png
 5. 导出 PNG 进文档；需要文字版时再导出 Markdown。
 
 相关阅读：[延迟截图抓菜单和悬停提示](/zh/blog/delayed-capture-context-menus/)、[把界面文案批量抽成 i18n 词表](/zh/blog/ui-strings-to-i18n-csv/)。见[定价页](/zh/pricing/)。
-
----
-
-**在自己的屏幕上试一次。** 文中这套流程在 CaptureOCR 里是原生功能：框选区域、离线 PP-OCRv6 识别、导出 Markdown 或 CSV。[Microsoft Store 上 ¥85 买断](https://apps.microsoft.com/detail/9pbp8vbg4rj1)，无订阅。
-

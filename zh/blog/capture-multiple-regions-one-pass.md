@@ -72,10 +72,4 @@ image: /assets/img/blog/capture-multiple-regions-one-pass.png
 - 一次会话的区域数量上限受界面管理能力限制，10 个以上是常规用法，几十个建议分批。
 - 不自动判断字段含义，也不做表格结构推断——区域顺序就是最终顺序。
 
-
 相关阅读：[截图转 Markdown 表格](/zh/blog/screenshot-to-markdown-table/)、[发票与报表离线 OCR](/zh/blog/offline-invoice-ocr-csv/)。见[定价页](/zh/pricing/)。
-
----
-
-**在自己的屏幕上试一次。** 文中这套流程在 CaptureOCR 里是原生功能：框选区域、离线 PP-OCRv6 识别、导出 Markdown 或 CSV。[Microsoft Store 上 ¥85 买断](https://apps.microsoft.com/detail/9pbp8vbg4rj1)，无订阅。
-

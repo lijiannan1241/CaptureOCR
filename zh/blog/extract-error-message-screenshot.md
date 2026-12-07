@@ -76,10 +76,4 @@ image: /assets/img/blog/extract-error-message-screenshot.png
 - 深色主题下的低对比度文字，识别率会下降，必要时调高系统对比度再截。
 - 滚动区域需要分次捕获，一次框不完整个长日志。
 
-
 相关阅读：[Windows 自带截图工具 OCR 的局限](/zh/blog/windows-snipping-tool-ocr-limits/)、[截图转 Markdown 表格](/zh/blog/screenshot-to-markdown-table/)。见[定价页](/zh/pricing/)。
-
----
-
-**在自己的屏幕上试一次。** 文中这套流程在 CaptureOCR 里是原生功能：框选区域、离线 PP-OCRv6 识别、导出 Markdown 或 CSV。[Microsoft Store 上 ¥85 买断](https://apps.microsoft.com/detail/9pbp8vbg4rj1)，无订阅。
-

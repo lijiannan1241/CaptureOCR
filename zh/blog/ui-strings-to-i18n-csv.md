@@ -73,8 +73,3 @@ image: /assets/img/blog/ui-strings-to-i18n-csv.png
 第一，用「复制全部」把整批文本一次拿走，粘进一个 txt 做初筛；第二，把这次会话导出成 `.snipx` 存进项目仓库——半年后有人问「这个词当初在界面哪里」，包里有原图和坐标，不用重截。
 
 相关阅读：[用会话包交接截图](/zh/blog/session-package-snipx-handoff/)、[从代码和日志截图里捞文字](/zh/blog/screenshot-code-to-text/)。见[定价页](/zh/pricing/)。
-
----
-
-**在自己的屏幕上试一次。** 文中这套流程在 CaptureOCR 里是原生功能：框选区域、离线 PP-OCRv6 识别、导出 Markdown 或 CSV。[Microsoft Store 上 ¥85 买断](https://apps.microsoft.com/detail/9pbp8vbg4rj1)，无订阅。
-

@@ -79,8 +79,3 @@ image: /assets/img/blog/fast-vs-accurate-ocr-mode.png
 4. 只对个别区域要求高时，不用改默认值——识别完看置信度，对低分区域单独重识别一次即可。
 
 相关阅读：[从代码和日志截图里捞文字](/zh/blog/screenshot-code-to-text/)、[125% 缩放与多显示器下的坐标问题](/zh/blog/multi-monitor-dpi-ocr/)。见[定价页](/zh/pricing/)。
-
----
-
-**在自己的屏幕上试一次。** 文中这套流程在 CaptureOCR 里是原生功能：框选区域、离线 PP-OCRv6 识别、导出 Markdown 或 CSV。[Microsoft Store 上 ¥85 买断](https://apps.microsoft.com/detail/9pbp8vbg4rj1)，无订阅。
-

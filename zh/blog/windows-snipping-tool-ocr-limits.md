@@ -81,10 +81,4 @@ Windows 11 的截图工具和 PowerToys 的 Text Extractor 都能从屏幕取字
 
 保留自带工具做快速取字，把 CaptureOCR 留给"要整理成数据"的任务。两个工具不冲突，快捷键也不冲突，按任务类型分流比强行统一更实际。
 
-
 相关阅读：[一次框选多个区域](/zh/blog/capture-multiple-regions-one-pass/)、[发票与报表离线 OCR](/zh/blog/offline-invoice-ocr-csv/)。见[定价页](/zh/pricing/)。
-
----
-
-**在自己的屏幕上试一次。** 文中这套流程在 CaptureOCR 里是原生功能：框选区域、离线 PP-OCRv6 识别、导出 Markdown 或 CSV。[Microsoft Store 上 ¥85 买断](https://apps.microsoft.com/detail/9pbp8vbg4rj1)，无订阅。
-

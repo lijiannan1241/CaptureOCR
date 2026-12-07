@@ -75,8 +75,3 @@ image: /assets/img/blog/session-package-snipx-handoff.png
 4. 处理完再把包导出一次，形成「发出 → 处理 → 回传」的闭环。
 
 相关阅读：[用历史记录全文检索找回三个月前的截图](/zh/blog/screenshot-history-full-text-search/)、[从代码和日志截图里捞文字](/zh/blog/screenshot-code-to-text/)。见[定价页](/zh/pricing/)。
-
----
-
-**在自己的屏幕上试一次。** 文中这套流程在 CaptureOCR 里是原生功能：框选区域、离线 PP-OCRv6 识别、导出 Markdown 或 CSV。[Microsoft Store 上 ¥85 买断](https://apps.microsoft.com/detail/9pbp8vbg4rj1)，无订阅。
-

@@ -69,8 +69,3 @@ image: /assets/img/blog/delayed-capture-context-menus.png
 延迟截图抓到的往往是一个「稍纵即逝」的界面，所以抓完应该立刻识别、立刻标注，别等到写文档时才发现少截了一项。识别结果进历史库，之后按文字就能搜回来——这一点在[历史记录那篇](/zh/blog/screenshot-history-full-text-search/)里有详细说明。
 
 相关阅读：[截图做文档配图：标注与一键美化](/zh/blog/beautify-screenshot-for-docs/)、[125% 缩放与多显示器下的坐标问题](/zh/blog/multi-monitor-dpi-ocr/)。见[定价页](/zh/pricing/)。
-
----
-
-**在自己的屏幕上试一次。** 文中这套流程在 CaptureOCR 里是原生功能：框选区域、离线 PP-OCRv6 识别、导出 Markdown 或 CSV。[Microsoft Store 上 ¥85 买断](https://apps.microsoft.com/detail/9pbp8vbg4rj1)，无订阅。
-
