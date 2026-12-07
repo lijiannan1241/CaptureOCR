@@ -103,7 +103,7 @@
         <a href="/tech/"{% if page.nav_section == "tech" %} aria-current="page"{% endif %}>Engineering</a>
         {% endif %}
         <span class="lang-switch" aria-label="{% if is_zh %}语言{% else %}Language{% endif %}">
-          <a href="{{ page.alt_url }}" hreflang="{% if is_zh %}en{% else %}zh-Hans{% endif %}" lang="{% if is_zh %}en{% else %}zh-Hans{% endif %}"{% if is_zh %}{% else %} aria-current="page"{% endif %}>{% if is_zh %}EN{% else %}中文{% endif %}</a>
+          <a href="{{ page.alt_url }}" hreflang="{% if is_zh %}en{% else %}zh-Hans{% endif %}" lang="{% if is_zh %}en{% else %}zh-Hans{% endif %}">{% if is_zh %}EN{% else %}中文{% endif %}</a>
           <a href="{{ page.url }}" hreflang="{% if is_zh %}zh-Hans{% else %}en{% endif %}" lang="{% if is_zh %}zh-Hans{% else %}en{% endif %}" aria-current="page">{% if is_zh %}中文{% else %}EN{% endif %}</a>
         </span>
         <a class="btn btn-primary" href="https://apps.microsoft.com/detail/9pbp8vbg4rj1?hl=zh-CN&gl=CN" rel="noopener" target="_blank">{% if is_zh %}获取应用{% else %}Get the app{% endif %}</a>
