@@ -8,6 +8,8 @@ author: nannan2008
 tags: [dpi缩放, 多显示器, 坐标, windows]
 permalink: /zh/blog/multi-monitor-dpi-ocr/
 alt_url: /blog/multi-monitor-dpi-ocr
+canonical_url: https://captureocr.pages.dev/zh/blog/multi-monitor-dpi-ocr/
+image: /assets/img/blog/multi-monitor-dpi-ocr.png
 ---
 
 # 125% 缩放、多显示器下截图 OCR 为什么会错位

@@ -8,6 +8,8 @@ author: nannan2008
 tags: [延迟截图, 右键菜单, 悬停提示, 截图]
 permalink: /zh/blog/delayed-capture-context-menus/
 alt_url: /blog/delayed-capture-context-menus
+canonical_url: https://captureocr.pages.dev/zh/blog/delayed-capture-context-menus/
+image: /assets/img/blog/delayed-capture-context-menus.png
 ---
 
 # 延迟截图抓右键菜单、下拉框和悬停提示

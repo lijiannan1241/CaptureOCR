@@ -5,6 +5,8 @@ description: "Sending a folder of PNGs forces the other person to redo your fram
 date: 2026-12-07
 author: nannan2008
 tags: [snipx, handover, session-package, support]
+canonical_url: https://captureocr.pages.dev/blog/session-package-snipx-handoff
+image: /assets/img/blog/session-package-snipx-handoff.png
 ---
 
 # Hand Off Screenshots as a .snipx Session Package
@@ -70,5 +72,9 @@ If the handover goes outside your team, cover the sensitive area with the mosaic
 4. Export the package again when done, closing the send → work → return loop.
 
 Related: [Full-text search your screenshot history](/blog/screenshot-history-full-text-search), [screenshot code to text](/blog/screenshot-code-to-text).
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Hand Off Screenshots as a .snipx Session Package","description":"Sending a folder of PNGs forces the other person to redo your framing. A session package bundles the originals, the recognized text, per-line boxes and confidence, and the region order into one zip you can reopen.","inLanguage":"en","datePublished":"2026-12-07","dateModified":"2026-12-07","url":"https://captureocr.pages.dev/blog/session-package-snipx-handoff","mainEntityOfPage":"https://captureocr.pages.dev/blog/session-package-snipx-handoff","image":"https://captureocr.pages.dev/assets/img/blog/session-package-snipx-handoff.png","author":{"@type":"Person","name":"nannan2008","url":"https://captureocr.pages.dev/"},"publisher":{"@type":"Organization","name":"CaptureOCR","logo":{"@type":"ImageObject","url":"https://captureocr.pages.dev/assets/og-cover.png"}},"about":{"@type":"SoftwareApplication","name":"CaptureOCR","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11","offers":{"@type":"Offer","price":"11.99","priceCurrency":"USD"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://captureocr.pages.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://captureocr.pages.dev/blog/"},{"@type":"ListItem","position":3,"name":"Hand Off Screenshots as a .snipx Session Package","item":"https://captureocr.pages.dev/blog/session-package-snipx-handoff"}]}]}
+</script>
 
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{% raw %}{"token": "af67430422fd46f696313cf220e055ac"}{% endraw %}'></script>

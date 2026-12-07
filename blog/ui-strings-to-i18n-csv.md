@@ -5,6 +5,8 @@ description: "Localization glossaries often start from screenshots: legacy syste
 date: 2026-12-07
 author: nannan2008
 tags: [i18n, localization, csv, ui-strings]
+canonical_url: https://captureocr.pages.dev/blog/ui-strings-to-i18n-csv
+image: /assets/img/blog/ui-strings-to-i18n-csv.png
 ---
 
 # Extract UI Strings into an i18n CSV, One Label per Region
@@ -68,5 +70,9 @@ Two CSV columns carry order. `index` is the region number (1-based, renumbered b
 First, use Copy all to take the whole batch as plain text for a quick pass. Second, export the session as `.snipx` and commit it next to the project — when someone asks six months later where a string sat on screen, the package has the image and the coordinates, so nobody re-captures it.
 
 Related: [Hand off screenshots as a .snipx package](/blog/session-package-snipx-handoff), [screenshot code to text](/blog/screenshot-code-to-text).
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Extract UI Strings into an i18n CSV, One Label per Region","description":"Localization glossaries often start from screenshots: legacy systems, competitor products, design mockups. How to frame one label per region, turn region numbers into glossary order, and which CSV columns actually matter.","inLanguage":"en","datePublished":"2026-12-07","dateModified":"2026-12-07","url":"https://captureocr.pages.dev/blog/ui-strings-to-i18n-csv","mainEntityOfPage":"https://captureocr.pages.dev/blog/ui-strings-to-i18n-csv","image":"https://captureocr.pages.dev/assets/img/blog/ui-strings-to-i18n-csv.png","author":{"@type":"Person","name":"nannan2008","url":"https://captureocr.pages.dev/"},"publisher":{"@type":"Organization","name":"CaptureOCR","logo":{"@type":"ImageObject","url":"https://captureocr.pages.dev/assets/og-cover.png"}},"about":{"@type":"SoftwareApplication","name":"CaptureOCR","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11","offers":{"@type":"Offer","price":"11.99","priceCurrency":"USD"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://captureocr.pages.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://captureocr.pages.dev/blog/"},{"@type":"ListItem","position":3,"name":"Extract UI Strings into an i18n CSV, One Label per Region","item":"https://captureocr.pages.dev/blog/ui-strings-to-i18n-csv"}]}]}
+</script>
 
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{% raw %}{"token": "af67430422fd46f696313cf220e055ac"}{% endraw %}'></script>

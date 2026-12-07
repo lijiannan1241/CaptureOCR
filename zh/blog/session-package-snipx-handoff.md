@@ -8,6 +8,8 @@ author: nannan2008
 tags: [snipx, 交接, 会话包, 支持]
 permalink: /zh/blog/session-package-snipx-handoff/
 alt_url: /blog/session-package-snipx-handoff
+canonical_url: https://captureocr.pages.dev/zh/blog/session-package-snipx-handoff/
+image: /assets/img/blog/session-package-snipx-handoff.png
 ---
 
 # 用 .snipx 会话包交接截图：图、文字、坐标一起给出去

@@ -8,6 +8,8 @@ author: nannan2008
 tags: [截图ocr, 代码, 日志, 校对]
 permalink: /zh/blog/screenshot-code-to-text/
 alt_url: /blog/screenshot-code-to-text
+canonical_url: https://captureocr.pages.dev/zh/blog/screenshot-code-to-text/
+image: /assets/img/blog/screenshot-code-to-text.png
 ---
 
 # 从代码和日志截图里捞文字：哪些字符一定会错，怎么校对

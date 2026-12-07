@@ -8,6 +8,8 @@ author: nannan2008
 tags: [pp-ocrv6, 模型档位, 识别模式, 性能]
 permalink: /zh/blog/fast-vs-accurate-ocr-mode/
 alt_url: /blog/fast-vs-accurate-ocr-mode
+canonical_url: https://captureocr.pages.dev/zh/blog/fast-vs-accurate-ocr-mode/
+image: /assets/img/blog/fast-vs-accurate-ocr-mode.png
 ---
 
 # 极速模式还是精准模式：6.6 MB 与 30 MB 模型怎么选

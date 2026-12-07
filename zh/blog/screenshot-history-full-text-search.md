@@ -8,6 +8,8 @@ author: nannan2008
 tags: [截图历史, 全文检索, sqlite-fts5, 工作流]
 permalink: /zh/blog/screenshot-history-full-text-search/
 alt_url: /blog/screenshot-history-full-text-search
+canonical_url: https://captureocr.pages.dev/zh/blog/screenshot-history-full-text-search/
+image: /assets/img/blog/screenshot-history-full-text-search.png
 ---
 
 # 截图历史记录全文检索：三个月前的报错还能搜回来

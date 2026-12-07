@@ -5,6 +5,8 @@ description: "The measured gap between the two tiers is 0.45 points of accuracy 
 date: 2026-12-07
 author: nannan2008
 tags: [pp-ocrv6, model-size, ocr-modes, performance]
+canonical_url: https://captureocr.pages.dev/blog/fast-vs-accurate-ocr-mode
+image: /assets/img/blog/fast-vs-accurate-ocr-mode.png
 ---
 
 # Fast vs Accurate OCR Mode: Tiny (6.6 MB) vs Small (30 MB)
@@ -74,5 +76,9 @@ Scale a 500×5550 page down to a 1600-pixel long edge and the width collapses to
 4. If only a few regions need precision, do not change the default — check confidence after recognition and re-recognize the low-scoring regions individually.
 
 Related: [Screenshot code to text](/blog/screenshot-code-to-text), [multi-monitor and 125% scaling](/blog/multi-monitor-dpi-ocr).
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Fast vs Accurate OCR Mode: Tiny (6.6 MB) vs Small (30 MB)","description":"The measured gap between the two tiers is 0.45 points of accuracy and 3× the latency. When that 0.45 is worth waiting for, how memory behaves, and why narrow strips used to be 8.9× slower.","inLanguage":"en","datePublished":"2026-12-07","dateModified":"2026-12-07","url":"https://captureocr.pages.dev/blog/fast-vs-accurate-ocr-mode","mainEntityOfPage":"https://captureocr.pages.dev/blog/fast-vs-accurate-ocr-mode","image":"https://captureocr.pages.dev/assets/img/blog/fast-vs-accurate-ocr-mode.png","author":{"@type":"Person","name":"nannan2008","url":"https://captureocr.pages.dev/"},"publisher":{"@type":"Organization","name":"CaptureOCR","logo":{"@type":"ImageObject","url":"https://captureocr.pages.dev/assets/og-cover.png"}},"about":{"@type":"SoftwareApplication","name":"CaptureOCR","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11","offers":{"@type":"Offer","price":"11.99","priceCurrency":"USD"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://captureocr.pages.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://captureocr.pages.dev/blog/"},{"@type":"ListItem","position":3,"name":"Fast vs Accurate OCR Mode: Tiny (6.6 MB) vs Small (30 MB)","item":"https://captureocr.pages.dev/blog/fast-vs-accurate-ocr-mode"}]}]}
+</script>
 
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{% raw %}{"token": "af67430422fd46f696313cf220e055ac"}{% endraw %}'></script>

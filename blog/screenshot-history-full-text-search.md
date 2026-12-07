@@ -5,6 +5,8 @@ description: "Screenshots get lost because filenames carry no content. How a loc
 date: 2026-12-07
 author: nannan2008
 tags: [screenshot-history, full-text-search, sqlite-fts5, workflow]
+canonical_url: https://captureocr.pages.dev/blog/screenshot-history-full-text-search
+image: /assets/img/blog/screenshot-history-full-text-search.png
 ---
 
 # Full-Text Search Your Screenshot History on Windows
@@ -76,5 +78,9 @@ That explains the "two Chinese characters do not match" complaint: `trigram` req
 3. **Clear it out periodically.** The 200-entry cap evicts old rows on its own, but sensitive records do not need to wait for eviction.
 
 Related: [Screenshot code to text](/blog/screenshot-code-to-text), [hand off screenshots as a .snipx package](/blog/session-package-snipx-handoff).
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Full-Text Search Your Screenshot History on Windows","description":"Screenshots get lost because filenames carry no content. How a local screenshot history index works, what it can and cannot find, and why a two-character Chinese query takes the fallback path.","inLanguage":"en","datePublished":"2026-12-07","dateModified":"2026-12-07","url":"https://captureocr.pages.dev/blog/screenshot-history-full-text-search","mainEntityOfPage":"https://captureocr.pages.dev/blog/screenshot-history-full-text-search","image":"https://captureocr.pages.dev/assets/img/blog/screenshot-history-full-text-search.png","author":{"@type":"Person","name":"nannan2008","url":"https://captureocr.pages.dev/"},"publisher":{"@type":"Organization","name":"CaptureOCR","logo":{"@type":"ImageObject","url":"https://captureocr.pages.dev/assets/og-cover.png"}},"about":{"@type":"SoftwareApplication","name":"CaptureOCR","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11","offers":{"@type":"Offer","price":"11.99","priceCurrency":"USD"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://captureocr.pages.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://captureocr.pages.dev/blog/"},{"@type":"ListItem","position":3,"name":"Full-Text Search Your Screenshot History on Windows","item":"https://captureocr.pages.dev/blog/screenshot-history-full-text-search"}]}]}
+</script>
 
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{% raw %}{"token": "af67430422fd46f696313cf220e055ac"}{% endraw %}'></script>

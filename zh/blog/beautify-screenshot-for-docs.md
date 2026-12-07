@@ -8,6 +8,8 @@ author: nannan2008
 tags: [截图标注, 美化, 文档, 教程]
 permalink: /zh/blog/beautify-screenshot-for-docs/
 alt_url: /blog/beautify-screenshot-for-docs
+canonical_url: https://captureocr.pages.dev/zh/blog/beautify-screenshot-for-docs/
+image: /assets/img/blog/beautify-screenshot-for-docs.png
 ---
 
 # 截图做文档配图：标注加一键美化，识别结果不受影响

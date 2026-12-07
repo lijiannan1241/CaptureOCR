@@ -8,6 +8,8 @@ author: nannan2008
 tags: [命名模板, 文件归档, 设置, 工作流]
 permalink: /zh/blog/capture-filename-template/
 alt_url: /blog/capture-filename-template
+canonical_url: https://captureocr.pages.dev/zh/blog/capture-filename-template/
+image: /assets/img/blog/capture-filename-template.png
 ---
 
 # 截图文件命名模板：别再手工改 Snip_2026…png

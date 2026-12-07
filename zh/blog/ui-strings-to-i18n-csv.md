@@ -8,6 +8,8 @@ author: nannan2008
 tags: [国际化, 本地化, csv, 界面文案]
 permalink: /zh/blog/ui-strings-to-i18n-csv/
 alt_url: /blog/ui-strings-to-i18n-csv
+canonical_url: https://captureocr.pages.dev/zh/blog/ui-strings-to-i18n-csv/
+image: /assets/img/blog/ui-strings-to-i18n-csv.png
 ---
 
 # 把界面文案批量抽成 i18n 词表：一个标签一个区域
