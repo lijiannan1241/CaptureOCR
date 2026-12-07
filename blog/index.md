@@ -114,3 +114,5 @@ Compare ShareX + CaptureOCR vs built-in scrolling. Row-signature stitching (32 b
 ---
 
 *Last updated: November 2026 · CaptureOCR v1.0.0.0*
+
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "af67430422fd46f696313cf220e055ac"}}'></script>

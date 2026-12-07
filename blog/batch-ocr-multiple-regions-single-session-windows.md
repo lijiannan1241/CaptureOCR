@@ -194,3 +194,5 @@ Share `.snipx` with colleague → they open in CaptureOCR → full session resto
 - [How to Extract Text from Multiple Screenshots at Once](/blog/extract-text-multiple-screenshots-windows)
 - [Extract Error Messages from Screenshots: Support Workflow](/blog/extract-error-messages-from-screenshot-windows)
 - [Export Screenshot to CSV with Coordinates and Confidence](/blog/export-screenshot-to-csv-coordinates-confidence)
+
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "af67430422fd46f696313cf220e055ac"}}'></script>

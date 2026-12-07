@@ -147,3 +147,5 @@ After that: fully offline. Air-gapped machine? Install Store version on connecte
 - [Best Offline OCR for Chinese Invoices on Windows 11](/blog/offline-ocr-chinese-invoices-windows-11)
 - [PP-OCRv6 vs Windows Snipping Tool OCR Comparison](/blog/pp-ocrv6-vs-windows-snipping-tool-ocr-comparison)
 - [How to Extract Text from Multiple Screenshots at Once](/blog/extract-text-multiple-screenshots-windows)
+
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "af67430422fd46f696313cf220e055ac"}}'></script>

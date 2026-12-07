@@ -227,3 +227,5 @@ Export `.snipx` → send to colleague. They open in CaptureOCR → see annotatio
 - [How to Extract Text from Multiple Screenshots at Once](/blog/extract-text-multiple-screenshots-windows)
 - [Export Screenshot to CSV with Coordinates and Confidence](/blog/export-screenshot-to-csv-coordinates-confidence)
 - [Batch OCR Multiple Regions Single Session Windows](/blog/batch-ocr-multiple-regions-single-session-windows)
+
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "af67430422fd46f696313cf220e055ac"}}'></script>
