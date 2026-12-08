@@ -166,6 +166,14 @@
             <li><a href="{% if is_zh %}/{% else %}/zh/{% endif %}" hreflang="{% if is_zh %}en{% else %}zh-Hans{% endif %}" lang="{% if is_zh %}en{% else %}zh-Hans{% endif %}">{% if is_zh %}English{% else %}中文页面{% endif %}</a></li>
           </ul>
         </div>
+        <div class="footer-col">
+          <h3>{% if is_zh %}我们的其他工具{% else %}Our other tools{% endif %}</h3>
+          <ul>
+            <li><a href="https://texforge-4tg.pages.dev/{% if is_zh %}zh/{% endif %}" rel="noopener">TexForge</a></li>
+            <li><a href="https://audioforge-2b2.pages.dev/" rel="noopener">LoudPipe</a></li>
+            <li><a href="https://ebook-voice-player.pages.dev/{% if is_zh %}zh/{% endif %}" rel="noopener">Ebook Voice Player</a></li>
+          </ul>
+        </div>
       </div>
       <div class="footer-bottom">
         <p>&copy; 2026 nannan2008. CaptureOCR {% if is_zh %}版本{% else %}version{% endif %} 1.0.0.0.</p>

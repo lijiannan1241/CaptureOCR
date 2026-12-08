@@ -1,0 +1,57 @@
+<footer class="site-footer h-card">
+  <data class="u-url" href="{{ "/" | relative_url }}"></data>
+
+  <div class="wrapper">
+
+    <h2 class="footer-heading">{{ site.title | escape }}</h2>
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col footer-col-1">
+        <ul class="contact-list">
+          <li class="p-name">
+            {%- if site.author -%}
+              {{ site.author | escape }}
+            {%- else -%}
+              {{ site.title | escape }}
+            {%- endif -%}
+            </li>
+            {%- if site.email -%}
+            <li><a class="u-email" href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+            {%- endif -%}
+        </ul>
+      </div>
+
+      <div class="footer-col footer-col-2">
+        {%- include social.html -%}
+      </div>
+
+      <div class="footer-col footer-col-3">
+        <p>{{- site.description | escape -}}</p>
+      </div>
+    </div>
+
+    <div class="footer-col-wrapper" style="margin-top:1em">
+      <div class="footer-col footer-col-1">
+        <h3>Our other tools</h3>
+        <p>
+          <a href="https://texforge-4tg.pages.dev/" rel="noopener">TexForge — batch images &amp; atlas packing</a><br>
+          <a href="https://audioforge-2b2.pages.dev/" rel="noopener">LoudPipe — audio cleanup &amp; audiobooks</a><br>
+          <a href="https://ebook-voice-player.pages.dev/" rel="noopener">Ebook Voice Player — listen to your books</a>
+        </p>
+      </div>
+      <div class="footer-col footer-col-2">
+        <h3>我们的其他工具</h3>
+        <p>
+          <a href="https://texforge-4tg.pages.dev/zh/" rel="noopener">TexForge — 批量图像与图集打包</a><br>
+          <a href="https://audioforge-2b2.pages.dev/" rel="noopener">LoudPipe — 音频处理与有声书</a><br>
+          <a href="https://ebook-voice-player.pages.dev/zh/" rel="noopener">Ebook Voice Player — 朗读你的电子书</a>
+        </p>
+      </div>
+      <div class="footer-col footer-col-3">
+        <p><a href="/support/">Help center</a> · <a href="/privacy/">Privacy</a> · <a href="/feed.xml">RSS / Atom</a></p>
+      </div>
+    </div>
+
+  </div>
+
+</footer>
